@@ -637,6 +637,83 @@ td{color:#2a2e35}
 .pg-bt{min-width:32px;min-height:32px!important;padding:4px 9px!important;border-radius:8px;background:#fff;color:#33363d;border:1px solid #e3e5ea!important;font-size:13px;font-weight:600;box-shadow:none}
 .pg-bt:hover:not(:disabled){background:#f4f5f7}.pg-bt.ativo{background:var(--red);color:#fff;border-color:transparent!important}.pg-bt:disabled{opacity:.4;cursor:default}.pg-gap{padding:0 2px;color:#9aa0a8}
 @media(max-width:620px){.pg-nav{margin-left:0;width:100%;justify-content:center}}
+/* ===== Chamada (cards) ===== */
+.ch-head{background:#fff;border:1px solid #e9ebef;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #2026380a;display:flex;flex-direction:column;gap:12px}
+.ch-ctrl{display:flex;flex-wrap:wrap;gap:12px}
+.ch-campo{display:flex!important;flex-direction:column;gap:5px;margin:0!important;font-size:12px;font-weight:600;color:#5f636b}
+.ch-turma{flex:1 1 240px}.ch-turma select{font-size:15px;font-weight:600;min-height:44px}
+.ch-data{flex:1 1 300px}
+.ch-datanav{display:flex;gap:6px;align-items:stretch}
+.ch-datanav input{flex:1;min-width:0;min-height:44px;font-size:15px;text-align:center}
+.ch-seta,.ch-hoje{min-height:44px!important;padding:0 10px!important;background:#fff;color:#33363d;border:1px solid #e3e5ea!important;border-radius:10px;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.ch-seta{width:44px}.ch-seta svg{width:20px;height:20px}.ch-seta:hover,.ch-hoje:hover{background:#f4f5f7}
+.ch-info{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#4a4f57}.ch-info span{display:inline-flex;align-items:center;gap:6px}.ch-info svg{width:15px;height:15px;color:#9aa0a8}.ch-info em{font-style:normal;background:#fdeceb;color:var(--red);font-weight:700;font-size:11px;padding:1px 7px;border-radius:10px}
+.ch-alerta{display:flex;gap:8px;align-items:flex-start;background:#fff6e5;border:1px solid #f6dfae;color:#7a5200;border-radius:10px;padding:9px 12px;font-size:13px}.ch-alerta svg{flex:none;width:17px;height:17px;margin-top:1px}
+.ch-prog{display:flex;flex-direction:column;gap:8px}
+.ch-prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}.ch-prog-top .muted{font-size:12px}
+.ch-barra{display:flex;height:8px;border-radius:8px;background:#eceef1;overflow:hidden;gap:2px}.ch-barra i{display:block;height:100%;transition:width .25s}.ch-barra .bp{background:#16803c}.ch-barra .bf{background:#d14343}.ch-barra .bj{background:#d99a00}
+.ch-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.ch-chips::-webkit-scrollbar{display:none}
+.ch-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px!important;padding:4px 11px!important;border-radius:20px;background:#f4f5f7;color:#4a4f57;border:1px solid transparent!important;font-size:12.5px;font-weight:600;box-shadow:none;white-space:nowrap}
+.ch-chip b{font-size:12px;background:#fff;border-radius:10px;padding:0 7px;min-width:22px;text-align:center}
+.ch-chip.ativo{background:#2a2d33;color:#fff}.ch-chip.ativo b{background:#ffffff26;color:#fff}
+.ch-chip.c-p b{color:#11703a}.ch-chip.c-f b{color:#b3302f}.ch-chip.c-j b{color:#8a5a00}.ch-chip.c-pend b{color:#5f636b}
+.ch-chip.ativo.c-p b,.ch-chip.ativo.c-f b,.ch-chip.ativo.c-j b,.ch-chip.ativo.c-pend b{color:#fff}
+.ch-acoes{display:flex;gap:8px;flex-wrap:wrap}.ch-busca{flex:1 1 220px}
+.ch-todos{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#16803c!important;min-height:42px}.ch-todos svg{width:18px;height:18px}
+.ch-lista{display:grid;grid-template-columns:1fr;gap:8px;container-type:inline-size}
+@container (min-width:900px){.ch-lista{grid-template-columns:1fr 1fr}}
+.ch-al{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;background:#fff;border:1px solid #e9ebef;border-left:4px solid #d6d9de;border-radius:12px;padding:10px 12px;transition:background .15s,border-color .15s}
+.ch-al.s-PRESENTE{border-left-color:#16803c;background:#f6fcf8}.ch-al.s-FALTA{border-left-color:#d14343;background:#fff8f8}.ch-al.s-JUSTIFICADA{border-left-color:#d99a00;background:#fffbf1}
+.ch-pessoa{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 200px}
+.ch-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.3px}
+.ch-pessoa>div{min-width:0}.ch-pessoa b{display:block;font-size:15px;line-height:1.25}.ch-pessoa small{display:block;font-size:12px;color:#747985;margin-top:2px}
+.ch-apto{font-style:normal;color:#11703a;font-weight:700}
+.ch-bts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1 1 300px;max-width:360px}
+.ch-bt{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px!important;padding:6px 8px!important;border-radius:10px;font-size:13px;font-weight:700;background:#fff;border:1.5px solid #e3e5ea!important;box-shadow:none;transition:transform .08s,background .15s,color .15s}
+.ch-bt svg{width:17px;height:17px;flex:none}.ch-bt:active{transform:scale(.96)}
+.ch-bt.b-PRESENTE{color:#11703a}.ch-bt.b-FALTA{color:#b3302f}.ch-bt.b-JUSTIFICADA{color:#8a5a00}
+.ch-bt.b-PRESENTE.sel{background:#16803c;color:#fff;border-color:#16803c!important}
+.ch-bt.b-FALTA.sel{background:#d14343;color:#fff;border-color:#d14343!important}
+.ch-bt.b-JUSTIFICADA.sel{background:#d99a00;color:#fff;border-color:#d99a00!important}
+.ch-dica{font-size:12px;text-align:center;margin:10px 0 0}
+.ro .ch-bt{pointer-events:none;opacity:.6}
+@container (max-width:520px){.ch-bts{max-width:none;flex-basis:100%}}
+@media(max-width:620px){.ch-head{padding:12px;gap:10px}.ch-todos{flex:1 1 100%}.ch-todos span{font-size:13px}.ch-al{padding:10px}.ch-bts{max-width:none;flex-basis:100%}}
+/* Celular: botões proporcionais */
+@media(max-width:700px){
+ .main button:not(.nav button):not(.ch-bt):not(.pg-bt):not(.ch-seta):not(.wa-float){font-size:13px;min-height:38px;padding:8px 11px;border-radius:9px}
+ .main button svg{width:16px;height:16px}
+ .main label.button{font-size:13px;min-height:38px;padding:8px 11px}
+ .actions{gap:6px}
+ .actions button,.actions label.button{padding:8px 8px}
+ .al-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .al-toolbar #studentSearch{grid-column:1/-1;order:-2;max-width:none!important}
+ .al-toolbar #studentStatus{grid-column:1/-1;order:-1;max-width:none!important}
+ .al-toolbar button{white-space:normal;line-height:1.2}
+ .ch-todos{min-height:40px!important}
+ .ch-seta,.ch-hoje{min-height:40px!important}.ch-seta{width:40px}
+ .ch-datanav input,.ch-turma select{min-height:40px;font-size:14px}
+ .ch-bt{min-height:42px!important;font-size:12.5px}
+ .gs b{font-size:18px}
+ .add-membro{font-size:13px}
+}
+/* Celular: tabela vira cards */
+@media(max-width:700px){
+ .tabela-cards{border:0!important;overflow:visible!important}
+ .tabela-cards table{min-width:0!important;border-collapse:separate}
+ .tabela-cards thead{display:none}
+ .tabela-cards tbody{display:flex;flex-direction:column;gap:8px}
+ .tabela-cards tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;background:#fff;border:1px solid #e9ebef;border-radius:12px;padding:11px 12px;position:relative}
+ .tabela-cards td{display:block;padding:0!important;border:0!important;font-size:13px;min-width:0;overflow-wrap:anywhere}
+ .tabela-cards td[data-l]:before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;color:#8a8f99;text-transform:uppercase;letter-spacing:.4px;margin-bottom:1px}
+ .tabela-cards .tc-nome{grid-column:1/-1;padding-right:70px!important}.tabela-cards .tc-nome b{font-size:15px}
+ .tabela-cards .tc-status{position:absolute;top:11px;right:12px}
+ .tabela-cards .tc-vazio{display:none}
+ .tabela-cards .tc-acoes{grid-column:1/-1;display:flex;gap:6px;border-top:1px solid #f0f1f3!important;padding-top:8px!important}
+ .tabela-cards .tc-acoes button{flex:1;min-height:34px!important;padding:6px 10px!important;background:#fff;color:var(--red);border:1px solid #f1c9ce!important;box-shadow:none}
+ .tabela-cards .tc-acoes button.danger{background:#fff;color:#8f1d1d;border-color:#e8b4b4!important}
+ .tabela-cards td[colspan]{grid-column:1/-1;text-align:center;color:#747985}
+}
 .grad-vazio{text-align:center;padding:26px;background:#fff;border:1px dashed #d9dce2;border-radius:12px;color:#747985}
 @container (max-width:960px){
  .grow{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
@@ -827,9 +904,9 @@ td{color:#2a2e35}
 </div>
 </div>
 <div class="panel">
-<div class="actions no-print"><button class="edit-ctl imp-btn" onclick="abrirImportacao()"><i data-lucide="file-spreadsheet"></i> Importar planilha (Excel)</button><input id="studentSearch" placeholder="Pesquisar aluno..." oninput="renderAlunos()" style="max-width:300px"><select id="studentStatus" onchange="renderAlunos()" style="max-width:190px"><option value="">Todos os alunos</option><option value="ATIVO">Somente ativos</option><option value="INATIVO">Somente inativos</option></select><button class="gray edit-ctl" onclick="deleteAllInactive()">Excluir todos os inativos</button></div>
+<div class="actions al-toolbar no-print"><button class="edit-ctl imp-btn" onclick="abrirImportacao()"><i data-lucide="file-spreadsheet"></i> Importar planilha (Excel)</button><input id="studentSearch" placeholder="Pesquisar aluno..." oninput="renderAlunos()" style="max-width:300px"><select id="studentStatus" onchange="renderAlunos()" style="max-width:190px"><option value="">Todos os alunos</option><option value="ATIVO">Somente ativos</option><option value="INATIVO">Somente inativos</option></select><button class="gray edit-ctl" onclick="deleteAllInactive()">Excluir todos os inativos</button></div>
 <div id="alPaginasTopo" class="paginacao pg-topo no-print"></div>
-<div class="table-wrap"><table><thead><tr><th>Nome</th><th>Pai / telefone</th><th>Mãe / telefone</th><th>Turma</th><th>Faixa</th><th>Status</th><th>Ações</th></tr></thead><tbody id="alunosBody"></tbody></table></div>
+<div class="table-wrap tabela-cards"><table><thead><tr><th>Nome</th><th>Pai / telefone</th><th>Mãe / telefone</th><th>Turma</th><th>Faixa</th><th>Status</th><th>Ações</th></tr></thead><tbody id="alunosBody"></tbody></table></div>
 <div id="alPaginas" class="paginacao pg-baixo no-print"></div>
 </div>
 </div>
@@ -864,11 +941,22 @@ td{color:#2a2e35}
 </section>
 
 <section id="chamada" class="section">
-<div class="panel"><h2>Chamada</h2><div class="formgrid"><label>Data<input id="cData" type="date" onchange="renderChamada()"></label><label>Turma<select id="cTurma" onchange="renderChamada()"></select></label></div>
-<div class="notice">Toque em <b>Presente</b>, <b>Falta</b> ou <b>Justificativa</b>. O registro é salvo automaticamente. Tocar de novo no mesmo botão desmarca.</div>
-<div id="chamadaAviso"></div></div>
-<div class="panel"><div class="filters no-print" style="margin-bottom:10px"><button class="ok edit-ctl" onclick="marcarTodosPresentes()">✓ Marcar todos sem registro como presentes</button><span id="chamadaResumo" class="muted"></span></div>
-<div class="table-wrap"><table><thead><tr><th>Aluno · frequência desde a última graduação</th><th>Status</th></tr></thead><tbody id="chamadaBody"></tbody></table></div></div>
+<div class="ch-head">
+ <div class="ch-ctrl">
+  <label class="ch-campo ch-turma"><span>Turma</span><select id="cTurma" onchange="renderChamada()"></select></label>
+  <div class="ch-campo ch-data"><span>Data da aula</span>
+   <div class="ch-datanav"><button class="ch-seta" onclick="chDia(-1)" aria-label="Dia anterior"><i data-lucide="chevron-left"></i></button><input id="cData" type="date" onchange="renderChamada()"><button class="ch-seta" onclick="chDia(1)" aria-label="Próximo dia"><i data-lucide="chevron-right"></i></button><button class="ch-hoje" onclick="cData.value=hoje();renderChamada()">Hoje</button></div>
+  </div>
+ </div>
+ <div id="chamadaInfo" class="ch-info"></div>
+ <div id="chamadaAviso"></div>
+ <div class="ch-prog"><div class="ch-prog-top"><b id="chamadaResumo">0 de 0 registrados</b><span id="chamadaPct" class="muted"></span></div><div class="ch-barra"><i id="chBarP" class="bp"></i><i id="chBarF" class="bf"></i><i id="chBarJ" class="bj"></i></div>
+  <div class="ch-chips"><button class="ch-chip" data-f="" onclick="chFiltro('')">Todos <b id="chQTodos">0</b></button><button class="ch-chip c-pend" data-f="pend" onclick="chFiltro('pend')">Sem registro <b id="chQPend">0</b></button><button class="ch-chip c-p" data-f="PRESENTE" onclick="chFiltro('PRESENTE')">Presentes <b id="chQP">0</b></button><button class="ch-chip c-f" data-f="FALTA" onclick="chFiltro('FALTA')">Faltas <b id="chQF">0</b></button><button class="ch-chip c-j" data-f="JUSTIFICADA" onclick="chFiltro('JUSTIFICADA')">Justificativas <b id="chQJ">0</b></button></div>
+ </div>
+ <div class="ch-acoes no-print"><label class="grad-busca ch-busca"><i data-lucide="search"></i><input id="chBusca" placeholder="Buscar aluno..." oninput="renderChamada()"></label><button class="ch-todos edit-ctl" onclick="marcarTodosPresentes()"><i data-lucide="check-check"></i><span>Todos sem registro presentes</span></button></div>
+</div>
+<div id="chamadaBody" class="ch-lista"></div>
+<p class="ch-dica muted">O registro é salvo na hora. Toque de novo no mesmo botão para desmarcar.</p>
 </section>
 
 <section id="financeiro" class="section">
@@ -1615,7 +1703,7 @@ function renderAlunos(){
  const pp=alPag.por||arr.length||1,nPag=Math.max(1,Math.ceil(arr.length/pp));if(alPag.pag>nPag)alPag.pag=nPag;
  const ini=(alPag.pag-1)*pp,pagina=arr.slice(ini,ini+pp);
  $('alPaginas').innerHTML=$('alPaginasTopo').innerHTML=paginacaoHtml(arr.length,ini,pagina.length,alPag.pag,nPag,alPag.por,'alIrPag','alPorPag');
- alunosBody.innerHTML=pagina.map(a=>`<tr><td><b>${esc(a.nome)}</b>${a.tel?'<br><small>'+esc(a.tel)+'</small>':''}</td><td>${esc(a.pai)}<br><small>${esc(a.telPai)}</small></td><td>${esc(a.mae)}<br><small>${esc(a.telMae)}</small></td><td>${esc(a.turma)||'<small>sem turma</small>'}${comUni&&a.turma?'<br><small>'+esc(nomeUnidade(unidadeDaTurma(a.turma)))+'</small>':''}</td><td>${esc(a.faixa)}</td><td><span class="badge ${a.status==='ATIVO'?'ok':'no'}">${a.status}</span></td><td><button class="edit-ctl" onclick="editAluno(${a.id})">Editar</button> ${a.status==='INATIVO'?`<button class="danger edit-ctl" onclick="deleteInactive(${a.id})">Excluir</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7">Nenhum aluno encontrado.</td></tr>';
+ alunosBody.innerHTML=pagina.map(a=>`<tr><td class="tc-nome"><b>${esc(a.nome)}</b>${a.tel?'<br><small>'+esc(a.tel)+'</small>':''}</td><td data-l="Pai" class="${a.pai||a.telPai?'':'tc-vazio'}">${esc(a.pai)}<br><small>${esc(a.telPai)}</small></td><td data-l="Mãe" class="${a.mae||a.telMae?'':'tc-vazio'}">${esc(a.mae)}<br><small>${esc(a.telMae)}</small></td><td data-l="Turma">${esc(a.turma)||'<small>sem turma</small>'}${comUni&&a.turma?'<br><small>'+esc(nomeUnidade(unidadeDaTurma(a.turma)))+'</small>':''}</td><td data-l="Faixa">${esc(a.faixa)}</td><td class="tc-status"><span class="badge ${a.status==='ATIVO'?'ok':'no'}">${a.status}</span></td><td class="tc-acoes"><button class="edit-ctl" onclick="editAluno(${a.id})">Editar</button> ${a.status==='INATIVO'?`<button class="danger edit-ctl" onclick="deleteInactive(${a.id})">Excluir</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7">Nenhum aluno encontrado.</td></tr>';
 }
 
 /* =====================================================================
@@ -1678,6 +1766,7 @@ function setChamada(id,status){if(bloq('chamada'))return;
  const r=db.chamada.find(x=>x.data===data&&x.turma===turma&&x.alunoId===id);
  if(r){if(r.status===status)db.chamada=db.chamada.filter(x=>x!==r);else r.status=status}
  else db.chamada.push({data,turma,alunoId:id,status});
+ try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
  save();
 }
 function marcarTodosPresentes(){if(bloq('chamada'))return;
@@ -1687,14 +1776,37 @@ function marcarTodosPresentes(){if(bloq('chamada'))return;
  if(!arr.length)return alert('Todos os alunos já têm registro nesta data.');
  arr.forEach(a=>db.chamada.push({data,turma,alunoId:a.id,status:'PRESENTE'}));save();
 }
+let chFiltroSel='';
+function chFiltro(f){chFiltroSel=f;renderChamada()}
+function chDia(n){const d=new Date((cData.value||hoje())+'T12:00:00');d.setDate(d.getDate()+n);cData.value=d.toISOString().slice(0,10);renderChamada()}
+function iniciaisNome(n){const p=String(n||'').trim().split(/\s+/);return ((p[0]||'')[0]||'').concat(p.length>1?p[p.length-1][0]:'').toUpperCase()}
 function renderChamada(){
  const turma=cTurma.value,data=cData.value||hoje(),arr=db.alunos.filter(a=>a.turma===turma&&a.status==='ATIVO').sort((a,b)=>a.nome.localeCompare(b.nome));
  const t=db.turmas.find(x=>x.nome===turma);
  const dia=DIAS_SEMANA[new Date(data+'T12:00:00').getDay()];
- $('chamadaAviso').innerHTML=(t&&t.dias&&!t.dias.split(', ').includes(dia))?`<div class="notice err">Atenção: ${fmtData(data)} é ${dia}, e a turma <b>${esc(turma)}</b> treina ${esc(t.dias)}.</div>`:'';
- let pres=0,reg=0;
- chamadaBody.innerHTML=arr.map(a=>{const r=db.chamada.find(x=>x.data===data&&x.turma===turma&&x.alunoId===a.id),s=r?.status||'';if(s){reg++;if(s==='PRESENTE')pres++}return `<tr><td><b>${esc(a.nome)}</b>${resumoGrad(a)}</td><td><div class="call-buttons"><button class="p ${s==='PRESENTE'?'sel':''}" onclick="setChamada(${a.id},'PRESENTE')">✓ Presente</button><button class="f ${s==='FALTA'?'sel':''}" onclick="setChamada(${a.id},'FALTA')">✕ Falta</button><button class="j ${s==='JUSTIFICADA'||s==='MÉDICO'?'sel':''}" onclick="setChamada(${a.id},'JUSTIFICADA')">Justificativa</button></div></td></tr>`}).join('')||'<tr><td colspan="2">Nenhum aluno ativo nesta turma.</td></tr>';
- $('chamadaResumo').textContent=arr.length?`${reg} de ${arr.length} registrados · ${pres} presente(s)`:'';
+ const nomeDia={Dom:'domingo',Seg:'segunda-feira',Ter:'terça-feira',Qua:'quarta-feira',Qui:'quinta-feira',Sex:'sexta-feira','Sáb':'sábado'}[dia]||dia;
+ $('chamadaInfo').innerHTML=turma?`<span><i data-lucide="calendar-days"></i>${nomeDia}, ${fmtData(data)}${data===hoje()?' <em>hoje</em>':''}</span>${t?`<span><i data-lucide="clock"></i>${esc(t.dias||'')}${t.horario?' · '+esc(t.horario):''}</span>`:''}`:'<span>Cadastre uma turma para fazer a chamada.</span>';
+ $('chamadaAviso').innerHTML=(t&&t.dias&&!t.dias.split(', ').includes(dia))?`<div class="ch-alerta"><i data-lucide="triangle-alert"></i><span>A turma <b>${esc(turma)}</b> não treina às ${nomeDia}s (treina ${esc(t.dias)}). Confira a data.</span></div>`:'';
+ const st=a=>{const r=db.chamada.find(x=>x.data===data&&x.turma===turma&&x.alunoId===a.id);const v=r?.status||'';return v==='MÉDICO'?'JUSTIFICADA':v};
+ const c={PRESENTE:0,FALTA:0,JUSTIFICADA:0,pend:0};arr.forEach(a=>{const v=st(a);c[v||'pend']++});
+ const tot=arr.length,reg=tot-c.pend,w=k=>tot?(c[k]/tot*100)+'%':'0';
+ $('chamadaResumo').textContent=tot?`${reg} de ${tot} registrados`:'Nenhum aluno ativo nesta turma';
+ $('chamadaPct').textContent=tot&&reg?`${Math.round(c.PRESENTE/reg*100)}% de presença na aula`:'';
+ chBarP.style.width=w('PRESENTE');chBarF.style.width=w('FALTA');chBarJ.style.width=w('JUSTIFICADA');
+ chQTodos.textContent=tot;chQPend.textContent=c.pend;chQP.textContent=c.PRESENTE;chQF.textContent=c.FALTA;chQJ.textContent=c.JUSTIFICADA;
+ document.querySelectorAll('.ch-chip').forEach(b=>b.classList.toggle('ativo',b.dataset.f===chFiltroSel));
+ const q=($('chBusca')?.value||'').toLowerCase();
+ const lista=arr.filter(a=>a.nome.toLowerCase().includes(q)&&(!chFiltroSel||(chFiltroSel==='pend'?!st(a):st(a)===chFiltroSel)));
+ const bt=(a,v,k,ic,txt)=>`<button class="ch-bt b-${k}${v===k?' sel':''}" onclick="setChamada(${a.id},'${k}')" aria-pressed="${v===k}"><i data-lucide="${ic}"></i><span>${txt}</span></button>`;
+ chamadaBody.innerHTML=lista.map(a=>{const v=st(a),d=gradInfo(a);
+  const fx=COR_FAIXA[a.faixa]||'#9aa0a8',claro=['Branca','Amarela','Laranja'].includes(a.faixa);
+  const freq=d.freq.total?`${d.freq.freq}% de presença`:'sem chamada ainda';
+  return `<article class="ch-al s-${v||'pend'}">
+   <div class="ch-pessoa"><span class="ch-av" style="background:${a.faixa==='Cinza'?'#5f636b':fx};color:${claro?'#1f2329':'#fff'}${a.faixa==='Branca'?';box-shadow:inset 0 0 0 1px #d6d9de':''}">${esc(iniciaisNome(a.nome))}</span>
+    <div><b>${esc(a.nome)}</b><small>Faixa ${esc(a.faixa)} · ${freq}${d.apto?' · <em class="ch-apto">apto → '+esc(d.proxima)+'</em>':''}</small></div></div>
+   <div class="ch-bts">${bt(a,v,'PRESENTE','check','Presente')}${bt(a,v,'FALTA','x','Falta')}${bt(a,v,'JUSTIFICADA','file-text','Justificou')}</div>
+  </article>`}).join('')||`<div class="grad-vazio">${!turma?'Escolha uma turma.':!tot?'Nenhum aluno ativo nesta turma.':'Nenhum aluno neste filtro.'}</div>`;
+ icons();
 }
 /* Linha curta com frequência e situação de graduação (aparece na chamada) */
 function resumoGrad(a){
