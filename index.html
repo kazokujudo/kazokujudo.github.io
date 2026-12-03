@@ -1609,7 +1609,6 @@ function mostrarApp(){
  login.style.display='none';app.style.display='block';
  if(ensureUnidades()&&!CLOUD)store.set(LOCAL_KEY,JSON.stringify(db));
  aplicarPerfil();showTab(primeiraAba());updateSyncBadge();carregarDrive();
- if(matchMedia('(max-width:1024px)').matches)abrirMenu();   // celular/tablet: entra direto no menu
 }
 function aplicarPerfil(){
  document.querySelectorAll('.admin-only').forEach(el=>el.style.display=isSuper()?'':'none');
