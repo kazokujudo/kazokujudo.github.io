@@ -370,6 +370,7 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .membros-bar input{flex:1;min-width:200px}
 .add-membro{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d80018,#a8000e);box-shadow:0 3px 10px rgba(201,0,18,.18)}
 .add-membro svg{width:18px;height:18px}
+.nova-acad{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px}.nova-acad>label:first-child{flex:1 1 260px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.nova-acad .chk{font-size:13px;padding-bottom:10px}.nova-acad-bt{display:flex;gap:8px;margin-left:auto}.nova-acad-bt button{display:inline-flex;align-items:center;gap:6px}.nova-acad-bt svg{width:16px;height:16px}
 #membrosLocal{margin:0 0 12px}
 .cfg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .cfg-tab{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222;border:1px solid #e3e5e8;box-shadow:0 2px 6px #0000000a}
@@ -979,11 +980,17 @@ td{color:#2a2e35}
 </div>
 
 <div id="cfg-academias" class="cfg-pane" style="display:none">
+<div class="membros-bar admin-only">
+<button class="add-membro" onclick="abrirNovaAcademia()"><i data-lucide="plus"></i><span>Adicionar nova academia</span></button>
+</div>
+<div id="novaAcademiaPanel" class="panel" style="display:none">
+<h2 class="panel-title"><i data-lucide="building-2"></i>Nova academia</h2>
+<div class="nova-acad"><label>Nome da academia<input id="uNovaNome" placeholder="Ex.: Kazoku — Polo Centro" onkeydown="if(event.key==='Enter')addUnidade()"></label><label class="chk"><input type="checkbox" id="uNovaMens"> Controla mensalidades</label><div class="nova-acad-bt"><button class="light" onclick="novaAcademiaPanel.style.display='none'">Cancelar</button><button onclick="addUnidade()"><i data-lucide="check"></i> Salvar academia</button></div></div>
+</div>
 <div class="panel">
 <h2 class="panel-title"><i data-lucide="building-2"></i>Academias</h2>
-<p class="muted">O mesmo programa atende as duas academias. Cada turma pertence a uma academia, e o seletor no topo da tela mostra uma academia por vez (ou todas). As mensalidades só aparecem para as academias marcadas abaixo.</p>
+<p class="muted">O mesmo programa atende todas as academias. Cada turma pertence a uma academia, e o seletor no topo da tela mostra uma academia por vez (ou todas). As mensalidades só aparecem para as academias marcadas abaixo.</p>
 <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Nome</th><th>Controla mensalidades</th><th>Turmas</th><th></th></tr></thead><tbody id="unidadesBody"></tbody></table></div>
-<div class="filters admin-only" style="margin-top:10px"><input id="uNovaNome" placeholder="Nome de outra academia"><button onclick="addUnidade()">Adicionar academia</button></div>
 </div>
 </div>
 
@@ -1123,7 +1130,8 @@ function trocarUnidade(){unidadeSel=Number($('unidadeSel').value)||0;store.set(U
 function renderUnidades(){
  unidadesBody.innerHTML=db.unidades.map(u=>`<tr><td>${isAdmin()?`<input value="${esc(u.nome)}" onchange="renomearUnidade(${u.id},this.value)" style="width:100%">`:esc(u.nome)}</td><td><label class="chk"><input type="checkbox" ${u.cobraMensalidade?'checked':''} ${isAdmin()?'':'disabled'} onchange="setCobraUnidade(${u.id},this.checked)"> Sim</label></td><td>${db.turmas.filter(t=>t.unidadeId===u.id).length}</td><td>${isAdmin()&&!db.turmas.some(t=>t.unidadeId===u.id)&&db.unidades.length>1?`<button class="danger" onclick="excluirUnidade(${u.id})">Excluir</button>`:''}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma academia liberada para você.</td></tr>';
 }
-function addUnidade(){if(!isSuper())return;const nome=uNovaNome.value.trim();if(!nome)return alert('Informe o nome da academia.');if(db.unidades.some(u=>u.nome.toLowerCase()===nome.toLowerCase()))return alert('Já existe uma academia com esse nome.');db.unidades.push({id:Math.max(2,...db.unidades.map(u=>u.id))+1,nome,cobraMensalidade:false});uNovaNome.value='';save()}
+function addUnidade(){if(!isSuper())return;const nome=uNovaNome.value.trim();if(!nome)return alert('Informe o nome da academia.');if(db.unidades.some(u=>u.nome.toLowerCase()===nome.toLowerCase()))return alert('Já existe uma academia com esse nome.');db.unidades.push({id:Math.max(2,...db.unidades.map(u=>u.id))+1,nome,cobraMensalidade:uNovaMens.checked});uNovaNome.value='';uNovaMens.checked=false;novaAcademiaPanel.style.display='none';save()}
+function abrirNovaAcademia(){novaAcademiaPanel.style.display='';uNovaNome.value='';uNovaMens.checked=false;uNovaNome.focus();icons()}
 function renomearUnidade(id,nome){if(!isSuper())return;nome=nome.trim();const u=db.unidades.find(x=>x.id===id);if(!u||!nome)return renderAll();u.nome=nome;save()}
 function setCobraUnidade(id,v){if(!isSuper())return;const u=db.unidades.find(x=>x.id===id);if(u){u.cobraMensalidade=v;save()}}
 function excluirUnidade(id){if(!isSuper())return;const u=db.unidades.find(x=>x.id===id);if(u&&confirm('Excluir a academia "'+u.nome+'"?')){db.unidades=db.unidades.filter(x=>x.id!==id);if(unidadeSel===id)unidadeSel=0;save()}}
