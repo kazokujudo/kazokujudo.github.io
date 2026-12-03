@@ -324,6 +324,11 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .wa-mini .wa-logo{width:18px;height:18px;display:block}
 @media(max-width:700px){.wa-float{width:52px;height:52px}.wa-float .wa-logo{width:28px;height:28px}}
 @media print{.wa-float{display:none!important}}
+.membros-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.membros-bar input{flex:1;min-width:200px}
+.add-membro{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d80018,#a8000e);box-shadow:0 3px 10px rgba(201,0,18,.18)}
+.add-membro svg{width:18px;height:18px}
+#membrosLocal{margin:0 0 12px}
 .cfg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .cfg-tab{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222;border:1px solid #e3e5e8;box-shadow:0 2px 6px #0000000a}
 .cfg-tab.active{background:linear-gradient(110deg,#e0001a,#b5000f);color:#fff;border-color:transparent}
@@ -740,11 +745,15 @@ table.dash-table td{padding:8px 12px!important}
 </div>
 
 <div id="cfg-membros" class="cfg-pane">
-<div id="membrosLocal" class="panel"><h2 class="panel-title"><i data-lucide="users-round"></i>Membros</h2><p>Os logins individuais (Sensei, administradores, professores e alunos) funcionam quando a <b>nuvem (Supabase)</b> estiver ligada. Veja o passo a passo no arquivo LEIA-ME.</p></div>
-<div id="membrosNuvem">
-<div class="panel">
-<h2 class="panel-title"><i data-lucide="user-round-plus"></i>Adicionar membro</h2>
-<p class="muted">Cadastre a pessoa com uma <b>senha provisória</b> e já defina o que ela pode ver e editar. Depois envie o e-mail e a senha para ela entrar. Quem criar a conta sozinho pelo app aparece na lista abaixo, em amarelo, esperando liberação.</p>
+<div class="membros-bar">
+<button class="add-membro" onclick="abrirNovoMembro()"><i data-lucide="user-round-plus"></i><span>Adicionar novo membro</span></button>
+<input id="uBusca" placeholder="Buscar membro por nome ou usuário" oninput="renderUsuarios()">
+<button class="light cloud-only" onclick="carregarUsuarios()" title="Recarregar lista"><i data-lucide="refresh-cw"></i></button>
+</div>
+<div id="membrosLocal" class="notice"><b>Modo local (sem nuvem):</b> você já pode montar o cadastro, mas os membros só são criados quando a <b>nuvem (Supabase)</b> estiver ligada. É ela que permite cada pessoa entrar pelo próprio celular, tablet ou computador, com o login dela. Passo a passo no arquivo LEIA-ME.</div>
+<div id="novoMembroPanel" class="panel" style="display:none">
+<div class="panel-title" style="justify-content:space-between"><span style="display:flex;align-items:center;gap:8px"><i data-lucide="user-round-plus"></i>Novo membro</span><button class="light" style="min-height:34px;padding:6px 12px" onclick="fecharNovoMembro()">Fechar</button></div>
+<p class="muted">Preencha os dados, escolha o perfil e o que a pessoa pode ver e editar. Depois envie o usuário e a senha provisória para ela.</p>
 <div class="formgrid">
 <label>Nome completo<input id="mNome" autocomplete="off"></label>
 <label>Usuário ou e-mail<input id="mEmail" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ex.: jessica ou jessica@email.com"></label>
@@ -752,16 +761,10 @@ table.dash-table td{padding:8px 12px!important}
 <label>Perfil<select id="mPerfil" onchange="uSet('novo','role',this.value)"><option value="professor">Professor</option><option value="admin">Administrador</option><option value="aluno">Aluno</option></select></label>
 </div>
 <div id="mAcesso" style="margin-top:12px"></div>
-<div class="actions"><button id="btnAddMembro" onclick="adicionarMembro()">Adicionar membro</button></div>
+<div class="actions"><button id="btnAddMembro" onclick="adicionarMembro()"><i data-lucide="check"></i> Salvar novo membro</button><button class="light" onclick="fecharNovoMembro()">Cancelar</button></div>
 <div id="mResultado"></div>
 </div>
-<div class="panel">
-<h2 class="panel-title"><i data-lucide="user-cog"></i>Membros e acessos</h2>
-<p class="muted">Para cada pessoa: perfil, academias e cada tela como <b>Nenhum</b>, <b>Ver</b> ou <b>Editar</b>. Aluno precisa estar ligado à própria ficha e só vê os dados dele. Desmarque <b>Ativo</b> para bloquear alguém.</p>
-<div class="filters"><input id="uBusca" placeholder="Buscar por nome ou e-mail" oninput="renderUsuarios()"><button class="light" onclick="carregarUsuarios()">Recarregar lista</button></div>
-</div>
 <div id="usuariosBody"></div>
-</div>
 </div>
 
 <div id="cfg-academias" class="cfg-pane" style="display:none">
@@ -1070,7 +1073,7 @@ function aplicarPerfil(){
  document.querySelectorAll('[data-need]').forEach(el=>el.style.display=(isAluno()?false:el.dataset.need.split(' ').every(m=>m==='financeiro'?finVisivel():pode(m)))?'':'none');
  document.querySelectorAll('.cloud-only').forEach(el=>{if(!CLOUD)el.style.display='none'});
  document.querySelectorAll('.local-only').forEach(el=>{if(CLOUD)el.style.display='none'});
- if($('membrosLocal')){membrosLocal.style.display=CLOUD?'none':'';membrosNuvem.style.display=CLOUD?'':'none'}
+ if($('membrosLocal'))membrosLocal.style.display=CLOUD?'none':'';
  document.querySelectorAll('.staff-only').forEach(el=>el.style.display=isAluno()?'none':'');
  atualizarWhats();
  $('who').textContent=CLOUD&&perfil?(perfil.nome+' · '+(NOME_PERFIL[perfil.role]||'')):'';
@@ -1487,12 +1490,15 @@ function acessoHtml(u){
  return `<div class="user-grid"><div><b>Academias que acessa</b><br>${db.unidades.map(x=>`<label class="chk"><input type="checkbox" ${u.unidades.includes(x.id)?'checked':''} onchange="uSet('${u.id}','uni',[${x.id},this.checked])"> ${esc(x.nome)}</label>`).join('<br>')||'<span class="muted">Cadastre academias em Configuração &gt; Academias.</span>'}</div>
    <div><b>O que pode ver e editar</b><table class="perm-table">${MODULOS.map(([k,n])=>`<tr><td>${n}</td><td><select onchange="uSet('${u.id}','perm',['${k}',this.value])"><option value="" ${!u.perms[k]?'selected':''}>Nenhum</option><option value="ver" ${u.perms[k]==='ver'?'selected':''}>Ver</option>${k==='dashboard'||k==='relatorios'?'':`<option value="editar" ${u.perms[k]==='editar'?'selected':''}>Editar</option>`}</select></td></tr>`).join('')}</table></div></div>`;
 }
+function abrirNovoMembro(){novoMembroPanel.style.display='';renderNovoMembro();mResultado.innerHTML='';mNome.focus();novoMembroPanel.scrollIntoView({behavior:'smooth',block:'start'})}
+function fecharNovoMembro(){novoMembroPanel.style.display='none'}
 function renderNovoMembro(){if($('mAcesso')){mPerfil.value=novoMembro.role;mAcesso.innerHTML=acessoHtml(novoMembro);icons()}}
 function renderUsuarios(){
+ if(!CLOUD)usuarios=[{id:'local',nome:'Sensei',email:(masterLocal()?.u||'adminsenseimarcos'),role:'super',ativo:true,unidades:[],perms:{},aluno_id:null}];
  const q=($('uBusca')?.value||'').toLowerCase();
  const lista=usuarios.filter(u=>(u.nome+' '+(u.email||'')).toLowerCase().includes(q)).sort((a,b)=>(b.role==='super')-(a.role==='super')||(semAcesso(b)-semAcesso(a))||a.nome.localeCompare(b.nome));
  usuariosBody.innerHTML=lista.map(u=>{
-  const eu=u.id===perfil?.id,sup=u.role==='super';
+  const eu=u.id===perfil?.id||u.id==='local',sup=u.role==='super';
   return `<div class="user-card ${semAcesso(u)?'sem-acesso':''}" data-uid="${u.id}"><div class="user-head"><div><input value="${esc(u.nome)}" onchange="uSet('${u.id}','nome',this.value)" style="font-weight:700"><br><small>Login: <b>${esc(mostrarLogin(u.email))}</b>${semAcesso(u)?' · <b>sem acesso ainda</b>':''}${!u.ativo?' · <b style="color:#9b0000">bloqueado</b>':''}</small></div>
    <div class="filters"><select ${eu||sup?'disabled':''} onchange="uSet('${u.id}','role',this.value)">${['super','admin','professor','aluno'].filter(r=>r!=='super'||sup).map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${NOME_PERFIL[r]}</option>`).join('')}</select>
    <label class="chk"><input type="checkbox" ${u.ativo?'checked':''} ${eu?'disabled':''} onchange="uSet('${u.id}','ativo',this.checked)"> Ativo</label>
@@ -1502,8 +1508,9 @@ function renderUsuarios(){
 }
 function gerarSenha(){const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=new Uint32Array(8);crypto.getRandomValues(a);a.forEach(n=>r+=c[n%c.length]);return r}
 async function adicionarMembro(){
- if(!CLOUD||!isSuper())return;
+ if(!isSuper())return;
  const out=$('mResultado');out.innerHTML='';
+ if(!CLOUD){out.innerHTML='<div class="notice"><b>Falta ligar a nuvem.</b> Sem ela não há onde criar o login da pessoa. Assim que o Supabase estiver ligado (passo a passo no LEIA-ME), este botão cria o membro na hora, com o usuário e a senha provisória.</div>';return}
  const nome=mNome.value.trim(),login=mEmail.value.trim().toLowerCase(),email=paraEmail(login),senha=mSenha.value;
  if(!nome||!login)return alert('Informe o nome e o usuário (ou e-mail) do membro.');
  if(!/^[a-z0-9._@+-]+$/.test(login))return alert('Usuário só pode ter letras sem acento, números, ponto, hífen ou _ (sem espaços).');
@@ -1538,11 +1545,11 @@ let cfgAtual='membros';
 function cfgTab(t){
  cfgAtual=t;document.querySelectorAll('.cfg-tab').forEach(b=>b.classList.toggle('active',b.dataset.cfg===t));
  document.querySelectorAll('.cfg-pane').forEach(p=>p.style.display=p.id==='cfg-'+t?'':'none');
- if(t==='membros'&&CLOUD){renderNovoMembro();carregarUsuarios()}
+ if(t==='membros'){renderNovoMembro();CLOUD?carregarUsuarios():renderUsuarios()}
  if(t==='academias')renderUnidades();
  icons();
 }
-async function salvarUsuario(id,btn){
+async function salvarUsuario(id,btn){if(!CLOUD)return alert('No modo local o login do Sensei é o deste aparelho. Para trocar a senha, use Configuração > Sistema depois de ligar a nuvem.');
  const u=usuarios.find(x=>x.id===id);if(!u)return;
  if(u.role==='aluno'&&!u.aluno_id&&!confirm('Este aluno ainda não está ligado a nenhuma ficha e não vai ver nada. Salvar assim mesmo?'))return;
  const upd={nome:(u.nome||'').trim()||'Usuário',perms:u.perms,unidades:u.role==='aluno'?[]:u.unidades,aluno_id:u.role==='aluno'?u.aluno_id:null};
