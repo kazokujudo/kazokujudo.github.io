@@ -781,9 +781,10 @@ td{color:#2a2e35}
 }
 
 @media(max-width:700px){.side-user{display:none}}
-/* ===== Celular: menu sanduíche (gaveta lateral) ===== */
+/* ===== Celular e tablet: menu sanduíche (tela cheia) ===== */
 .menu-btn,.menu-fechar,.menu-fundo{display:none}
-@media(max-width:700px){
+@media(max-width:1024px){
+ .main{margin-left:0!important;width:100%!important}
  .sidebar{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100dvh!important;width:min(80vw,290px)!important;min-height:0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;transform:translateX(-105%);transition:transform .25s ease;z-index:400!important;box-shadow:none!important;background:linear-gradient(180deg,#8e0911 0,#74070e 70px,#4a050a 130px,#2a0d10 190px,#171719 250px,#0b0b0c 75%,#000 100%)!important}
  .sidebar.aberto{transform:none;box-shadow:8px 0 30px #0007!important}
  /* tela cheia e centralizado */
@@ -1486,7 +1487,7 @@ function mostrarApp(){
  login.style.display='none';app.style.display='block';
  if(ensureUnidades()&&!CLOUD)store.set(LOCAL_KEY,JSON.stringify(db));
  aplicarPerfil();showTab(primeiraAba());updateSyncBadge();carregarDrive();
- if(matchMedia('(max-width:700px)').matches)abrirMenu();   // celular: entra direto no menu
+ if(matchMedia('(max-width:1024px)').matches)abrirMenu();   // celular/tablet: entra direto no menu
 }
 function aplicarPerfil(){
  document.querySelectorAll('.admin-only').forEach(el=>el.style.display=isSuper()?'':'none');
