@@ -910,6 +910,21 @@ td{color:#2a2e35}
  .main{padding-bottom:84px!important}
 }
 @media(min-width:1025px){.menu-btn span{display:none}}
+/* ===== Celular/tablet: barra fixa no rodapé ===== */
+.barra-inf{display:none}
+@media(max-width:1024px){
+ .topbar .menu-btn{display:none!important}
+ .barra-inf{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;justify-content:space-around;align-items:stretch;background:linear-gradient(180deg,#9b0a12,#6d060c);border-top:1px solid #ffffff1a;padding:4px 4px max(4px,env(safe-area-inset-bottom));box-shadow:0 -4px 14px #00000026}
+ .barra-inf button{flex:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px!important;padding:4px 2px!important;background:transparent!important;color:#ffffffa6!important;border:0!important;border-radius:10px!important;box-shadow:none!important;font-size:10.5px!important;font-weight:600!important;letter-spacing:.2px;position:relative}
+ .barra-inf button svg{width:21px!important;height:21px!important;stroke-width:1.9}
+ .barra-inf button.ativo{color:#fff!important}
+ .barra-inf button.ativo:before{content:"";position:absolute;top:-4px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:#fff}
+ .barra-inf button:active{background:#ffffff14!important}
+ .main{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ .wa-float{bottom:calc(70px + env(safe-area-inset-bottom))!important}
+ body.menu-on .barra-inf{display:none}
+}
+@media print{.barra-inf{display:none!important}}
 </style>
 </head>
 <body>
@@ -1322,6 +1337,13 @@ td{color:#2a2e35}
 </section>
 
 </main>
+<nav class="barra-inf" aria-label="Navegação">
+<button data-bt="dashboard" onclick="showTab('dashboard')"><i data-lucide="house"></i><span>Início</span></button>
+<button data-bt="chamada" onclick="showTab('chamada')"><i data-lucide="clipboard-check"></i><span>Chamada</span></button>
+<button data-bt="alunos" onclick="showTab('alunos');alunoTab('lista')"><i data-lucide="user-round"></i><span>Alunos</span></button>
+<button data-bt="graduacao" onclick="showTab('graduacao');gradTab('acomp')"><i data-lucide="medal"></i><span>Graduação</span></button>
+<button data-bt="menu" onclick="abrirMenu()"><i data-lucide="menu"></i><span>Menu</span></button>
+</nav>
 </div>
 
 <script>
@@ -1748,9 +1770,12 @@ function migrarDadosLocais(){if(!isSuper())return;
 /* =====================================================================
    Navegação
    ===================================================================== */
+function atualizarBarra(id){
+ document.querySelectorAll('.barra-inf [data-bt]').forEach(b=>{const t=b.dataset.bt;if(t!=='menu')b.style.display=podeAba(t)?'':'none';b.classList.toggle('ativo',t===id)});
+}
 function abrirMenu(){sidebar.classList.add('aberto');menuFundo.classList.add('aberto');document.body.classList.add('menu-on')}
 function fecharMenu(){sidebar.classList.remove('aberto');menuFundo.classList.remove('aberto');document.body.classList.remove('menu-on')}
-function showTab(id,btn){fecharMenu();if(id==='dashboard')setTimeout(animarNumeros,30);
+function showTab(id,btn){fecharMenu();setTimeout(()=>atualizarBarra(document.querySelector('.section.active')?.id),0);if(id==='dashboard')setTimeout(animarNumeros,30);
  if(!podeAba(id))id=primeiraAba();
  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active','ro'));$(id).classList.add('active');
  if(nivel(id)===1)$(id).classList.add('ro');   // só leitura: esconde botões de alterar
