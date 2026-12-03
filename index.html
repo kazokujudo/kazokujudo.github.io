@@ -354,6 +354,9 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .graf-vazio{display:grid;place-items:center;height:160px;color:#9aa0a8;font-size:13px}
 .graf table{min-width:0;font-size:13px}
 @media(max-width:900px){.graf-grid{grid-template-columns:1fr}}
+.gd-logo{width:18px;height:18px;flex:none}
+.drive-btn{display:inline-flex;align-items:center;gap:8px;background:#fff!important;color:#2a2e35!important;border:1px solid #e3e6ea}
+.drive-btn:hover{background:#f6f8fb!important}
 .membros-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .membros-bar input{flex:1;min-width:200px}
 .add-membro{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d80018,#a8000e);box-shadow:0 3px 10px rgba(201,0,18,.18)}
@@ -836,7 +839,8 @@ td{color:#2a2e35}
 <div class="panel">
 <h2 class="panel-title"><i data-lucide="database"></i>Backup</h2>
 <p>Baixe uma cópia de segurança dos dados para guardar no computador, no celular ou no Google Drive.</p>
-<div class="actions"><button onclick="backup()">⬇ Baixar backup atual</button></div>
+<div class="actions"><button onclick="backup()">⬇ Baixar backup atual</button><button class="drive-btn" style="display:none" onclick="backupNoDrive()"><svg class="gd-logo" viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Baixar backup e abrir o Drive</button></div>
+<p class="muted drive-dica" style="display:none">Depois de baixar, arraste o arquivo <b>backup_kazoku_...json</b> para a pasta do Drive que vai abrir.</p>
 <p class="muted">Restaurar um backup substitui os dados de todos, por isso só o Sensei faz isso, em <b>Configuração &gt; Sistema</b>.</p>
 </div>
 </section>
@@ -883,6 +887,12 @@ td{color:#2a2e35}
 </div>
 
 <div id="cfg-sistema" class="cfg-pane" style="display:none">
+<div class="panel">
+<h2 class="panel-title"><svg class="gd-logo" viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>Google Drive da Kazoku</h2>
+<p>Cole aqui o link da pasta do Google Drive da Kazoku (no Drive: botão direito na pasta &gt; <b>Compartilhar</b> &gt; <b>Copiar link</b>). O app passa a mostrar atalhos para essa pasta, e o backup pode ser guardado nela.</p>
+<div class="filters"><input id="driveUrl" placeholder="https://drive.google.com/drive/folders/..." style="flex:1;min-width:240px"><button onclick="salvarDrive()">Salvar link</button><button class="light" onclick="abrirDrive()">Abrir pasta</button></div>
+<p id="driveInfo" class="muted" style="margin-top:8px"></p>
+</div>
 <div class="panel">
 <h2 class="panel-title"><i data-lucide="database"></i>Restaurar backup</h2>
 <p>Substitui os alunos, turmas, chamadas, mensalidades e torneios pelos do arquivo<span class="cloud-only">, para todos os usuários</span>. Antes disso o app baixa sozinho uma cópia dos dados atuais.</p>
@@ -1176,7 +1186,7 @@ async function atualizarAgora(){if(!CLOUD)return alert('Modo local: os dados fic
 function mostrarApp(){
  login.style.display='none';app.style.display='block';
  if(ensureUnidades()&&!CLOUD)store.set(LOCAL_KEY,JSON.stringify(db));
- aplicarPerfil();showTab(primeiraAba());updateSyncBadge();
+ aplicarPerfil();showTab(primeiraAba());updateSyncBadge();carregarDrive();
 }
 function aplicarPerfil(){
  document.querySelectorAll('.admin-only').forEach(el=>el.style.display=isSuper()?'':'none');
@@ -1700,6 +1710,30 @@ function renderAll(){
  const vis=alunosVisiveis();sAlunos.textContent=vis.length;sAtivos.textContent=vis.filter(a=>a.status==='ATIVO').length;sPend.textContent=finVisiveis().filter(x=>x.status!=='PAGO').length;
  populateTurmas();renderAlunos();renderTurmas();renderUnidades();renderChamada();if(finVisivel())renderFinanceiro();if(alunoEmEdicao())renderHistorico();renderGraduacaoEventos();renderGraduacaoTable();renderDashboard();renderGraficos();updateSyncBadge();icons();requestAnimationFrame(encaixarDashboard);
 }
+
+/* ---------- Google Drive da Kazoku (link da pasta) ---------- */
+let driveLink='';
+function driveValido(u){return /^https:\/\/(drive|docs)\.google\.com\//i.test(String(u||'').trim())}
+async function carregarDrive(){
+ if(CLOUD&&sb){try{const {data}=await sb.from('academias').select('drive_url').limit(1).maybeSingle();driveLink=data?.drive_url||''}catch(e){}}
+ else driveLink=store.get('kazoku_drive')||'';
+ atualizarDriveUI();
+}
+function atualizarDriveUI(){
+ if($('driveUrl')&&document.activeElement!==driveUrl)driveUrl.value=driveLink;
+ if($('driveInfo'))driveInfo.innerHTML=driveLink?'Pasta configurada. Os atalhos aparecem em <b>Backup</b>'+(isSuper()?' e aqui':'')+'.':'Nenhuma pasta configurada ainda.';
+ document.querySelectorAll('.drive-btn,.drive-dica').forEach(el=>el.style.display=driveLink?'':'none');
+}
+async function salvarDrive(){
+ if(!isSuper())return;
+ const u=driveUrl.value.trim();
+ if(u&&!driveValido(u))return alert('Cole um link do Google Drive (começa com https://drive.google.com/).');
+ if(CLOUD){const {data:ac}=await sb.from('academias').select('id').limit(1).maybeSingle();const {error}=await sb.from('academias').update({drive_url:u||null}).eq('id',ac?.id);if(error)return alert('Não foi possível salvar: '+traduzErro(error))}
+ else store.set('kazoku_drive',u);
+ driveLink=u;atualizarDriveUI();alert(u?'Link do Drive salvo.':'Link do Drive removido.');
+}
+function abrirDrive(){const u=driveLink||driveUrl?.value.trim();if(!driveValido(u))return alert('Configure primeiro o link da pasta do Drive em Configuração > Sistema.');window.open(u,'_blank','noopener')}
+function backupNoDrive(){backup();setTimeout(abrirDrive,600)}
 
 /* ---------- Dados de exemplo (para conhecer o sistema) ---------- */
 function ymdMenos(dias){const d=new Date(hoje()+'T12:00:00');d.setDate(d.getDate()-dias);return ymd(d)}
