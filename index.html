@@ -722,6 +722,11 @@ td{color:#2a2e35}
  .dh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;z-index:1}
  .dh-top small{font-size:12px;opacity:.8;text-transform:capitalize}
  .dh-top h2{font-size:21px!important;margin:2px 0 0!important;color:#fff}
+ .dash-hero.fechado{display:none}
+ .dash-hero.saindo{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
+ .dh-dir{display:flex;align-items:center;gap:6px}
+ .dh-x{display:grid!important;place-items:center;width:32px!important;height:32px!important;min-height:0!important;padding:0!important;border-radius:50%!important;background:#00000033!important;color:#fff!important;border:0!important;box-shadow:none}
+ .dh-x svg{width:17px!important;height:17px!important}
  .dh-ic{width:38px;height:38px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;flex:none}.dh-ic svg{width:20px;height:20px}
  .dh-aulas{display:flex;flex-direction:column;gap:6px;margin-top:12px;position:relative;z-index:1}
  .dh-aulas>b{font-size:12px;font-weight:600;opacity:.85;text-transform:uppercase;letter-spacing:.5px}
@@ -2589,6 +2594,8 @@ function linhasProxGrad(){if(innerWidth<=700)return 6;const h=innerHeight;return
 function corFaixaSolida(f){return f==='Cinza'?'#5f636b':f==='Azul Ponta Amarela'?'#1d4ed8':(COR_FAIXA[f]||'#9aa0a8')}
 function renderDashHero(){
  const el=$('dashHero');if(!el)return;
+ if(store.get('kazoku_hero_fechado')===hoje()){el.innerHTML='';el.classList.add('fechado');return}
+ el.classList.remove('fechado');
  const h=new Date().getHours(),saud=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
  const nome=(perfil?.nome||'').split(' ').slice(0,2).join(' ');
  const dataTxt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
@@ -2596,9 +2603,10 @@ function renderDashHero(){
  const aulas=turmasVisiveis().filter(t=>(t.dias||'').split(', ').includes(dia)).sort((a,b)=>String(a.horario).localeCompare(String(b.horario)));
  const podeCh=pode('chamada');
  const feitas=t=>db.chamada.some(c=>c.data===hoje()&&c.turma===t.nome);
- el.innerHTML=`<div class="dh-top"><div><small>${dataTxt}</small><h2>${saud}${nome?', '+esc(nome):''}!</h2></div><span class="dh-ic"><i data-lucide="${h<18?'sun':'moon'}"></i></span></div>
+ el.innerHTML=`<div class="dh-top"><div><small>${dataTxt}</small><h2>${saud}${nome?', '+esc(nome):''}!</h2></div><div class="dh-dir"><span class="dh-ic"><i data-lucide="${h<18?'sun':'moon'}"></i></span><button class="dh-x" onclick="fecharHero()" aria-label="Fechar" title="Fechar (volta amanhã)"><i data-lucide="x"></i></button></div></div>
  <div class="dh-aulas"><b>${aulas.length?'Aulas de hoje':'Nenhuma aula hoje'}</b>${aulas.map(t=>`<button class="dh-aula${feitas(t)?' feita':''}" ${podeCh?`data-t="${esc(t.nome)}" onclick="abrirChamadaTurma(this.dataset.t)"`:'disabled'}><span class="dh-hora">${esc(t.horario||'--:--')}</span><span class="dh-nome">${esc(t.nome)}</span><span class="dh-st">${feitas(t)?'<i data-lucide="circle-check"></i>feita':'<i data-lucide="clipboard-check"></i>chamada'}</span></button>`).join('')}</div>`;
 }
+function fecharHero(){store.set('kazoku_hero_fechado',hoje());const el=$('dashHero');el.classList.add('saindo');setTimeout(()=>{el.innerHTML='';el.classList.remove('saindo');el.classList.add('fechado')},220)}
 function abrirChamadaTurma(nome){showTab('chamada');cData.value=hoje();if([...cTurma.options].some(o=>o.value===nome))cTurma.value=nome;renderChamada()}
 function renderProxCards(dados){
  const el=$('proxGradCards');if(!el)return;
