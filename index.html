@@ -357,6 +357,14 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .gd-logo{width:18px;height:18px;flex:none}
 .drive-btn{display:inline-flex;align-items:center;gap:8px;background:#fff!important;color:#2a2e35!important;border:1px solid #e3e6ea}
 .drive-btn:hover{background:#f6f8fb!important}
+.imp-btn{display:inline-flex;align-items:center;gap:8px;background:#fff!important;color:#2a2e35!important;border:1px solid #e3e6ea}
+.imp-btn svg{width:17px;height:17px;color:#16803c}
+.imp-arquivo{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d80018,#a8000e);color:#fff;border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer}
+.imp-arquivo svg{width:17px;height:17px}
+.imp-mapa{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}
+.imp-previa{max-height:min(48vh,420px);overflow:auto;border:1px solid #eceef1;border-radius:10px}
+.imp-previa table{min-width:760px}
+#impResumo .badge{margin:2px 4px 2px 0}
 .membros-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .membros-bar input{flex:1;min-width:200px}
 .add-membro{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d80018,#a8000e);box-shadow:0 3px 10px rgba(201,0,18,.18)}
@@ -709,6 +717,27 @@ td{color:#2a2e35}
 <div class="actions"><button id="studentSave" onclick="saveAluno()">Adicionar aluno</button><button class="light" onclick="clearAlunoForm()">Limpar</button></div>
 <input type="hidden" id="aId">
 </div>
+<div id="importPanel" class="panel edit-ctl" style="display:none">
+<div class="panel-title" style="justify-content:space-between"><span style="display:flex;align-items:center;gap:8px"><i data-lucide="file-spreadsheet"></i>Importar alunos de planilha</span><button class="light" style="min-height:34px;padding:6px 12px" onclick="fecharImportacao()">Fechar</button></div>
+<div id="impPassos" data-passo="1">
+<p class="muted">Escolha a planilha (Excel <b>.xlsx</b>, <b>.xls</b> ou <b>.csv</b>). No celular, o seletor de arquivos também mostra o <b>Google Drive</b>. A primeira linha deve ter os títulos das colunas (Nome, Turma, Faixa, Nascimento...). Não sabe como montar? <a href="#" onclick="baixarModeloPlanilha();return false">Baixe a planilha modelo</a>.</p>
+<label class="button imp-arquivo"><i data-lucide="upload"></i> Escolher planilha<input id="impArquivo" type="file" accept=".xlsx,.xls,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" onchange="lerPlanilha(event)" style="display:none"></label>
+<div id="impEtapa2" style="display:none;margin-top:14px">
+<p id="impInfo"></p>
+<div id="impMapa" class="formgrid imp-mapa"></div>
+<div class="formgrid" style="margin-top:12px">
+<label>Turma para quem vier sem turma (ou com turma não cadastrada)<select id="impTurmaPadrao" onchange="renderPrevia()"></select></label>
+<div id="impCriarTurmasBox"><label class="chk" style="margin-top:22px"><input type="checkbox" id="impCriarTurmas" checked onchange="renderPrevia()"> Criar automaticamente as turmas que não existem, na academia:</label><select id="impUnidade" style="margin-top:6px"></select></div>
+<label class="chk" style="margin-top:22px"><input type="checkbox" id="impAtualizar" onchange="renderPrevia()"> Atualizar os alunos que já estão cadastrados (mesmo nome)</label>
+</div>
+<h3 style="margin-top:14px">Prévia</h3>
+<p id="impResumo"></p>
+<div id="impPrevia" class="table-wrap imp-previa"></div>
+<div class="actions"><button id="btnImportar" onclick="executarImportacao()">Importar</button><button class="light" onclick="impReset()">Escolher outra planilha</button></div>
+</div>
+<div id="impResultado"></div>
+</div>
+</div>
 <div id="histPanel" class="panel edit-ctl" style="display:none">
 <h3>Histórico de graduações</h3>
 <p class="muted">Registre aqui as graduações antigas (ex.: as da planilha do Excel). As novas entram sozinhas quando você usa <b>Graduar</b>.</p>
@@ -716,7 +745,7 @@ td{color:#2a2e35}
 <div class="filters" style="margin-top:10px"><select id="hFaixa"></select><input id="hData" type="date"><button onclick="addHistorico()">Adicionar</button></div>
 </div>
 <div class="panel">
-<div class="actions no-print"><input id="studentSearch" placeholder="Pesquisar aluno..." oninput="renderAlunos()" style="max-width:300px"><button class="gray edit-ctl" onclick="deleteAllInactive()">Excluir todos os inativos</button></div>
+<div class="actions no-print"><button class="edit-ctl imp-btn" onclick="abrirImportacao()"><i data-lucide="file-spreadsheet"></i> Importar planilha (Excel)</button><input id="studentSearch" placeholder="Pesquisar aluno..." oninput="renderAlunos()" style="max-width:300px"><button class="gray edit-ctl" onclick="deleteAllInactive()">Excluir todos os inativos</button></div>
 <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Pai / telefone</th><th>Mãe / telefone</th><th>Turma</th><th>Faixa</th><th>Status</th><th>Ações</th></tr></thead><tbody id="alunosBody"></tbody></table></div>
 </div>
 </section>
@@ -899,6 +928,11 @@ td{color:#2a2e35}
 <div class="actions"><label class="button">⬆ Escolher arquivo de backup (.json)
 <input id="backupFile" type="file" accept=".json,application/json" onchange="restoreBackup(event)" style="display:none"></label></div>
 <div id="backupInfo" class="notice">Selecione um arquivo <b>.json</b> de backup para restaurar os dados.</div>
+</div>
+<div class="panel">
+<h2 class="panel-title"><i data-lucide="file-spreadsheet"></i>Importar alunos do Excel</h2>
+<p>Traga de uma vez os alunos que estão nas planilhas do Excel (ou do Google Drive): o app reconhece as colunas, mostra uma prévia e cadastra todos.</p>
+<div class="actions"><button onclick="abrirImportacao()">Importar planilha</button><button class="light" onclick="baixarModeloPlanilha()">Baixar planilha modelo</button></div>
 </div>
 <div class="panel">
 <h2 class="panel-title"><i data-lucide="graduation-cap"></i>Alunos de exemplo</h2>
@@ -1709,6 +1743,146 @@ function renderAll(){
  populateUnidades();aplicarPerfil();
  const vis=alunosVisiveis();sAlunos.textContent=vis.length;sAtivos.textContent=vis.filter(a=>a.status==='ATIVO').length;sPend.textContent=finVisiveis().filter(x=>x.status!=='PAGO').length;
  populateTurmas();renderAlunos();renderTurmas();renderUnidades();renderChamada();if(finVisivel())renderFinanceiro();if(alunoEmEdicao())renderHistorico();renderGraduacaoEventos();renderGraduacaoTable();renderDashboard();renderGraficos();updateSyncBadge();icons();requestAnimationFrame(encaixarDashboard);
+}
+
+/* =====================================================================
+   Importar alunos de planilha (Excel .xlsx/.xls ou .csv)
+   1) lê o arquivo  2) acha o cabeçalho  3) reconhece as colunas
+   4) mostra a prévia com avisos  5) cadastra (cria turmas se permitido)
+   ===================================================================== */
+const CAMPOS_IMPORT=[
+ ['nome','Nome do aluno *',['nome','aluno','nome do aluno','nome completo','atleta','judoca']],
+ ['nasc','Data de nascimento',['nascimento','data de nascimento','dt nascimento','data nasc','nasc','aniversario','aniversário','dn']],
+ ['tel','Telefone do aluno',['telefone','tel','celular','whatsapp','fone','contato','telefone do aluno']],
+ ['pai','Nome do pai',['pai','nome do pai']],
+ ['telPai','Telefone do pai',['telefone do pai','tel pai','celular pai','fone pai']],
+ ['mae','Nome da mãe',['mae','mãe','nome da mae','nome da mãe']],
+ ['telMae','Telefone da mãe',['telefone da mae','telefone da mãe','tel mae','tel mãe','celular mae','fone mae']],
+ ['turma','Turma',['turma','classe','grupo','horario','horário','turno']],
+ ['faixa','Faixa',['faixa','graduacao atual','graduação atual','kyu','cor da faixa']],
+ ['dataMatricula','Data da matrícula',['matricula','matrícula','data matricula','data da matricula','inicio','início','entrada','data de entrada']],
+ ['dataUltimaGraduacao','Data da última graduação',['ultima graduacao','última graduação','data graduacao','data da graduacao','data da última graduação','graduou','data exame','exame']],
+ ['status','Situação (ativo/inativo)',['status','situacao','situação','ativo']],
+ ['valor','Mensalidade (R$)',['mensalidade','valor','valor mensal','mensal','preco','preço']],
+ ['venc','Dia do vencimento',['vencimento','dia vencimento','dia do vencimento','venc','dia pagamento']],
+ ['obs','Observações',['obs','observacao','observação','observacoes','observações','anotacoes','notas']]
+];
+let impLinhas=[],impCab=[],impMapa={},impNomeArquivo='';
+function semAcento(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function carregarSheetJS(){return new Promise((ok,erro)=>{if(window.XLSX)return ok();const sc=document.createElement('script');sc.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';sc.onload=()=>ok();sc.onerror=()=>erro(new Error('Sem internet para abrir arquivos do Excel. Salve a planilha como CSV ou tente de novo com internet.'));document.head.appendChild(sc)})}
+function abrirImportacao(){
+ if(!pode('alunos','editar'))return alert('Você não tem permissão para cadastrar alunos.');
+ showTab('alunos');importPanel.style.display='';impReset();importPanel.scrollIntoView({behavior:'smooth',block:'start'});icons();
+}
+function fecharImportacao(){importPanel.style.display='none';impReset()}
+function impReset(){impLinhas=[];impCab=[];impMapa={};impNomeArquivo='';$('impArquivo').value='';$('impEtapa2').style.display='none';$('impResultado').innerHTML='';$('impPassos').dataset.passo='1'}
+function parseCSV(txt){
+ txt=txt.replace(/^\ufeff/,'');const sep=(txt.split('\n')[0].match(/;/g)||[]).length>=(txt.split('\n')[0].match(/,/g)||[]).length?';':',';
+ const linhas=[];let campo='',linha=[],aspas=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(aspas){if(c==='"'){if(txt[i+1]==='"'){campo+='"';i++}else aspas=false}else campo+=c}
+  else if(c==='"')aspas=true;else if(c===sep){linha.push(campo);campo=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;linha.push(campo);linhas.push(linha);linha=[];campo=''}else campo+=c}
+ if(campo!==''||linha.length){linha.push(campo);linhas.push(linha)}
+ return linhas;
+}
+async function lerPlanilha(ev){
+ const f=ev.target.files?.[0];if(!f)return;impNomeArquivo=f.name;const res=$('impResultado');res.innerHTML='<div class="notice">Lendo '+esc(f.name)+'...</div>';
+ try{
+  let linhas;
+  if(/\.csv$|\.txt$/i.test(f.name)){linhas=parseCSV(await f.text())}
+  else{await carregarSheetJS();const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});
+   const nomes=wb.SheetNames;let melhor=nomes[0],maior=-1;
+   nomes.forEach(n=>{const r=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''});if(r.length>maior){maior=r.length;melhor=n}});
+   linhas=XLSX.utils.sheet_to_json(wb.Sheets[melhor],{header:1,defval:'',raw:true});if(nomes.length>1)res.innerHTML=`<div class="notice">A planilha tem ${nomes.length} abas; usei a aba <b>${esc(melhor)}</b> (a que tem mais linhas).</div>`;else res.innerHTML=''}
+  linhas=linhas.filter(l=>l.some(c=>String(c??'').trim()!==''));
+  if(!linhas.length)throw new Error('A planilha está vazia.');
+  // cabeçalho = a primeira linha (entre as 10 primeiras) que mais parece cabeçalho
+  let hIdx=0,hPontos=-1;linhas.slice(0,10).forEach((l,i)=>{const p=l.filter(c=>CAMPOS_IMPORT.some(([,,sin])=>sin.includes(semAcento(c)))).length;if(p>hPontos){hPontos=p;hIdx=i}});
+  impCab=linhas[hIdx].map((c,i)=>String(c??'').trim()||('Coluna '+(i+1)));impLinhas=linhas.slice(hIdx+1);
+  impMapa={};CAMPOS_IMPORT.forEach(([k,,sin])=>{let idx=impCab.findIndex(c=>sin.includes(semAcento(c)));if(idx<0)idx=impCab.findIndex(c=>sin.some(s=>s.length>3&&semAcento(c).includes(s)));if(idx>=0&&!Object.values(impMapa).includes(idx))impMapa[k]=idx});
+  if(impMapa.nome==null)impMapa.nome=0;
+  renderMapeamento();$('impEtapa2').style.display='';$('impPassos').dataset.passo='2';
+ }catch(e){res.innerHTML='<div class="notice err"><b>Não consegui ler o arquivo:</b> '+esc(e.message||e)+'</div>'}
+}
+function renderMapeamento(){
+ $('impInfo').innerHTML=`<b>${esc(impNomeArquivo)}</b>: ${impLinhas.length} linha(s) de dados, ${impCab.length} coluna(s). Confira abaixo qual coluna da planilha vai para cada campo do app (já preenchi o que reconheci).`;
+ $('impMapa').innerHTML=CAMPOS_IMPORT.map(([k,rot])=>`<label>${rot}<select onchange="impMapa['${k}']=this.value===''?undefined:Number(this.value);renderPrevia()"><option value="">— não importar —</option>${impCab.map((c,i)=>`<option value="${i}" ${impMapa[k]===i?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`).join('');
+ const tur=[...turmasVisiveis()].sort((a,b)=>a.nome.localeCompare(b.nome));
+ $('impTurmaPadrao').innerHTML='<option value="">— deixar sem turma —</option>'+tur.map(t=>`<option value="${esc(t.nome)}">${esc(t.nome)}</option>`).join('');
+ if(!isSuper()&&tur[0])$('impTurmaPadrao').value=tur[0].nome;
+ $('impUnidade').innerHTML=db.unidades.filter(u=>noFiltroUnidade(u.id)||isSuper()).map(u=>`<option value="${u.id}">${esc(u.nome)}</option>`).join('');
+ if(unidadeSel)$('impUnidade').value=String(unidadeSel);
+ $('impCriarTurmasBox').style.display=pode('turmas','editar')?'':'none';
+ renderPrevia();
+}
+function valorCel(l,k){const i=impMapa[k];if(i==null)return '';const v=l[i];return v instanceof Date?v:String(v??'').trim()}
+function paraData(v){
+ if(v==null||v==='')return '';
+ if(v instanceof Date&&!isNaN(v))return ymd(new Date(v.getTime()+12*3600e3));
+ const s=String(v).trim();let m;
+ if(/^\d{4,5}(\.\d+)?$/.test(s)&&Number(s)>20000&&Number(s)<80000){const d=new Date(Date.UTC(1899,11,30)+Number(s)*864e5);return d.toISOString().slice(0,10)}
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)){const t=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));if(t.getMonth()!==Number(m[2])-1)return 'invalida';return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`}
+ if(m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/)){let y=Number(m[3]);if(y<100)y+=y>(new Date().getFullYear()%100)?1900:2000;const d=Number(m[1]),mo=Number(m[2]);const t=new Date(y,mo-1,d);if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return 'invalida';return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+ return 'invalida';
+}
+function paraFaixa(v){
+ const s=semAcento(v);if(!s)return '';
+ if(s.includes('ponta')||(s.includes('azul')&&s.includes('amarel')))return 'Azul Ponta Amarela';
+ const f=FAIXAS.find(f=>semAcento(f)===s)||FAIXAS.find(f=>s.includes(semAcento(f)));
+ if(f)return f;
+ const sin={'branco':'Branca','cinza':'Cinza','amarelo':'Amarela','laranjada':'Laranja','roxo':'Roxa','marron':'Marrom','preto':'Preta','black':'Preta','dan':'Preta'};
+ const k=Object.keys(sin).find(x=>s.includes(x));return k?sin[k]:'invalida';
+}
+function paraValor(v){const s=String(v??'').replace(/[^\d,.-]/g,'');if(!s)return '';const n=Number(s.includes(',')?s.replace(/\./g,'').replace(',','.'):s);return isNaN(n)?'':String(n)}
+function linhaParaAluno(l){
+ const a={nome:String(valorCel(l,'nome')).replace(/\s+/g,' ').trim(),nasc:paraData(valorCel(l,'nasc')),tel:String(valorCel(l,'tel')),pai:String(valorCel(l,'pai')),telPai:String(valorCel(l,'telPai')),mae:String(valorCel(l,'mae')),telMae:String(valorCel(l,'telMae')),turma:String(valorCel(l,'turma')),faixa:paraFaixa(valorCel(l,'faixa')),dataMatricula:paraData(valorCel(l,'dataMatricula')),dataUltimaGraduacao:paraData(valorCel(l,'dataUltimaGraduacao')),status:/inativ|nao|não|saiu|trancad|desist/i.test(String(valorCel(l,'status')))?'INATIVO':'ATIVO',valor:paraValor(valorCel(l,'valor')),venc:String(valorCel(l,'venc')).replace(/\D/g,''),obs:String(valorCel(l,'obs'))};
+ const avisos=[];
+ ['nasc','dataMatricula','dataUltimaGraduacao'].forEach(k=>{if(a[k]==='invalida'){avisos.push('data inválida ('+(k==='nasc'?'nascimento':k==='dataMatricula'?'matrícula':'graduação')+')');a[k]=''}});
+ if(a.faixa==='invalida'){avisos.push('faixa não reconhecida: '+valorCel(l,'faixa'));a.faixa='Branca'}
+ if(!a.faixa)a.faixa='Branca';
+ if(a.venc&&(Number(a.venc)<1||Number(a.venc)>31)){avisos.push('vencimento inválido');a.venc=''}
+ return {a,avisos};
+}
+function analisarImportacao(){
+ const existentes=new Map(db.alunos.map(x=>[semAcento(x.nome),x]));const turmas=new Set(db.turmas.map(t=>t.nome.toLowerCase()));const vistos=new Set();
+ return impLinhas.map(l=>{const r=linhaParaAluno(l);const chave=semAcento(r.a.nome);
+  if(!r.a.nome){r.erro='sem nome';return r}
+  if(vistos.has(chave)){r.erro='repetido na planilha';return r}vistos.add(chave);
+  r.existe=existentes.get(chave)||null;
+  if(r.a.turma&&!turmas.has(r.a.turma.toLowerCase()))r.turmaNova=true;
+  return r});
+}
+function renderPrevia(){
+ const an=analisarImportacao();const ok=an.filter(r=>!r.erro),novos=ok.filter(r=>!r.existe).length,exist=ok.filter(r=>r.existe).length,err=an.length-ok.length;
+ const turNovas=[...new Set(ok.filter(r=>r.turmaNova).map(r=>r.a.turma))];
+ $('impResumo').innerHTML=`<span class="badge ok">${novos} novo(s)</span> <span class="badge warn">${exist} já cadastrado(s)</span>${err?` <span class="badge no">${err} com erro (não entram)</span>`:''}${turNovas.length?` <span class="badge">${turNovas.length} turma(s) não cadastrada(s): ${turNovas.map(esc).join(', ')}</span>`:''}`;
+ $('impPrevia').innerHTML=`<table><tr><th></th><th>Nome</th><th>Turma</th><th>Faixa</th><th>Nascimento</th><th>Matrícula</th><th>Última graduação</th><th>Situação</th><th>Avisos</th></tr>${an.slice(0,200).map(r=>`<tr${r.erro?' style="opacity:.55"':''}><td>${r.erro?'<span class="badge no">erro</span>':r.existe?'<span class="badge warn">já existe</span>':'<span class="badge ok">novo</span>'}</td><td><b>${esc(r.a.nome||'—')}</b></td><td>${esc(r.a.turma||'—')}${r.turmaNova?' <small>(nova)</small>':''}</td><td>${faixaHtml(r.a.faixa)}</td><td>${fmtData(r.a.nasc)}</td><td>${fmtData(r.a.dataMatricula)}</td><td>${fmtData(r.a.dataUltimaGraduacao)}</td><td>${r.a.status}</td><td><small>${esc([r.erro,...r.avisos].filter(Boolean).join('; '))}</small></td></tr>`).join('')}</table>${an.length>200?`<p class="muted">Mostrando 200 de ${an.length} linhas.</p>`:''}`;
+ $('btnImportar').textContent=`Importar ${novos+( $('impAtualizar').checked?exist:0)} aluno(s)`;
+}
+function executarImportacao(){
+ if(bloq('alunos'))return;
+ const an=analisarImportacao().filter(r=>!r.erro);const atualizar=$('impAtualizar').checked;const criarTurmas=$('impCriarTurmas').checked&&pode('turmas','editar');const padrao=$('impTurmaPadrao').value;const uni=Number($('impUnidade').value)||db.unidades[0]?.id||1;
+ const alvo=an.filter(r=>!r.existe||atualizar);if(!alvo.length)return alert('Nada para importar.');
+ if(!confirm(`Importar ${alvo.length} aluno(s)${CLOUD?' (serão enviados para a nuvem)':''}?`))return;
+ const nomesTurma=new Map(db.turmas.map(t=>[t.nome.toLowerCase(),t.nome]));let turmasCriadas=0,semTurma=0,novos=0,atual=0;
+ alvo.forEach(({a,existe})=>{
+  let turma=a.turma?nomesTurma.get(a.turma.toLowerCase())||'':'';
+  if(a.turma&&!turma){if(criarTurmas){db.turmas.push({id:newId(),nome:a.turma,unidadeId:uni,frequencia:2,dias:'Seg, Qua',horario:''});nomesTurma.set(a.turma.toLowerCase(),a.turma);turma=a.turma;turmasCriadas++}else turma=padrao}
+  if(!a.turma)turma=padrao;
+  if(!turma)semTurma++;
+  const historico=a.dataUltimaGraduacao?[{data:a.dataUltimaGraduacao,faixa:a.faixa}]:[];
+  if(existe){Object.keys(a).forEach(k=>{if(k==='status'||k==='faixa'||a[k])existe[k]=a[k]});existe.turma=turma||existe.turma;if(historico.length&&!(existe.historico||[]).some(h=>h.data===historico[0].data))existe.historico=[...(existe.historico||[]),...historico];atual++}
+  else{db.alunos.push({id:newId(),...a,turma,dataMatricula:a.dataMatricula||hoje(),historico});novos++}
+ });
+ save();
+ $('impResultado').innerHTML=`<div class="notice"><b>Importação concluída.</b> ${novos} aluno(s) novo(s)${atual?`, ${atual} atualizado(s)`:''}${turmasCriadas?`, ${turmasCriadas} turma(s) criada(s) (confira dias e horários em Turmas)`:''}${semTurma?`. ${semTurma} aluno(s) ficaram sem turma: ajuste no cadastro`:''}.</div>`;
+ $('impEtapa2').style.display='none';$('impArquivo').value='';
+}
+function baixarModeloPlanilha(){
+ const cab=['Nome','Data de nascimento','Telefone','Pai','Telefone do pai','Mãe','Telefone da mãe','Turma','Faixa','Data da matrícula','Data da última graduação','Situação','Mensalidade','Vencimento','Observações'];
+ const ex=['João da Silva','15/03/2014','(16) 99999-0000','José da Silva','(16) 99999-1111','Maria da Silva','(16) 99999-2222','Kids A','Amarela','10/02/2023','05/12/2025','Ativo','120,00','10',''];
+ const csv='\ufeff'+[cab,ex].map(l=>l.map(c=>/[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c).join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='modelo_alunos_kazoku.csv';document.body.appendChild(a);a.click();a.remove();
 }
 
 /* ---------- Google Drive da Kazoku (link da pasta) ---------- */
