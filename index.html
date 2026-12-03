@@ -371,11 +371,12 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .add-membro{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d80018,#a8000e);box-shadow:0 3px 10px rgba(201,0,18,.18)}
 .add-membro svg{width:18px;height:18px}
 .al-msg{align-self:center;font-size:13px;font-weight:600;color:#16803c}
+@media(max-width:700px){.cfg-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin-bottom:10px;padding-bottom:2px}.cfg-tabs::-webkit-scrollbar{display:none}.cfg-tabs>button{width:auto!important;flex:none!important;min-height:36px!important;padding:6px 12px!important;font-size:13px!important;white-space:nowrap}.cfg-tabs>button svg{width:16px;height:16px}}
 .nova-acad{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px}.nova-acad>label:first-child{flex:1 1 260px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.nova-acad .chk{font-size:13px;padding-bottom:10px}.nova-acad-bt{display:flex;gap:8px;margin-left:auto}.nova-acad-bt button{display:inline-flex;align-items:center;gap:6px}.nova-acad-bt svg{width:16px;height:16px}
 #membrosLocal{margin:0 0 12px}
 .cfg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.cfg-tab,.al-tab,.tu-tab,.fi-tab{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222;border:1px solid #e3e5e8;box-shadow:0 2px 6px #0000000a}
-.cfg-tab.active,.al-tab.active,.tu-tab.active,.fi-tab.active{background:linear-gradient(110deg,#e0001a,#b5000f);color:#fff;border-color:transparent}
+.cfg-tab,.al-tab,.tu-tab,.fi-tab,.gr-tab,.rl-tab{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222;border:1px solid #e3e5e8;box-shadow:0 2px 6px #0000000a}
+.cfg-tab.active,.al-tab.active,.tu-tab.active,.fi-tab.active,.gr-tab.active,.rl-tab.active{background:linear-gradient(110deg,#e0001a,#b5000f);color:#fff;border-color:transparent}
 .login-alt{margin-top:12px;font-size:14px}.login-alt a{color:var(--red);font-weight:700;cursor:pointer}
 
 /* ===== Ajuste automático ao tamanho da tela (sem precisar mexer no zoom) =====
@@ -575,7 +576,7 @@ td{color:#2a2e35}
   label.button{min-height:40px;font-size:14px;padding:8px 14px}
   .filters{gap:8px}
   .user-card{border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
-  .cfg-tab,.al-tab,.tu-tab,.fi-tab{min-height:38px;padding:7px 14px;font-size:14px}
+  .cfg-tab,.al-tab,.tu-tab,.fi-tab,.gr-tab,.rl-tab{min-height:38px;padding:7px 14px;font-size:14px}
   .class-form{grid-template-columns:2fr 1.4fr 1.1fr 1fr!important;gap:12px 14px}
 }
 @media(min-width:1200px){#alunos .formgrid,#financeiro .formgrid,#graduacao .formgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -722,8 +723,8 @@ td{color:#2a2e35}
 <button data-tab="turmas" onclick="showTab('turmas',this);turmaTab('lista')"><i data-lucide="users-round"></i><span>Turmas</span></button>
 <button data-tab="chamada" onclick="showTab('chamada',this)"><i data-lucide="clipboard-check"></i><span>Chamada</span></button>
 <button data-tab="financeiro" class="fin-only" onclick="showTab('financeiro',this);finTab('lista')"><i data-lucide="credit-card"></i><span>Mensalidades</span></button>
-<button data-tab="graduacao" onclick="showTab('graduacao',this)"><i data-lucide="medal"></i><span>Graduação</span></button>
-<button data-tab="relatorios" onclick="showTab('relatorios',this)"><i data-lucide="chart-column"></i><span>Relatórios</span></button>
+<button data-tab="graduacao" onclick="showTab('graduacao',this);gradTab('acomp')"><i data-lucide="medal"></i><span>Graduação</span></button>
+<button data-tab="relatorios" onclick="showTab('relatorios',this);relTab('graficos')"><i data-lucide="chart-column"></i><span>Relatórios</span></button>
 <button data-tab="backup" onclick="showTab('backup',this)"><i data-lucide="database"></i><span>Backup</span></button>
 <button data-tab="config" class="admin-only" onclick="showTab('config',this)"><i data-lucide="settings"></i><span>Configuração</span></button>
 </div>
@@ -764,7 +765,7 @@ td{color:#2a2e35}
 <button class="quick-btn" data-need="turmas" onclick="showTab('turmas');turmaTab('lista')"><i data-lucide="users-round"></i><span>Gerenciar <br>turmas</span></button>
 <button class="quick-btn" data-need="chamada" onclick="showTab('chamada')"><i data-lucide="clipboard-check"></i><span>Fazer <br>chamada</span></button>
 <button class="quick-btn fin-only" data-need="financeiro" onclick="showTab('financeiro');finTab('lista')"><i data-lucide="credit-card"></i><span>Mensalidades</span></button>
-<button class="quick-btn" data-need="graduacao" onclick="showTab('graduacao')"><i data-lucide="medal"></i><span>Graduação <br>de faixas</span></button>
+<button class="quick-btn" data-need="graduacao" onclick="showTab('graduacao');gradTab('acomp')"><i data-lucide="medal"></i><span>Graduação <br>de faixas</span></button>
 </div></div>
 <div id="migracaoBox" class="panel" style="display:none"></div>
 </section>
@@ -887,6 +888,12 @@ td{color:#2a2e35}
 </section>
 
 <section id="graduacao" class="section">
+<div class="cfg-tabs no-print">
+<button class="gr-tab active" data-gr="acomp" onclick="gradTab('acomp')"><i data-lucide="award"></i><span>Acompanhamento</span></button>
+<button class="gr-tab" data-gr="torneios" onclick="gradTab('torneios')"><i data-lucide="trophy"></i><span>Torneios e atuações</span></button>
+<button class="gr-tab edit-ctl" data-gr="vincular" onclick="gradTab('vincular')"><i data-lucide="circle-plus"></i><span>Vincular torneio</span></button>
+</div>
+<div id="gr-acomp" class="gr-pane">
 <div class="grad-info"><i data-lucide="award"></i><div><b>Como funciona?</b> O sistema verifica o tempo desde a última graduação (ou, se não houver, desde a matrícula) e a frequência registrada na chamada nesse período. Para estar apto, o aluno precisa cumprir o tempo mínimo da faixa e ter <b>75% ou mais de presença</b>. Use <b>Graduar</b> para passar o aluno para a próxima faixa com a data de hoje.</div></div>
 <div class="grad-stats">
 <button class="gs gs-total" onclick="gradFiltro.value='';renderGraduacaoTable()"><i data-lucide="users-round"></i><div><span>Total de alunos</span><b id="gradTot">0</b></div></button>
@@ -900,7 +907,9 @@ td{color:#2a2e35}
 <button class="light grad-imprimir" onclick="window.print()"><i data-lucide="printer"></i> Imprimir</button>
 </div>
 <div id="gradLista" class="grad-lista"></div>
+</div>
 
+<div id="gr-vincular" class="gr-pane" style="display:none">
 <div class="panel no-print edit-ctl">
 <h2>Vincular torneios e atuações ao aluno</h2>
 <div class="formgrid">
@@ -910,16 +919,24 @@ td{color:#2a2e35}
 <label>Nome do torneio que trabalhou<input id="gTorneioTrabalhou" placeholder="Ex.: Copa Regional"></label>
 <label>Função<select id="gFuncao"><option value="Oficial técnico">Oficial técnico</option><option value="Árbitro">Árbitro</option></select></label>
 </div>
-<div class="actions"><button onclick="salvarGraduacaoEvento()">Vincular ao aluno</button><button class="light" onclick="limparGraduacaoEvento()">Limpar</button></div>
+<div class="actions"><button onclick="salvarGraduacaoEvento()">Vincular ao aluno</button><button class="light" onclick="limparGraduacaoEvento()">Limpar</button><button class="light" onclick="gradTab('torneios')">Ver cadastrados</button></div>
+</div>
 </div>
 
+<div id="gr-torneios" class="gr-pane" style="display:none">
 <div class="panel no-print">
 <h3>Participações e atuações cadastradas</h3>
 <div class="table-wrap"><table><thead><tr><th>Aluno</th><th>Torneio participado</th><th>Resultado</th><th>Torneio trabalhado</th><th>Função</th><th>Ação</th></tr></thead><tbody id="graduacaoEventosBody"></tbody></table></div>
 </div>
+</div>
 </section>
 
 <section id="relatorios" class="section">
+<div class="cfg-tabs no-print">
+<button class="rl-tab active" data-rl="graficos" onclick="relTab('graficos')"><i data-lucide="chart-column"></i><span>Gráficos</span></button>
+<button class="rl-tab" data-rl="imprimir" onclick="relTab('imprimir')"><i data-lucide="printer"></i><span>Relatórios para imprimir</span></button>
+</div>
+<div id="rl-graficos" class="rl-pane">
 <div class="rel-filtros no-print">
 <label>Período<select id="gPeriodo" onchange="renderGraficos()"><option value="1">Último mês</option><option value="3" selected>Últimos 3 meses</option><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option></select></label>
 <label>Turma<select id="gTurma" onchange="renderGraficos()"></select></label>
@@ -933,6 +950,8 @@ td{color:#2a2e35}
 <div class="panel graf fin-only" id="gMens"></div>
 <div class="panel graf graf-wide" id="gGrad"></div>
 </div>
+</div>
+<div id="rl-imprimir" class="rl-pane" style="display:none">
 <div class="panel no-print">
 <h2 class="panel-title"><i data-lucide="printer"></i>Relatórios para imprimir</h2>
 
@@ -963,6 +982,7 @@ td{color:#2a2e35}
 
 </div>
 <div id="reportOutput" class="panel"><p>Escolha um relatório acima.</p></div>
+</div>
 </section>
 
 <section id="backup" class="section">
@@ -1601,6 +1621,15 @@ function saveTurma(){if(bloq('turmas'))return;
  clearTurma();save();
  if(antiga)turmaTab('lista');else{turmaMsg.textContent='✓ Turma '+nome+' cadastrada.';tNome.focus()}
 }
+function relTab(t){
+ document.querySelectorAll('.rl-tab').forEach(b=>b.classList.toggle('active',b.dataset.rl===t));
+ document.querySelectorAll('.rl-pane').forEach(p=>p.style.display=p.id==='rl-'+t?'':'none');
+ if(t==='graficos'&&typeof renderGraficos==='function')renderGraficos();
+}
+function gradTab(t){
+ document.querySelectorAll('.gr-tab').forEach(b=>b.classList.toggle('active',b.dataset.gr===t));
+ document.querySelectorAll('.gr-pane').forEach(p=>p.style.display=p.id==='gr-'+t?'':'none');
+}
 function finTab(t){
  document.querySelectorAll('.fi-tab').forEach(b=>b.classList.toggle('active',b.dataset.fi===t));
  document.querySelectorAll('.fi-pane').forEach(p=>p.style.display=p.id==='fi-'+t?'':'none');
@@ -1755,7 +1784,7 @@ function relGraduacao(){
  h+=dados.map(d=>linhaGrad(d,false)).join('');
  h+='</table></div><p>Critério: mínimo de 75% de presença e tempo mínimo conforme a faixa. Para alunos sem data de última graduação, o sistema usa a data da matrícula.</p><button class="no-print" onclick="window.print()">Imprimir</button></div>';reportOutput.innerHTML=h;
 }
-function salvarGraduacaoEvento(){if(bloq('graduacao'))return;const alunoId=Number(gAluno.value);if(!alunoId)return alert('Selecione o aluno.');if(!gTorneioParticipou.value.trim()&&!gTorneioTrabalhou.value.trim())return alert('Informe o torneio participado ou o torneio trabalhado.');db.graduacaoEventos.push({id:newId(),alunoId,torneioParticipou:gTorneioParticipou.value.trim(),resultado:gResultado.value,torneioTrabalhou:gTorneioTrabalhou.value.trim(),funcao:gFuncao.value});limparGraduacaoEvento();save()}
+function salvarGraduacaoEvento(){if(bloq('graduacao'))return;const alunoId=Number(gAluno.value);if(!alunoId)return alert('Selecione o aluno.');if(!gTorneioParticipou.value.trim()&&!gTorneioTrabalhou.value.trim())return alert('Informe o torneio participado ou o torneio trabalhado.');db.graduacaoEventos.push({id:newId(),alunoId,torneioParticipou:gTorneioParticipou.value.trim(),resultado:gResultado.value,torneioTrabalhou:gTorneioTrabalhou.value.trim(),funcao:gFuncao.value});limparGraduacaoEvento();save();gradTab('torneios')}
 function limparGraduacaoEvento(){gAluno.value='';gTorneioParticipou.value='';gTorneioTrabalhou.value='';gResultado.value='Participou';gFuncao.value='Oficial técnico'}
 function excluirGraduacaoEvento(id){if(bloq('graduacao'))return;if(confirm('Excluir este registro de torneio/atuação?')){db.graduacaoEventos=db.graduacaoEventos.filter(x=>x.id!==id);save()}}
 function renderGraduacaoEventos(){
