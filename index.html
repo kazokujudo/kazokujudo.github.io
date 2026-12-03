@@ -495,6 +495,31 @@ table.dash-table td{padding:8px 12px!important}
 .su-sair:hover{background:#ffffff14;color:#fff}.su-sair svg{width:18px;height:18px}
 .sidebar-art{height:clamp(60px,18vh,170px)!important;margin-top:auto}
 @media(min-width:701px){.power-btn{display:none}}
+/* Acesso rápido: vermelho de novo, mas leve */
+.quick-btn{background:linear-gradient(135deg,#d80018 0%,#a8000e 100%)!important;color:#fff!important;border:0!important;box-shadow:0 3px 10px rgba(201,0,18,.18)!important;font-weight:600}
+.quick-btn svg{color:#fff!important;background:rgba(255,255,255,.16)!important}
+.quick-btn:hover{background:linear-gradient(135deg,#e6001b 0%,#b5000f 100%)!important;box-shadow:0 5px 14px rgba(201,0,18,.26)!important;transform:translateY(-1px)!important}
+/* Menu lateral delicado */
+@media(min-width:701px){
+  .sidebar{background:linear-gradient(180deg,#141416 0%,#0d0d0e 100%)}
+  .sidebar .brand{margin:0 12px 12px!important;padding:12px 10px 12px!important;border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff10,0 4px 14px #00000055!important}
+  .sidebar .brand img[data-logo]{width:clamp(52px,9vh,76px)!important;height:clamp(52px,9vh,76px)!important;max-width:clamp(52px,9vh,76px)!important;max-height:clamp(52px,9vh,76px)!important;min-width:clamp(52px,9vh,76px)!important;min-height:clamp(52px,9vh,76px)!important}
+  .brand-name{font-size:12.5px!important;font-weight:600!important;letter-spacing:.1px}
+  .sidebar .brand-name:after{width:32px!important;height:2px!important;margin-top:6px!important;box-shadow:none!important}
+  .nav{gap:2px!important;padding:4px 0 0!important}
+  .nav button{margin:0 12px!important;width:calc(100% - 24px)!important;border-radius:9px!important;padding:clamp(7px,1.15vh,10px) 12px!important;font-size:clamp(12.5px,.92vw,13.5px)!important;font-weight:500!important;color:#b9bcc2!important;gap:12px!important;min-height:0!important}
+  .nav button svg{width:17px!important;height:17px!important;stroke-width:1.8;color:#8d9199!important}
+  .nav button:hover{background:#ffffff0d!important;color:#fff!important}
+  .nav button:hover svg{color:#e8e9eb!important}
+  .nav button.active{background:rgba(224,0,26,.14)!important;color:#fff!important;box-shadow:inset 3px 0 0 #e0001a!important}
+  .nav button.active svg{color:#ff4d5e!important}
+  .side-user{margin:8px 12px 12px!important;padding:8px!important;border-radius:10px!important;background:#ffffff08!important;border-color:#ffffff0f!important}
+  .su-avatar{width:32px;height:32px;font-size:12.5px}
+  .su-info b{font-size:12.5px}.su-info small{font-size:11px}
+  .su-sair{width:30px;height:30px}.su-sair svg{width:16px;height:16px}
+  .sidebar-art{opacity:.55}
+}
+
 @media(max-width:700px){.side-user{display:none}}
 </style>
 </head>
