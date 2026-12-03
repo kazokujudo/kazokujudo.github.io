@@ -370,11 +370,12 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .membros-bar input{flex:1;min-width:200px}
 .add-membro{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d80018,#a8000e);box-shadow:0 3px 10px rgba(201,0,18,.18)}
 .add-membro svg{width:18px;height:18px}
+.al-msg{align-self:center;font-size:13px;font-weight:600;color:#16803c}
 .nova-acad{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px}.nova-acad>label:first-child{flex:1 1 260px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.nova-acad .chk{font-size:13px;padding-bottom:10px}.nova-acad-bt{display:flex;gap:8px;margin-left:auto}.nova-acad-bt button{display:inline-flex;align-items:center;gap:6px}.nova-acad-bt svg{width:16px;height:16px}
 #membrosLocal{margin:0 0 12px}
 .cfg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.cfg-tab{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222;border:1px solid #e3e5e8;box-shadow:0 2px 6px #0000000a}
-.cfg-tab.active{background:linear-gradient(110deg,#e0001a,#b5000f);color:#fff;border-color:transparent}
+.cfg-tab,.al-tab,.tu-tab,.fi-tab{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222;border:1px solid #e3e5e8;box-shadow:0 2px 6px #0000000a}
+.cfg-tab.active,.al-tab.active,.tu-tab.active,.fi-tab.active{background:linear-gradient(110deg,#e0001a,#b5000f);color:#fff;border-color:transparent}
 .login-alt{margin-top:12px;font-size:14px}.login-alt a{color:var(--red);font-weight:700;cursor:pointer}
 
 /* ===== Ajuste automático ao tamanho da tela (sem precisar mexer no zoom) =====
@@ -574,7 +575,7 @@ td{color:#2a2e35}
   label.button{min-height:40px;font-size:14px;padding:8px 14px}
   .filters{gap:8px}
   .user-card{border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
-  .cfg-tab{min-height:38px;padding:7px 14px;font-size:14px}
+  .cfg-tab,.al-tab,.tu-tab,.fi-tab{min-height:38px;padding:7px 14px;font-size:14px}
   .class-form{grid-template-columns:2fr 1.4fr 1.1fr 1fr!important;gap:12px 14px}
 }
 @media(min-width:1200px){#alunos .formgrid,#financeiro .formgrid,#graduacao .formgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -717,10 +718,10 @@ td{color:#2a2e35}
 <div class="nav">
 <button data-tab="meu" onclick="showTab('meu',this)"><i data-lucide="user-round"></i><span>Meu painel</span></button>
 <button class="active" data-tab="dashboard" onclick="showTab('dashboard',this)"><i data-lucide="house"></i><span>Dashboard</span></button>
-<button data-tab="alunos" onclick="showTab('alunos',this)"><i data-lucide="user-round"></i><span>Cadastro</span></button>
-<button data-tab="turmas" onclick="showTab('turmas',this)"><i data-lucide="users-round"></i><span>Turmas</span></button>
+<button data-tab="alunos" onclick="showTab('alunos',this);alunoTab('lista')"><i data-lucide="user-round"></i><span>Alunos</span></button>
+<button data-tab="turmas" onclick="showTab('turmas',this);turmaTab('lista')"><i data-lucide="users-round"></i><span>Turmas</span></button>
 <button data-tab="chamada" onclick="showTab('chamada',this)"><i data-lucide="clipboard-check"></i><span>Chamada</span></button>
-<button data-tab="financeiro" class="fin-only" onclick="showTab('financeiro',this)"><i data-lucide="credit-card"></i><span>Mensalidades</span></button>
+<button data-tab="financeiro" class="fin-only" onclick="showTab('financeiro',this);finTab('lista')"><i data-lucide="credit-card"></i><span>Mensalidades</span></button>
 <button data-tab="graduacao" onclick="showTab('graduacao',this)"><i data-lucide="medal"></i><span>Graduação</span></button>
 <button data-tab="relatorios" onclick="showTab('relatorios',this)"><i data-lucide="chart-column"></i><span>Relatórios</span></button>
 <button data-tab="backup" onclick="showTab('backup',this)"><i data-lucide="database"></i><span>Backup</span></button>
@@ -759,16 +760,21 @@ td{color:#2a2e35}
 <div class="table-wrap"><table class="dash-table"><thead><tr><th>Aluno</th><th>Turma</th><th>Faixa atual</th><th>Próxima faixa</th></tr></thead><tbody id="proxGradBody"></tbody></table></div></div>
 </div>
 <div class="panel"><h2 class="panel-title"><i data-lucide="zap"></i>Acesso rápido</h2><div class="quick-grid">
-<button class="quick-btn" data-need="alunos" onclick="showTab('alunos')"><i data-lucide="user-round-plus"></i><span>Cadastrar <br>aluno</span></button>
-<button class="quick-btn" data-need="turmas" onclick="showTab('turmas')"><i data-lucide="users-round"></i><span>Gerenciar <br>turmas</span></button>
+<button class="quick-btn" data-need="alunos" onclick="showTab('alunos');novoAluno()"><i data-lucide="user-round-plus"></i><span>Cadastrar <br>aluno</span></button>
+<button class="quick-btn" data-need="turmas" onclick="showTab('turmas');turmaTab('lista')"><i data-lucide="users-round"></i><span>Gerenciar <br>turmas</span></button>
 <button class="quick-btn" data-need="chamada" onclick="showTab('chamada')"><i data-lucide="clipboard-check"></i><span>Fazer <br>chamada</span></button>
-<button class="quick-btn fin-only" data-need="financeiro" onclick="showTab('financeiro')"><i data-lucide="credit-card"></i><span>Mensalidades</span></button>
+<button class="quick-btn fin-only" data-need="financeiro" onclick="showTab('financeiro');finTab('lista')"><i data-lucide="credit-card"></i><span>Mensalidades</span></button>
 <button class="quick-btn" data-need="graduacao" onclick="showTab('graduacao')"><i data-lucide="medal"></i><span>Graduação <br>de faixas</span></button>
 </div></div>
 <div id="migracaoBox" class="panel" style="display:none"></div>
 </section>
 
 <section id="alunos" class="section">
+<div class="cfg-tabs al-tabs no-print">
+<button class="al-tab active" data-al="lista" onclick="alunoTab('lista')"><i data-lucide="list"></i><span>Lista de alunos</span></button>
+<button class="al-tab edit-ctl" data-al="cadastro" onclick="novoAluno()"><i data-lucide="user-round-plus"></i><span>Cadastrar aluno</span></button>
+</div>
+<div id="al-cadastro" class="al-pane" style="display:none">
 <div class="panel edit-ctl">
 <h2 id="alunoFormTitle">Cadastro de alunos</h2>
 <div class="formgrid">
@@ -780,9 +786,17 @@ td{color:#2a2e35}
 <label>Mensalidade (R$)<input id="aValor" type="number" step=".01" min="0"></label><label>Dia vencimento<input id="aVenc" type="number" min="1" max="31"></label>
 <label>Observações<input id="aObs"></label>
 </div>
-<div class="actions"><button id="studentSave" onclick="saveAluno()">Adicionar aluno</button><button class="light" onclick="clearAlunoForm()">Limpar</button></div>
+<div class="actions"><button id="studentSave" onclick="saveAluno()">Adicionar aluno</button><button class="light" onclick="clearAlunoForm()">Limpar</button><button class="light" onclick="clearAlunoForm();alunoTab('lista')">Voltar à lista</button><span id="alunoMsg" class="al-msg"></span></div>
 <input type="hidden" id="aId">
 </div>
+<div id="histPanel" class="panel edit-ctl" style="display:none">
+<h3>Histórico de graduações</h3>
+<p class="muted">Registre aqui as graduações antigas (ex.: as da planilha do Excel). As novas entram sozinhas quando você usa <b>Graduar</b>.</p>
+<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Data</th><th>Faixa recebida</th><th></th></tr></thead><tbody id="histBody"></tbody></table></div>
+<div class="filters" style="margin-top:10px"><select id="hFaixa"></select><input id="hData" type="date"><button onclick="addHistorico()">Adicionar</button></div>
+</div>
+</div>
+<div id="al-lista" class="al-pane">
 <div id="importPanel" class="panel edit-ctl" style="display:none">
 <div class="panel-title" style="justify-content:space-between"><span style="display:flex;align-items:center;gap:8px"><i data-lucide="file-spreadsheet"></i>Importar alunos de planilha</span><button class="light" style="min-height:34px;padding:6px 12px" onclick="fecharImportacao()">Fechar</button></div>
 <div id="impPassos" data-passo="1">
@@ -804,21 +818,21 @@ td{color:#2a2e35}
 <div id="impResultado"></div>
 </div>
 </div>
-<div id="histPanel" class="panel edit-ctl" style="display:none">
-<h3>Histórico de graduações</h3>
-<p class="muted">Registre aqui as graduações antigas (ex.: as da planilha do Excel). As novas entram sozinhas quando você usa <b>Graduar</b>.</p>
-<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Data</th><th>Faixa recebida</th><th></th></tr></thead><tbody id="histBody"></tbody></table></div>
-<div class="filters" style="margin-top:10px"><select id="hFaixa"></select><input id="hData" type="date"><button onclick="addHistorico()">Adicionar</button></div>
-</div>
 <div class="panel">
 <div class="actions no-print"><button class="edit-ctl imp-btn" onclick="abrirImportacao()"><i data-lucide="file-spreadsheet"></i> Importar planilha (Excel)</button><input id="studentSearch" placeholder="Pesquisar aluno..." oninput="renderAlunos()" style="max-width:300px"><button class="gray edit-ctl" onclick="deleteAllInactive()">Excluir todos os inativos</button></div>
 <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Pai / telefone</th><th>Mãe / telefone</th><th>Turma</th><th>Faixa</th><th>Status</th><th>Ações</th></tr></thead><tbody id="alunosBody"></tbody></table></div>
 </div>
+</div>
 </section>
 
 <section id="turmas" class="section">
+<div class="cfg-tabs no-print">
+<button class="tu-tab active" data-tu="lista" onclick="turmaTab('lista')"><i data-lucide="list"></i><span>Lista de turmas</span></button>
+<button class="tu-tab edit-ctl" data-tu="cadastro" onclick="novaTurma()"><i data-lucide="circle-plus"></i><span>Cadastrar turma</span></button>
+</div>
+<div id="tu-cadastro" class="tu-pane" style="display:none">
 <div class="panel edit-ctl">
-<h2>Turmas</h2>
+<h2 id="turmaFormTitle">Nova turma</h2>
 <input type="hidden" id="tId">
 <div class="class-form">
 <label>Nome da turma<input id="tNome" placeholder="Ex.: Kids A"></label>
@@ -831,9 +845,12 @@ td{color:#2a2e35}
 <label><input type="checkbox" value="Qua" class="day"> Qua</label><label><input type="checkbox" value="Qui" class="day"> Qui</label>
 <label><input type="checkbox" value="Sex" class="day"> Sex</label><label><input type="checkbox" value="Sáb" class="day"> Sáb</label>
 </div>
-<div class="actions"><button id="turmaSave" onclick="saveTurma()">Salvar turma</button><button class="light" onclick="clearTurma()">Limpar</button></div>
+<div class="actions"><button id="turmaSave" onclick="saveTurma()">Salvar turma</button><button class="light" onclick="clearTurma()">Limpar</button><button class="light" onclick="clearTurma();turmaTab('lista')">Voltar à lista</button><span id="turmaMsg" class="al-msg"></span></div>
 </div>
+</div>
+<div id="tu-lista" class="tu-pane">
 <div class="panel"><div class="table-wrap"><table><thead><tr><th>Turma</th><th>Academia</th><th>Frequência</th><th>Dias</th><th>Horário</th><th>Alunos ativos</th><th>Ações</th></tr></thead><tbody id="turmasBody"></tbody></table></div></div>
+</div>
 </section>
 
 <section id="chamada" class="section">
@@ -845,17 +862,28 @@ td{color:#2a2e35}
 </section>
 
 <section id="financeiro" class="section">
-<div class="panel edit-ctl"><h2>Mensalidades</h2><div class="formgrid">
+<div class="cfg-tabs no-print">
+<button class="fi-tab active" data-fi="lista" onclick="finTab('lista')"><i data-lucide="list"></i><span>Mensalidades</span></button>
+<button class="fi-tab edit-ctl" data-fi="lancar" onclick="finTab('lancar')"><i data-lucide="circle-plus"></i><span>Lançar mensalidade</span></button>
+<button class="fi-tab edit-ctl" data-fi="gerar" onclick="finTab('gerar')"><i data-lucide="calendar-plus"></i><span>Gerar do mês</span></button>
+</div>
+<div id="fi-lancar" class="fi-pane" style="display:none">
+<div class="panel edit-ctl"><h2>Lançar mensalidade</h2><div class="formgrid">
 <label>Aluno<select id="fAluno" onchange="preencherValorAluno()"></select></label><label>Valor (R$)<input id="fValor" type="number" step=".01" min="0"></label><label>Vencimento<input id="fVenc" type="date"></label>
 <label>Status<select id="fStatus"><option>PENDENTE</option><option>PAGO</option></select></label>
-</div><div class="actions"><button onclick="addFinanceiro()">Lançar mensalidade</button></div></div>
-<div class="panel edit-ctl"><h3>Gerar mensalidades do mês</h3>
+</div><div class="actions"><button onclick="addFinanceiro()">Lançar mensalidade</button><button class="light" onclick="finTab('lista')">Voltar à lista</button></div></div>
+</div>
+<div id="fi-gerar" class="fi-pane" style="display:none">
+<div class="panel edit-ctl"><h2>Gerar mensalidades do mês</h2>
 <p class="muted">Cria uma cobrança <b>PENDENTE</b> para cada aluno ativo que tem valor de mensalidade na ficha, com o dia de vencimento da ficha (dia 10 se estiver em branco). Quem já tem cobrança no mês escolhido é ignorado.</p>
-<div class="filters"><input id="fGerarMes" type="month"><button onclick="gerarMensalidades()">Gerar cobranças</button></div></div>
+<div class="filters"><input id="fGerarMes" type="month"><button onclick="gerarMensalidades()">Gerar cobranças</button><button class="light" onclick="finTab('lista')">Voltar à lista</button></div></div>
+</div>
+<div id="fi-lista" class="fi-pane">
 <div class="panel">
 <div class="filters no-print" style="margin-bottom:10px"><label>Mês<input id="fFiltroMes" type="month" onchange="renderFinanceiro()"></label><label>Situação<select id="fFiltroStatus" onchange="renderFinanceiro()"><option value="">Todas</option><option>PENDENTE</option><option>ATRASADO</option><option>PAGO</option></select></label><button class="light" onclick="fFiltroMes.value='';fFiltroStatus.value='';renderFinanceiro()">Ver tudo</button></div>
 <div class="table-wrap"><table><thead><tr><th>Aluno</th><th>Valor</th><th>Vencimento</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="finBody"></tbody></table></div>
 <p id="finTotais" class="muted"></p></div>
+</div>
 </section>
 
 <section id="graduacao" class="section">
@@ -1073,7 +1101,7 @@ function newId(){let id=Date.now()*1000+Math.floor(Math.random()*1000);if(id<=_l
    super = administrador geral (vê e altera tudo; decide o acesso dos outros)
    admin / professor = equipe: cada tela com nível nenhum / ver / editar
    aluno = só os próprios dados que o administrador geral liberar */
-const MODULOS=[['dashboard','Dashboard'],['alunos','Cadastro'],['turmas','Turmas'],['chamada','Chamada'],['financeiro','Mensalidades'],['graduacao','Graduação'],['relatorios','Relatórios'],['backup','Backup']];
+const MODULOS=[['dashboard','Dashboard'],['alunos','Alunos'],['turmas','Turmas'],['chamada','Chamada'],['financeiro','Mensalidades'],['graduacao','Graduação'],['relatorios','Relatórios'],['backup','Backup']];
 const MODULOS_ALUNO=[['frequencia','Frequência e presenças'],['graduacao','Faixa e graduação'],['mensalidades','Mensalidades'],['torneios','Torneios']];
 const NOME_PERFIL={super:'Administrador geral',admin:'Administrador',professor:'Professor',aluno:'Aluno'};
 const PERFIL_PADRAO={
@@ -1466,7 +1494,7 @@ function showTab(id,btn){
  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active','ro'));$(id).classList.add('active');
  if(nivel(id)===1)$(id).classList.add('ro');   // só leitura: esconde botões de alterar
  document.querySelectorAll('.nav button[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
- title.textContent={dashboard:'Dashboard',alunos:'Cadastro de Alunos',turmas:'Turmas',chamada:'Chamada',financeiro:'Mensalidades',graduacao:'Graduação de Faixas',relatorios:'Relatórios',backup:'Backup',config:'Configuração',meu:'Meu painel'}[id]||id;
+ title.textContent={dashboard:'Dashboard',alunos:'Alunos',turmas:'Turmas',chamada:'Chamada',financeiro:'Mensalidades',graduacao:'Graduação de Faixas',relatorios:'Relatórios',backup:'Backup',config:'Configuração',meu:'Meu painel'}[id]||id;
  $('subtitle').textContent={dashboard:'Visão geral da academia',alunos:'Cadastre e acompanhe os alunos',turmas:'Turmas, dias e horários',chamada:'Lista de presença da turma',financeiro:'Quem pagou e quem está em aberto',graduacao:'Tempo, frequência e aptidão para a próxima faixa',relatorios:'Consulte e imprima',backup:'Cópia de segurança dos dados',config:'Área do Sensei: membros, academias e sistema',meu:'Seus dados na Kazoku'}[id]||'';
  $('pageHead').classList.toggle('com-arte',id==='dashboard');$('notifBox').classList.remove('open');
  renderAll();window.scrollTo(0,0);
@@ -1497,10 +1525,17 @@ function saveAluno(){if(bloq('alunos'))return;
  const i=db.alunos.findIndex(x=>x.id===id);if(i>=0)db.alunos[i]=obj;else db.alunos.push(obj);
  db.financeiro.forEach(f=>{if(f.alunoId===id)f.aluno=nome});
  clearAlunoForm();save();
+ if(antigo){alunoTab('lista')}else{alunoMsg.textContent='✓ '+nome+' cadastrado(a). Pode cadastrar o próximo.';aNome.focus()}
 }
+function alunoTab(t){
+ document.querySelectorAll('.al-tab').forEach(b=>b.classList.toggle('active',b.dataset.al===t));
+ document.querySelectorAll('.al-pane').forEach(p=>p.style.display=p.id==='al-'+t?'':'none');
+ if(t==='lista')alunoMsg.textContent='';
+}
+function novoAluno(){if(!pode('alunos','editar'))return alunoTab('lista');if(aId.value)clearAlunoForm();alunoMsg.textContent='';alunoTab('cadastro');setTimeout(()=>aNome.focus(),50)}
 function editAluno(id){
  const a=db.alunos.find(x=>x.id===id);if(!a)return;
- showTab('alunos');
+ showTab('alunos');alunoTab('cadastro');alunoMsg.textContent='';
  aId.value=a.id;aNome.value=a.nome||'';aNasc.value=a.nasc||'';aTel.value=a.tel||'';aPai.value=a.pai||'';aTelPai.value=a.telPai||'';aMae.value=a.mae||'';aTelMae.value=a.telMae||'';
  if(a.turma&&![...aTurma.options].some(o=>o.value===a.turma))aTurma.insertAdjacentHTML('beforeend',`<option value="${esc(a.turma)}">${esc(a.turma)} (turma não cadastrada)</option>`);
  aTurma.value=a.turma||'';aFaixa.value=a.faixa||'Branca';aMatricula.value=a.dataMatricula||'';aUltimaGraduacao.value=a.dataUltimaGraduacao||'';aStatus.value=a.status||'ATIVO';aValor.value=a.valor??'';aVenc.value=a.venc??'';aObs.value=a.obs||'';
@@ -1564,9 +1599,20 @@ function saveTurma(){if(bloq('turmas'))return;
   Object.assign(antiga,obj);
  }else db.turmas.push(obj);
  clearTurma();save();
+ if(antiga)turmaTab('lista');else{turmaMsg.textContent='✓ Turma '+nome+' cadastrada.';tNome.focus()}
 }
-function editTurma(id){const t=db.turmas.find(x=>x.id===id);if(!t)return;tId.value=t.id;tNome.value=t.nome;tUnidade.value=String(t.unidadeId||1);tFreq.value=String(t.frequencia||3);tHorario.value=t.horario||'';document.querySelectorAll('.day').forEach(c=>c.checked=(t.dias||'').split(', ').includes(c.value));turmaSave.textContent='Salvar alterações';tNome.focus()}
-function clearTurma(){tId.value='';tNome.value='';tHorario.value='';tFreq.value='3';document.querySelectorAll('.day').forEach(c=>c.checked=daysDefault.includes(c.value));turmaSave.textContent='Salvar turma'}
+function finTab(t){
+ document.querySelectorAll('.fi-tab').forEach(b=>b.classList.toggle('active',b.dataset.fi===t));
+ document.querySelectorAll('.fi-pane').forEach(p=>p.style.display=p.id==='fi-'+t?'':'none');
+}
+function turmaTab(t){
+ document.querySelectorAll('.tu-tab').forEach(b=>b.classList.toggle('active',b.dataset.tu===t));
+ document.querySelectorAll('.tu-pane').forEach(p=>p.style.display=p.id==='tu-'+t?'':'none');
+ if(t==='lista')turmaMsg.textContent='';
+}
+function novaTurma(){if(!pode('turmas','editar'))return turmaTab('lista');if(tId.value)clearTurma();turmaMsg.textContent='';turmaTab('cadastro');setTimeout(()=>tNome.focus(),50)}
+function editTurma(id){const t=db.turmas.find(x=>x.id===id);if(!t)return;turmaTab('cadastro');turmaMsg.textContent='';turmaFormTitle.textContent='Editando: '+t.nome;tId.value=t.id;tNome.value=t.nome;tUnidade.value=String(t.unidadeId||1);tFreq.value=String(t.frequencia||3);tHorario.value=t.horario||'';document.querySelectorAll('.day').forEach(c=>c.checked=(t.dias||'').split(', ').includes(c.value));turmaSave.textContent='Salvar alterações';tNome.focus()}
+function clearTurma(){tId.value='';tNome.value='';tHorario.value='';tFreq.value='3';document.querySelectorAll('.day').forEach(c=>c.checked=daysDefault.includes(c.value));turmaSave.textContent='Salvar turma';turmaFormTitle.textContent='Nova turma'}
 function deleteTurma(id){if(bloq('turmas'))return;
  const t=db.turmas.find(x=>x.id===id);if(!t)return;
  const n=db.alunos.filter(a=>a.turma===t.nome).length;
@@ -1620,7 +1666,7 @@ function addFinanceiro(){if(bloq('financeiro'))return;
  const a=db.alunos.find(x=>x.id===Number(fAluno.value));if(!a)return alert('Selecione o aluno.');
  if(!fValor.value)return alert('Informe o valor.');if(!fVenc.value)return alert('Informe o vencimento.');
  db.financeiro.push({id:newId(),alunoId:a.id,aluno:a.nome,valor:fValor.value,venc:fVenc.value,status:fStatus.value,pagoEm:fStatus.value==='PAGO'?hoje():''});
- fValor.value=fVenc.value='';fStatus.value='PENDENTE';save();
+ fValor.value=fVenc.value='';fStatus.value='PENDENTE';save();finTab('lista');
 }
 function gerarMensalidades(){if(bloq('financeiro'))return;
  const mes=fGerarMes.value;if(!mes)return alert('Escolha o mês.');
@@ -1630,7 +1676,7 @@ function gerarMensalidades(){if(bloq('financeiro'))return;
  if(!novos.length)return alert('Todos os alunos já têm cobrança em '+mes.split('-').reverse().join('/')+'.');
  if(!confirm('Gerar '+novos.length+' cobrança(s) para '+mes.split('-').reverse().join('/')+'?'))return;
  novos.forEach(a=>{const dia=Math.min(Number(a.venc)||10,diasNoMes(mes));db.financeiro.push({id:newId(),alunoId:a.id,aluno:a.nome,valor:a.valor,venc:mes+'-'+String(dia).padStart(2,'0'),status:'PENDENTE',pagoEm:''})});
- fFiltroMes.value=mes;save();
+ fFiltroMes.value=mes;save();finTab('lista');
 }
 function togglePago(id){if(bloq('financeiro'))return;const x=db.financeiro.find(f=>f.id===id);if(!x)return;if(x.status==='PAGO'){if(!confirm('Desfazer o pagamento?'))return;x.status='PENDENTE';x.pagoEm=''}else{x.status='PAGO';x.pagoEm=hoje()}save()}
 function deleteFinanceiro(id){if(bloq('financeiro'))return;if(confirm('Excluir esta mensalidade lançada?')){db.financeiro=db.financeiro.filter(x=>x.id!==id);save()}}
@@ -1886,7 +1932,7 @@ function semAcento(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u0
 function carregarSheetJS(){return new Promise((ok,erro)=>{if(window.XLSX)return ok();const sc=document.createElement('script');sc.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';sc.onload=()=>ok();sc.onerror=()=>erro(new Error('Sem internet para abrir arquivos do Excel. Salve a planilha como CSV ou tente de novo com internet.'));document.head.appendChild(sc)})}
 function abrirImportacao(){
  if(!pode('alunos','editar'))return alert('Você não tem permissão para cadastrar alunos.');
- showTab('alunos');importPanel.style.display='';impReset();importPanel.scrollIntoView({behavior:'smooth',block:'start'});icons();
+ showTab('alunos');alunoTab('lista');importPanel.style.display='';impReset();importPanel.scrollIntoView({behavior:'smooth',block:'start'});icons();
 }
 function fecharImportacao(){importPanel.style.display='none';impReset()}
 function impReset(){impLinhas=[];impCab=[];impMapa={};impNomeArquivo='';$('impArquivo').value='';$('impEtapa2').style.display='none';$('impResultado').innerHTML='';$('impPassos').dataset.passo='1'}
