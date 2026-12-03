@@ -315,6 +315,18 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .user-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .perm-table{min-width:0;font-size:14px}.perm-table td,.perm-table th{padding:6px 8px}
 .perm-table select{min-height:36px;padding:4px 8px;font-size:14px}
+.whats-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:10px 14px;border-radius:10px;background:#25d366;color:#fff!important;font-weight:700;text-decoration:none;font-size:14px;cursor:pointer;width:100%}
+.whats-btn svg{width:18px;height:18px}
+#loginWhatsMsg{margin:6px 0 0;font-size:13px}
+.wa-float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:80;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.wa-float:hover{transform:scale(1.07);box-shadow:0 8px 24px rgba(0,0,0,.32)}
+.wa-float .wa-logo{width:32px;height:32px}
+.wa-mini .wa-logo{width:18px;height:18px;display:block}
+@media(max-width:700px){.wa-float{width:52px;height:52px}.wa-float .wa-logo{width:28px;height:28px}}
+@media print{.wa-float{display:none!important}}
+.cfg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cfg-tab{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222;border:1px solid #e3e5e8;box-shadow:0 2px 6px #0000000a}
+.cfg-tab.active{background:linear-gradient(110deg,#e0001a,#b5000f);color:#fff;border-color:transparent}
 .login-alt{margin-top:12px;font-size:14px}.login-alt a{color:var(--red);font-weight:700;cursor:pointer}
 
 /* ===== Ajuste automático ao tamanho da tela (sem precisar mexer no zoom) =====
@@ -425,19 +437,81 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 @media(min-width:701px) and (max-width:1150px){.topbar-right{flex-wrap:wrap;justify-content:flex-start}.sync span{display:none}.select-wrap select.unidade-sel{max-width:190px}}
 @media print{.page-head,.sidebar-art{display:none!important}.section{padding:0}.rel-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<style id="tema-delicado">
+/* ===== Visual delicado (v15): menos vermelho, letras mais leves, cartões finos ===== */
+body{color:#1f2329}
+.page-head{min-height:0!important;padding-top:clamp(10px,1.8vh,18px)!important;padding-bottom:4px!important}
+.page-head h1{font-size:clamp(20px,1.7vw,26px)!important;font-weight:700;letter-spacing:-.4px}
+.page-head h1:after{width:28px!important;height:2px!important;margin-top:6px!important}
+.page-head p{font-size:clamp(12.5px,.95vw,14px)!important;color:#7a7f87;margin-top:6px!important}
+.page-art{opacity:.32!important;width:clamp(200px,26vw,380px)!important}
+.panel{border:1px solid #eceef1;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.panel-title{font-size:clamp(14px,1.05vw,15.5px)!important;font-weight:600;letter-spacing:0;color:#2a2e35;gap:8px}
+.panel-title svg{width:17px!important;height:17px!important;stroke-width:2}
+/* cartões de números */
+.stats{gap:clamp(10px,1vw,14px)!important}
+.stats .stat{border:1px solid #eceef1!important;border-left:1px solid #eceef1!important;border-radius:14px;box-shadow:0 1px 3px rgba(16,24,40,.05)!important;padding:clamp(12px,1.6vh,16px) clamp(14px,1.2vw,18px)!important;min-height:0!important}
+.stats .stat:hover{border-color:#f3c9cd!important}
+.stat-top{gap:10px}
+.stat-ic{width:34px;height:34px;border-radius:10px;background:#fdecee;display:grid;place-items:center;flex:none}
+.stat-ic svg{width:17px!important;height:17px!important;color:var(--red)}
+.stats .stat .stat-label{font-size:clamp(12px,.9vw,13.5px)!important;font-weight:500;color:#6b7280}
+.stats .stat b{font-size:clamp(22px,1.8vw,28px)!important;font-weight:700;margin:8px 0 0!important;color:#1f2329}
+.stat-bg{display:none}
+/* gráfico e tabela */
+.donut{width:clamp(84px,11vh,112px)!important;height:clamp(84px,11vh,112px)!important}
+.donut-inner{width:80%!important;height:80%!important;box-shadow:none}
+.donut-inner strong{font-size:clamp(18px,1.6vw,24px)!important;font-weight:700}
+.donut-inner span{font-size:11.5px!important;color:#7a7f87}
+.status-content{min-height:0!important;padding:4px 0!important}
+.legend{gap:10px}.legend-row{font-size:clamp(12.5px,.95vw,14px)!important}
+.dot{width:10px;height:10px;border-radius:3px}
+table.dash-table{font-size:clamp(12.5px,.92vw,13.5px)!important}
+table.dash-table th{background:#f7f8fa;color:#6b7280;font-weight:600;font-size:12px;padding:8px 12px!important}
+table.dash-table td{padding:8px 12px!important}
+.dash-aluno{font-weight:500;gap:8px}.dash-aluno svg{width:15px;height:15px;color:#9aa0a8}
+.belt i{width:26px;height:8px}
+/* acesso rápido: botões claros */
+.quick-grid{gap:10px!important}
+.quick-btn{flex-direction:row!important;justify-content:flex-start!important;gap:10px!important;min-height:0!important;padding:12px 14px!important;border-radius:12px;background:#fff!important;color:#2a2e35!important;border:1px solid #eceef1;box-shadow:none!important;font-size:clamp(12.5px,.95vw,14px)!important;font-weight:600;text-align:left}
+.quick-btn br{display:none}
+.quick-btn svg{width:18px!important;height:18px!important;color:var(--red);background:#fdecee;padding:7px;border-radius:9px;box-sizing:content-box}
+.quick-btn:hover{transform:none!important;border-color:#f3c9cd;background:#fff7f7!important}
+/* menu e topo mais leves */
+.nav button{font-weight:500!important;font-size:clamp(13px,1vw,15px)!important}
+.nav button.active{box-shadow:0 4px 12px #c900122e}
+.top-brand strong{font-size:clamp(15px,1.3vw,20px)!important;font-weight:700}
+.top-brand small{font-weight:600;color:#7a7f87}
+.sync{font-weight:600}
+.who{display:none!important}
+/* rodapé do menu: cartão do usuário */
+.side-user{display:flex;align-items:center;gap:10px;margin:8px 10px 12px;padding:10px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff14;flex:none;position:relative;z-index:2}
+.su-avatar{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,#e0001a,#8f0010);box-shadow:0 0 0 2px #ffffff22}
+.su-info{min-width:0;flex:1;line-height:1.25}
+.su-info b{display:block;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.su-info small{display:block;font-size:11.5px;color:#a9adb4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.su-status{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:1px}
+.su-sair{width:34px;height:34px;min-height:0;padding:0;border-radius:9px;background:transparent;color:#c9ccd1;display:grid;place-items:center;flex:none}
+.su-sair:hover{background:#ffffff14;color:#fff}.su-sair svg{width:18px;height:18px}
+.sidebar-art{height:clamp(60px,18vh,170px)!important;margin-top:auto}
+@media(min-width:701px){.power-btn{display:none}}
+@media(max-width:700px){.side-user{display:none}}
+</style>
 </head>
 <body>
 <div id="login" class="login"><div class="login-card">
 <img class="logo" data-logo alt="Associação Kazoku de Judô"><h1 class="kazoku-name">Associação Kazoku de Judô</h1><p>Gestão de alunos e turmas</p>
 <p id="modoInfo" class="muted"></p>
-<input id="user" placeholder="E-mail" autocomplete="username" autocapitalize="none">
-<input id="pass" type="password" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()">
+<input id="user" placeholder="Usuário ou e-mail" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+<input id="pass" type="password" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')acaoLogin()">
 <input id="nomeCad" placeholder="Seu nome completo" autocomplete="name" style="display:none">
 <input id="pass2" type="password" placeholder="Repita a senha" autocomplete="new-password" style="display:none">
-<button id="btnEntrar" onclick="modoCadastro?criarConta():entrar()">Entrar</button><p id="loginMsg"></p>
+<button id="btnEntrar" onclick="acaoLogin()">Entrar</button><p id="loginMsg"></p>
+<p id="loginWhatsMsg"></p>
 <p id="loginAlt" class="login-alt" style="display:none"><a onclick="alternarCadastro()">Primeiro acesso? Criar conta</a></p>
 </div></div>
 
+<a id="whatsFlutuante" class="wa-float" target="_blank" rel="noopener" title="WhatsApp do Sensei" aria-label="Conversar pelo WhatsApp" onclick="this.href=linkWhats('Olá Sensei Marcos!'+(perfil?.nome?' Sou '+perfil.nome+'.':'')+' Preciso de ajuda com o app da Kazoku.')"><svg class="wa-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
 <div id="app" class="app">
 <aside class="sidebar">
 <div class="brand"><img class="kazoku-logo" data-logo alt="Kazoku Judô"><div class="brand-name">Associação Kazoku de Judô</div></div>
@@ -451,9 +525,10 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 <button data-tab="graduacao" onclick="showTab('graduacao',this)"><i data-lucide="medal"></i><span>Graduação</span></button>
 <button data-tab="relatorios" onclick="showTab('relatorios',this)"><i data-lucide="chart-column"></i><span>Relatórios</span></button>
 <button data-tab="backup" onclick="showTab('backup',this)"><i data-lucide="database"></i><span>Backup</span></button>
-<button data-tab="usuarios" class="admin-only cloud-only" onclick="showTab('usuarios',this)"><i data-lucide="user-cog"></i><span>Usuários</span></button>
+<button data-tab="config" class="admin-only" onclick="showTab('config',this)"><i data-lucide="settings"></i><span>Configuração</span></button>
 </div>
 <div class="sidebar-art"></div>
+<div class="side-user"><div id="suAvatar" class="su-avatar">K</div><div class="su-info"><b id="suNome">—</b><small><span class="su-status"></span><span id="suPerfil"></span></small></div><button class="su-sair" title="Sair" onclick="sair()"><i data-lucide="log-out"></i></button></div>
 </aside>
 
 <main class="main">
@@ -538,12 +613,6 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 <div class="actions"><button id="turmaSave" onclick="saveTurma()">Salvar turma</button><button class="light" onclick="clearTurma()">Limpar</button></div>
 </div>
 <div class="panel"><div class="table-wrap"><table><thead><tr><th>Turma</th><th>Academia</th><th>Frequência</th><th>Dias</th><th>Horário</th><th>Alunos ativos</th><th>Ações</th></tr></thead><tbody id="turmasBody"></tbody></table></div></div>
-<div class="panel">
-<h2>Academias</h2>
-<p class="muted">O mesmo programa atende as duas academias. Cada turma pertence a uma academia, e o seletor no topo da tela mostra uma academia por vez (ou todas). As mensalidades só aparecem para as academias marcadas abaixo.</p>
-<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Nome</th><th>Controla mensalidades</th><th>Turmas</th><th></th></tr></thead><tbody id="unidadesBody"></tbody></table></div>
-<div class="filters admin-only" style="margin-top:10px"><input id="uNovaNome" placeholder="Nome de outra academia"><button onclick="addUnidade()">Adicionar academia</button></div>
-</div>
 </section>
 
 <section id="chamada" class="section">
@@ -629,35 +698,83 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 
 <section id="backup" class="section">
 <div class="panel">
-<h2>Backup e restauração</h2>
-<p>Faça uma cópia dos dados atuais ou carregue um backup salvo no computador, tablet ou celular.</p>
-<div class="actions">
-<button onclick="backup()">⬇ Baixar backup atual</button>
-<label class="button edit-ctl">⬆ Restaurar backup
-<input id="backupFile" type="file" accept=".json,application/json" onchange="restoreBackup(event)" style="display:none">
-</label>
-</div>
-<div id="backupInfo" class="notice">Selecione um arquivo <b>.json</b> de backup para restaurar os dados.</div>
-</div>
-<div class="panel">
-<h3>Como restaurar</h3>
-<ol><li>Clique em <b>Restaurar backup</b> (somente administrador).</li><li>Escolha o arquivo de backup <b>.json</b>.</li><li>Confirme a restauração.</li><li>Os alunos, turmas, chamadas, mensalidades e torneios são substituídos pelos do arquivo<span class="cloud-only"> e enviados para a nuvem</span>.</li></ol>
-<p><b>Segurança:</b> antes de substituir os dados, o sistema baixa automaticamente um backup dos dados atuais.</p>
+<h2 class="panel-title"><i data-lucide="database"></i>Backup</h2>
+<p>Baixe uma cópia de segurança dos dados para guardar no computador, no celular ou no Google Drive.</p>
+<div class="actions"><button onclick="backup()">⬇ Baixar backup atual</button></div>
+<p class="muted">Restaurar um backup substitui os dados de todos, por isso só o Sensei faz isso, em <b>Configuração &gt; Sistema</b>.</p>
 </div>
 </section>
 
 <section id="meu" class="section"><div id="meuConteudo"></div></section>
 
-<section id="usuarios" class="section">
+<section id="config" class="section">
+<div class="cfg-tabs">
+<button class="cfg-tab active" data-cfg="membros" onclick="cfgTab('membros')"><i data-lucide="users-round"></i><span>Membros</span></button>
+<button class="cfg-tab" data-cfg="academias" onclick="cfgTab('academias')"><i data-lucide="building-2"></i><span>Academias</span></button>
+<button class="cfg-tab" data-cfg="sistema" onclick="cfgTab('sistema')"><i data-lucide="settings"></i><span>Sistema</span></button>
+</div>
+
+<div id="cfg-membros" class="cfg-pane">
+<div id="membrosLocal" class="panel"><h2 class="panel-title"><i data-lucide="users-round"></i>Membros</h2><p>Os logins individuais (Sensei, administradores, professores e alunos) funcionam quando a <b>nuvem (Supabase)</b> estiver ligada. Veja o passo a passo no arquivo LEIA-ME.</p></div>
+<div id="membrosNuvem">
 <div class="panel">
-<h2 class="panel-title"><i data-lucide="user-cog"></i>Usuários e acessos</h2>
-<p class="muted">Só você (<b>administrador geral</b>) vê esta tela. Professores, administradores e alunos criam a conta no próprio app (<b>Criar conta</b> na tela de entrada) e aparecem aqui <b>sem acesso</b>, em amarelo. Escolha o perfil, as academias e o que cada um pode <b>ver</b> ou <b>editar</b>. Aluno precisa ser ligado à própria ficha e só vê os dados dele.</p>
+<h2 class="panel-title"><i data-lucide="user-round-plus"></i>Adicionar membro</h2>
+<p class="muted">Cadastre a pessoa com uma <b>senha provisória</b> e já defina o que ela pode ver e editar. Depois envie o e-mail e a senha para ela entrar. Quem criar a conta sozinho pelo app aparece na lista abaixo, em amarelo, esperando liberação.</p>
+<div class="formgrid">
+<label>Nome completo<input id="mNome" autocomplete="off"></label>
+<label>Usuário ou e-mail<input id="mEmail" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ex.: jessica ou jessica@email.com"></label>
+<label>Senha provisória<span style="display:flex;gap:6px"><input id="mSenha" autocomplete="new-password" style="flex:1"><button type="button" class="light" style="margin-top:5px" onclick="mSenha.value=gerarSenha()">Gerar</button></span></label>
+<label>Perfil<select id="mPerfil" onchange="uSet('novo','role',this.value)"><option value="professor">Professor</option><option value="admin">Administrador</option><option value="aluno">Aluno</option></select></label>
+</div>
+<div id="mAcesso" style="margin-top:12px"></div>
+<div class="actions"><button id="btnAddMembro" onclick="adicionarMembro()">Adicionar membro</button></div>
+<div id="mResultado"></div>
+</div>
+<div class="panel">
+<h2 class="panel-title"><i data-lucide="user-cog"></i>Membros e acessos</h2>
+<p class="muted">Para cada pessoa: perfil, academias e cada tela como <b>Nenhum</b>, <b>Ver</b> ou <b>Editar</b>. Aluno precisa estar ligado à própria ficha e só vê os dados dele. Desmarque <b>Ativo</b> para bloquear alguém.</p>
 <div class="filters"><input id="uBusca" placeholder="Buscar por nome ou e-mail" oninput="renderUsuarios()"><button class="light" onclick="carregarUsuarios()">Recarregar lista</button></div>
 </div>
 <div id="usuariosBody"></div>
+</div>
+</div>
+
+<div id="cfg-academias" class="cfg-pane" style="display:none">
+<div class="panel">
+<h2 class="panel-title"><i data-lucide="building-2"></i>Academias</h2>
+<p class="muted">O mesmo programa atende as duas academias. Cada turma pertence a uma academia, e o seletor no topo da tela mostra uma academia por vez (ou todas). As mensalidades só aparecem para as academias marcadas abaixo.</p>
+<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Nome</th><th>Controla mensalidades</th><th>Turmas</th><th></th></tr></thead><tbody id="unidadesBody"></tbody></table></div>
+<div class="filters admin-only" style="margin-top:10px"><input id="uNovaNome" placeholder="Nome de outra academia"><button onclick="addUnidade()">Adicionar academia</button></div>
+</div>
+</div>
+
+<div id="cfg-sistema" class="cfg-pane" style="display:none">
+<div class="panel">
+<h2 class="panel-title"><i data-lucide="database"></i>Restaurar backup</h2>
+<p>Substitui os alunos, turmas, chamadas, mensalidades e torneios pelos do arquivo<span class="cloud-only">, para todos os usuários</span>. Antes disso o app baixa sozinho uma cópia dos dados atuais.</p>
+<div class="actions"><label class="button">⬆ Escolher arquivo de backup (.json)
+<input id="backupFile" type="file" accept=".json,application/json" onchange="restoreBackup(event)" style="display:none"></label></div>
+<div id="backupInfo" class="notice">Selecione um arquivo <b>.json</b> de backup para restaurar os dados.</div>
+</div>
+<div class="panel cloud-only">
+<h2 class="panel-title"><i data-lucide="refresh-cw"></i>Dados da versão antiga neste aparelho</h2>
+<p>Se este aparelho foi usado antes da nuvem, envie os dados guardados nele para a nuvem (nada da nuvem é apagado).</p>
+<div class="actions"><button onclick="migrarDadosLocais()">Enviar dados deste aparelho</button></div>
+</div>
+<div class="panel cloud-only">
+<h2 class="panel-title"><i data-lucide="key-round"></i>Trocar a senha do Sensei</h2>
+<div class="formgrid"><label>Nova senha<input id="sNova" type="password" autocomplete="new-password"></label><label>Repita a nova senha<input id="sNova2" type="password" autocomplete="new-password"></label></div>
+<div class="actions"><button onclick="trocarMinhaSenha()">Salvar nova senha</button></div>
+</div>
+<div class="panel">
+<h2 class="panel-title"><i data-lucide="shield-check"></i>Login master</h2>
+<p class="muted">A conta do Sensei é a única com acesso total, e só ela vê este menu <b>Configuração</b>. <span class="local-only">No modo local (sem nuvem) o login master é <b>admin</b>.</span><span class="cloud-only">Na nuvem, o Sensei é a primeira conta criada no app.</span></p>
+</div>
+</div>
 </section>
 
-</main></div>
+</main>
+</div>
 
 <script>
 /* =====================================================================
@@ -716,7 +833,7 @@ function temAcesso(){
  return (perfil.unidades||[]).length>0&&MODULOS.some(([k])=>nivel(k)>0);
 }
 function podeAba(id){
- if(id==='usuarios')return CLOUD&&isSuper();
+ if(id==='config')return isSuper();
  if(id==='meu')return isAluno();
  if(isAluno())return false;
  if(id==='financeiro')return finVisivel();
@@ -876,10 +993,12 @@ async function pull(){
     all=all.concat(data||[]);if(!data||data.length<1000)break;from+=1000;
    }
    nd[T.k]=all.map(T.from);
-   const m={};nd[T.k].forEach(r=>m[T.key(r)]=JSON.stringify(T.to(r)));nsync[T.k]=m;
   }
   if(editCount!==startEdit||syncing){scheduleSync(50);return} // houve edição durante a leitura: envia primeiro
-  db=nd;synced=nsync;lastError='';
+  // a "foto" do que está na nuvem é calculada com os dados NOVOS (a academia de cada aluno vem da turma)
+  db=nd;
+  activeTables().forEach(T=>{const m={};nd[T.k].forEach(r=>m[T.key(r)]=JSON.stringify(T.to(r)));nsync[T.k]=m});
+  synced=nsync;lastError='';
   if(ensureUnidades()){editCount++;scheduleSync(50)}
   persistCache();renderAll();
  }catch(e){lastError=traduzErro(e);console.error('Kazoku pull',e)}
@@ -925,51 +1044,114 @@ function aplicarPerfil(){
  document.querySelectorAll('.nav button[data-tab]').forEach(b=>b.style.display=podeAba(b.dataset.tab)?'':'none');
  document.querySelectorAll('[data-need]').forEach(el=>el.style.display=(isAluno()?false:el.dataset.need.split(' ').every(m=>m==='financeiro'?finVisivel():pode(m)))?'':'none');
  document.querySelectorAll('.cloud-only').forEach(el=>{if(!CLOUD)el.style.display='none'});
+ document.querySelectorAll('.local-only').forEach(el=>{if(CLOUD)el.style.display='none'});
+ if($('membrosLocal')){membrosLocal.style.display=CLOUD?'none':'';membrosNuvem.style.display=CLOUD?'':'none'}
  document.querySelectorAll('.staff-only').forEach(el=>el.style.display=isAluno()?'none':'');
+ atualizarWhats();
  $('who').textContent=CLOUD&&perfil?(perfil.nome+' · '+(NOME_PERFIL[perfil.role]||'')):'';
+ const nomeU=CLOUD&&perfil?perfil.nome:'Sensei';
+ $('suNome').textContent=nomeU;
+ $('suPerfil').textContent=CLOUD&&perfil?(NOME_PERFIL[perfil.role]||''):'Login master · modo local';
+ $('suAvatar').textContent=String(nomeU).trim().split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0]).join('').toUpperCase()||'K';
 }
+/* Login por USUÁRIO ou E-MAIL. Quem digita só o usuário (ex.: adminsenseimarcos)
+   entra com um endereço técnico interno: usuario@kazoku.test (não recebe e-mails). */
+const DOMINIO_USUARIO='kazoku.test';
+// WhatsApp do Sensei Marcos: contato direto e recuperação de senha
+const WHATS_SENSEI='5516999890178';
+function atualizarWhats(){const b=$('whatsFlutuante');if(!b)return;const noLogin=$('login').style.display!=='none';b.style.display=(noLogin||!isSuper())?'grid':'none'}
+function linkWhats(msg){return 'https://wa.me/'+WHATS_SENSEI+'?text='+encodeURIComponent(msg)}
+function paraEmail(x){x=String(x||'').trim().toLowerCase();return x.includes('@')?x:(x?x+'@'+DOMINIO_USUARIO:'')}
+function mostrarLogin(email){return String(email||'').replace('@'+DOMINIO_USUARIO,'')}
+// Login master do modo local (sem nuvem): criado no primeiro uso e guardado SÓ neste aparelho
+// (nenhuma senha fica no código público do site). Na nuvem, o login fica no Supabase.
+const MASTER_KEY='kazoku_master_local';
+function masterLocal(){try{return JSON.parse(store.get(MASTER_KEY)||'null')}catch(e){return null}}
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let modoLogin='entrar';            // entrar | cadastro | novaSenha
+function acaoLogin(){return modoLogin==='cadastro'?criarConta():modoLogin==='novaSenha'?salvarNovaSenha():entrar()}
 async function entrar(){
  const msg=$('loginMsg');msg.textContent='';
  if(!CLOUD){
   if(CLOUD_CONFIGURED){msg.textContent='Não foi possível carregar a conexão com a nuvem. Verifique a internet e recarregue a página.';return}
-  if(user.value.trim()==='admin'&&pass.value==='1234'){db=normDb(JSON.parse(store.get(LOCAL_KEY)||'{}'));mostrarApp()}
+  const m=masterLocal();
+  if(!m){ // primeiro uso neste aparelho: cria o login master local
+   const u=user.value.trim().toLowerCase(),p=pass.value;
+   if(!u||p.length<6)return msg.textContent='Crie o login master deste aparelho: usuário e senha (mínimo 6 caracteres).';
+   if(p!==pass2.value)return msg.textContent='As senhas não conferem.';
+   const salt=gerarSenha()+gerarSenha();
+   store.set(MASTER_KEY,JSON.stringify({u,salt,h:await sha256(salt+'|'+u+'|'+p)}));
+   if(!masterLocal())return msg.textContent='Este navegador não permite guardar dados. Abra pelo endereço do site.';
+   pass2.style.display='none';db=normDb(JSON.parse(store.get(LOCAL_KEY)||'{}'));mostrarApp();return;
+  }
+  let ok=false;try{ok=user.value.trim().toLowerCase()===m.u&&(await sha256(m.salt+'|'+m.u+'|'+pass.value))===m.h}catch(e){}
+  if(ok){db=normDb(JSON.parse(store.get(LOCAL_KEY)||'{}'));mostrarApp()}
   else msg.textContent='Usuário ou senha inválidos.';
   return;
  }
- const email=user.value.trim(),senha=pass.value;
- if(!email||!senha){msg.textContent='Informe e-mail e senha.';return}
+ const email=paraEmail(user.value),senha=pass.value;
+ if(!email||!senha){msg.textContent='Informe usuário (ou e-mail) e senha.';return}
  const btn=$('btnEntrar');btn.disabled=true;btn.textContent='Entrando...';
  try{
   const {data,error}=await sb.auth.signInWithPassword({email,password:senha});
-  if(error){msg.textContent=/Invalid login/i.test(error.message)?'E-mail ou senha inválidos.':traduzErro(error);return}
+  if(error){msg.textContent=/Invalid login/i.test(error.message)?'Usuário ou senha inválidos.':/not confirmed/i.test(error.message)?'Conta ainda não confirmada. Peça ao Sensei para redefinir sua senha (isso confirma a conta).':traduzErro(error);return}
   await iniciarSessao(data.user);
  }finally{btn.disabled=false;btn.textContent='Entrar'}
 }
-let modoCadastro=false;
-function alternarCadastro(){
- modoCadastro=!modoCadastro;$('loginMsg').textContent='';
- nomeCad.style.display=pass2.style.display=modoCadastro?'':'none';
- pass.autocomplete=modoCadastro?'new-password':'current-password';
- btnEntrar.textContent=modoCadastro?'Criar conta':'Entrar';
- loginAlt.innerHTML=modoCadastro?'<a onclick="alternarCadastro()">Já tenho conta: entrar</a>':'<a onclick="alternarCadastro()">Primeiro acesso? Criar conta</a>';
- (modoCadastro?nomeCad:user).focus();
+function modoTela(m){
+ modoLogin=m;$('loginMsg').textContent='';$('loginMsg').style.color='';$('loginWhatsMsg').innerHTML='';
+ nomeCad.style.display=m==='cadastro'?'':'none';
+ pass2.style.display=(m==='cadastro'||m==='novaSenha')?'':'none';
+ user.style.display=m==='novaSenha'?'none':'';
+ pass.placeholder=m==='novaSenha'?'Nova senha':'Senha';
+ pass.autocomplete=m==='entrar'?'current-password':'new-password';
+ btnEntrar.textContent={entrar:'Entrar',cadastro:'Criar conta',novaSenha:'Salvar nova senha'}[m];
+ loginAlt.innerHTML=m==='entrar'?'<a onclick="modoTela(\'cadastro\')">Primeiro acesso? Criar conta</a> · <a onclick="esqueciSenha()">Esqueci minha senha</a>':m==='cadastro'?'<a onclick="modoTela(\'entrar\')">Já tenho conta: entrar</a>':'';
 }
+function alternarCadastro(){modoTela(modoLogin==='cadastro'?'entrar':'cadastro')}
 async function criarConta(){
  const msg=$('loginMsg');msg.textContent='';
- const nome=nomeCad.value.trim(),email=user.value.trim(),senha=pass.value;
- if(!nome||!email||!senha)return msg.textContent='Preencha nome, e-mail e senha.';
+ const nome=nomeCad.value.trim(),email=paraEmail(user.value),senha=pass.value;
+ if(!nome||!email||!senha)return msg.textContent='Preencha nome, usuário (ou e-mail) e senha.';
  if(senha.length<6)return msg.textContent='A senha precisa ter pelo menos 6 caracteres.';
  if(senha!==pass2.value)return msg.textContent='As senhas não conferem.';
  btnEntrar.disabled=true;btnEntrar.textContent='Criando...';
  try{
   const {data,error}=await sb.auth.signUp({email,password:senha,options:{data:{nome}}});
-  if(error)return msg.textContent=/registered|exists/i.test(error.message)?'Este e-mail já tem conta. Use "Já tenho conta: entrar".':traduzErro(error);
+  if(error)return msg.textContent=/registered|exists/i.test(error.message)?'Este usuário já existe. Use "Já tenho conta: entrar".':traduzErro(error);
+  if(data?.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return msg.textContent='Este usuário já existe. Use "Já tenho conta: entrar".';
   if(data?.session){await sb.auth.signOut()}
-  alternarCadastro();pass.value=pass2.value='';
+  modoTela('entrar');pass.value=pass2.value='';
   msg.style.color='#176b35';
-  msg.textContent=data?.session?'Conta criada! Agora o Sensei precisa liberar o seu acesso. Depois é só entrar com seu e-mail e senha.':'Conta criada! Confirme pelo link enviado ao seu e-mail e aguarde o Sensei liberar o acesso.';
-  setTimeout(()=>{msg.style.color=''},15000);
- }finally{btnEntrar.disabled=false;if(modoCadastro)btnEntrar.textContent='Criar conta'}
+  msg.textContent=data?.session?'Conta criada! Se for a primeira conta do sistema, ela é o login master do Sensei. Senão, aguarde o Sensei liberar seu acesso.':'Conta criada! Confirme pelo e-mail enviado e aguarde o Sensei liberar o acesso.';
+ }finally{btnEntrar.disabled=false;if(modoLogin==='cadastro')btnEntrar.textContent='Criar conta'}
+}
+async function esqueciSenha(){
+ const msg=$('loginMsg');msg.style.color='';
+ const v=user.value.trim();
+ const zap=`<a class="whats-btn" target="_blank" rel="noopener" href="${linkWhats('Olá Sensei Marcos! Esqueci minha senha do app da Kazoku.'+(v?' Meu usuário é: '+v:''))}"><span class="wa-mini"><svg class="wa-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>Pedir nova senha ao Sensei pelo WhatsApp</a>`;
+ if(!v||!v.includes('@')){
+  $('loginWhatsMsg').innerHTML=`<span class="muted">${v?'':'Dica: digite seu usuário acima antes, para ir junto na mensagem.<br>'}O Sensei cria uma senha provisória para você.</span>${zap}`;icons();return;
+ }
+ const {error}=await sb.auth.resetPasswordForEmail(paraEmail(v),{redirectTo:location.origin+location.pathname});
+ $('loginWhatsMsg').innerHTML=(error?`<span class="muted">Não consegui enviar o e-mail (${esc(traduzErro(error))}).</span>`:`<span style="color:#176b35">Enviamos um link para <b>${esc(v)}</b>. Abra o e-mail e siga o link para criar a nova senha.</span><br><span class="muted">Não chegou? Peça ao Sensei:</span>`)+zap;icons();
+}
+async function salvarNovaSenha(){
+ const msg=$('loginMsg');const senha=pass.value;
+ if(senha.length<6)return msg.textContent='A senha precisa ter pelo menos 6 caracteres.';
+ if(senha!==pass2.value)return msg.textContent='As senhas não conferem.';
+ const {data,error}=await sb.auth.updateUser({password:senha});
+ if(error)return msg.textContent=traduzErro(error);
+ history.replaceState(null,'',location.pathname);pass.value=pass2.value='';modoTela('entrar');
+ if(data?.user)await iniciarSessao(data.user);
+}
+async function trocarMinhaSenha(){
+ const a=sNova.value,b=sNova2.value;
+ if(a.length<6)return alert('A senha precisa ter pelo menos 6 caracteres.');
+ if(a!==b)return alert('As senhas não conferem.');
+ const {error}=await sb.auth.updateUser({password:a});
+ if(error)return alert('Não foi possível trocar: '+traduzErro(error));
+ sNova.value=sNova2.value='';alert('Senha trocada. Use a nova senha no próximo login.');
 }
 async function iniciarSessao(u){
  const msg=$('loginMsg');
@@ -1019,11 +1201,11 @@ function showTab(id,btn){
  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active','ro'));$(id).classList.add('active');
  if(nivel(id)===1)$(id).classList.add('ro');   // só leitura: esconde botões de alterar
  document.querySelectorAll('.nav button[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
- title.textContent={dashboard:'Dashboard',alunos:'Cadastro de Alunos',turmas:'Turmas e Academias',chamada:'Chamada',financeiro:'Mensalidades',graduacao:'Graduação de Faixas',relatorios:'Relatórios',backup:'Backup',usuarios:'Usuários',meu:'Meu painel'}[id]||id;
- $('subtitle').textContent={dashboard:'Visão geral da academia',alunos:'Cadastre e acompanhe os alunos',turmas:'Turmas, horários e academias',chamada:'Lista de presença da turma',financeiro:'Quem pagou e quem está em aberto',graduacao:'Tempo, frequência e aptidão para a próxima faixa',relatorios:'Consulte e imprima',backup:'Cópia de segurança dos dados',usuarios:'Quem vê e altera cada parte do app',meu:'Seus dados na Kazoku'}[id]||'';
+ title.textContent={dashboard:'Dashboard',alunos:'Cadastro de Alunos',turmas:'Turmas e Academias',chamada:'Chamada',financeiro:'Mensalidades',graduacao:'Graduação de Faixas',relatorios:'Relatórios',backup:'Backup',config:'Configuração',meu:'Meu painel'}[id]||id;
+ $('subtitle').textContent={dashboard:'Visão geral da academia',alunos:'Cadastre e acompanhe os alunos',turmas:'Turmas, horários e academias',chamada:'Lista de presença da turma',financeiro:'Quem pagou e quem está em aberto',graduacao:'Tempo, frequência e aptidão para a próxima faixa',relatorios:'Consulte e imprima',backup:'Cópia de segurança dos dados',config:'Área do Sensei: membros, academias e sistema',meu:'Seus dados na Kazoku'}[id]||'';
  $('pageHead').classList.toggle('com-arte',id==='dashboard');$('notifBox').classList.remove('open');
  renderAll();window.scrollTo(0,0);
- if(id==='usuarios')carregarUsuarios();
+ if(id==='config')cfgTab(cfgAtual);
 }
 function populateTurmas(){
  const vis=[...turmasVisiveis()].sort((a,b)=>a.nome.localeCompare(b.nome));
@@ -1263,28 +1445,77 @@ async function carregarUsuarios(){
  usuarios=(data||[]).map(u=>({...u,perms:u.perms||{},unidades:u.unidades||[]}));renderUsuarios();
 }
 function semAcesso(u){if(u.role==='super')return false;if(u.role==='aluno')return !u.aluno_id||!MODULOS_ALUNO.some(([k])=>u.perms['aluno_'+k]);return !u.unidades.length||!MODULOS.some(([k])=>u.perms[k])}
-function uSet(id,campo,valor){const u=usuarios.find(x=>x.id===id);if(!u)return;
- if(campo==='role'){u.role=valor;u.perms={...(PERFIL_PADRAO[valor]||{})};if(valor!=='aluno')u.aluno_id=null;renderUsuarios();return}
+let novoMembro={id:'novo',role:'professor',perms:{...PERFIL_PADRAO.professor},unidades:[],aluno_id:null};
+function membro(id){return id==='novo'?novoMembro:usuarios.find(x=>x.id===id)}
+function uSet(id,campo,valor){const u=membro(id);if(!u)return;
+ if(campo==='role'){u.role=valor;u.perms={...(PERFIL_PADRAO[valor]||{})};if(valor!=='aluno')u.aluno_id=null;id==='novo'?renderNovoMembro():renderUsuarios();return}
  if(campo==='uni'){const [uid,on]=valor;u.unidades=on?[...new Set([...u.unidades,uid])]:u.unidades.filter(x=>x!==uid);return}
  if(campo==='perm'){const [m,v]=valor;if(v)u.perms[m]=v;else delete u.perms[m];return}
  u[campo]=valor;
 }
+// Bloco de acesso (academias + telas, ou ficha + dados do aluno), igual para novo membro e para a lista
+function acessoHtml(u){
+ if(u.role==='super')return '<p class="muted">Login master do Sensei: acesso completo a todas as academias e telas, e é o único que vê Configuração.</p>';
+ const alunosOpt=[...db.alunos].sort((a,b)=>a.nome.localeCompare(b.nome));
+ if(u.role==='aluno')return `<div class="user-grid"><label>Ficha do aluno<select onchange="uSet('${u.id}','aluno_id',this.value?Number(this.value):null)"><option value="">— escolha a ficha —</option>${alunosOpt.map(a=>`<option value="${a.id}" ${Number(u.aluno_id)===a.id?'selected':''}>${esc(a.nome)}${a.turma?' — '+esc(a.turma):''}</option>`).join('')}</select></label>
+   <div><b>O aluno pode ver (somente os dados dele)</b><br>${MODULOS_ALUNO.map(([k,n])=>`<label class="chk"><input type="checkbox" ${u.perms['aluno_'+k]?'checked':''} onchange="uSet('${u.id}','perm',['aluno_${k}',this.checked])"> ${n}</label>`).join('<br>')}</div></div>`;
+ return `<div class="user-grid"><div><b>Academias que acessa</b><br>${db.unidades.map(x=>`<label class="chk"><input type="checkbox" ${u.unidades.includes(x.id)?'checked':''} onchange="uSet('${u.id}','uni',[${x.id},this.checked])"> ${esc(x.nome)}</label>`).join('<br>')||'<span class="muted">Cadastre academias em Configuração &gt; Academias.</span>'}</div>
+   <div><b>O que pode ver e editar</b><table class="perm-table">${MODULOS.map(([k,n])=>`<tr><td>${n}</td><td><select onchange="uSet('${u.id}','perm',['${k}',this.value])"><option value="" ${!u.perms[k]?'selected':''}>Nenhum</option><option value="ver" ${u.perms[k]==='ver'?'selected':''}>Ver</option>${k==='dashboard'||k==='relatorios'?'':`<option value="editar" ${u.perms[k]==='editar'?'selected':''}>Editar</option>`}</select></td></tr>`).join('')}</table></div></div>`;
+}
+function renderNovoMembro(){if($('mAcesso')){mPerfil.value=novoMembro.role;mAcesso.innerHTML=acessoHtml(novoMembro);icons()}}
 function renderUsuarios(){
  const q=($('uBusca')?.value||'').toLowerCase();
- const lista=usuarios.filter(u=>(u.nome+' '+(u.email||'')).toLowerCase().includes(q)).sort((a,b)=>(semAcesso(b)-semAcesso(a))||a.nome.localeCompare(b.nome));
- const alunosOpt=[...db.alunos].sort((a,b)=>a.nome.localeCompare(b.nome));
+ const lista=usuarios.filter(u=>(u.nome+' '+(u.email||'')).toLowerCase().includes(q)).sort((a,b)=>(b.role==='super')-(a.role==='super')||(semAcesso(b)-semAcesso(a))||a.nome.localeCompare(b.nome));
  usuariosBody.innerHTML=lista.map(u=>{
   const eu=u.id===perfil?.id,sup=u.role==='super';
-  let corpo='';
-  if(sup)corpo='<p class="muted">Administrador geral: acesso completo a todas as academias e telas.</p>';
-  else if(u.role==='aluno')corpo=`<div class="user-grid"><label>Ficha do aluno<select onchange="uSet('${u.id}','aluno_id',this.value?Number(this.value):null)"><option value="">— escolha a ficha —</option>${alunosOpt.map(a=>`<option value="${a.id}" ${Number(u.aluno_id)===a.id?'selected':''}>${esc(a.nome)}${a.turma?' — '+esc(a.turma):''}</option>`).join('')}</select></label>
-   <div><b>O aluno pode ver (somente os dados dele)</b><br>${MODULOS_ALUNO.map(([k,n])=>`<label class="chk"><input type="checkbox" ${u.perms['aluno_'+k]?'checked':''} onchange="uSet('${u.id}','perm',['aluno_${k}',this.checked])"> ${n}</label>`).join('<br>')}</div></div>`;
-  else corpo=`<div class="user-grid"><div><b>Academias</b><br>${db.unidades.map(x=>`<label class="chk"><input type="checkbox" ${u.unidades.includes(x.id)?'checked':''} onchange="uSet('${u.id}','uni',[${x.id},this.checked])"> ${esc(x.nome)}</label>`).join('<br>')||'<span class="muted">Cadastre academias em Turmas.</span>'}</div>
-   <div><b>Telas</b><table class="perm-table">${MODULOS.map(([k,n])=>`<tr><td>${n}</td><td><select onchange="uSet('${u.id}','perm',['${k}',this.value])"><option value="" ${!u.perms[k]?'selected':''}>Nenhum</option><option value="ver" ${u.perms[k]==='ver'?'selected':''}>Ver</option>${k==='dashboard'||k==='relatorios'?'':`<option value="editar" ${u.perms[k]==='editar'?'selected':''}>Editar</option>`}</select></td></tr>`).join('')}</table></div></div>`;
-  return `<div class="user-card ${semAcesso(u)?'sem-acesso':''}" data-uid="${u.id}"><div class="user-head"><div><input value="${esc(u.nome)}" onchange="uSet('${u.id}','nome',this.value)" style="font-weight:700"><br><small>${esc(u.email||'')}${semAcesso(u)?' · <b>sem acesso ainda</b>':''}</small></div>
+  return `<div class="user-card ${semAcesso(u)?'sem-acesso':''}" data-uid="${u.id}"><div class="user-head"><div><input value="${esc(u.nome)}" onchange="uSet('${u.id}','nome',this.value)" style="font-weight:700"><br><small>Login: <b>${esc(mostrarLogin(u.email))}</b>${semAcesso(u)?' · <b>sem acesso ainda</b>':''}${!u.ativo?' · <b style="color:#9b0000">bloqueado</b>':''}</small></div>
    <div class="filters"><select ${eu||sup?'disabled':''} onchange="uSet('${u.id}','role',this.value)">${['super','admin','professor','aluno'].filter(r=>r!=='super'||sup).map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${NOME_PERFIL[r]}</option>`).join('')}</select>
    <label class="chk"><input type="checkbox" ${u.ativo?'checked':''} ${eu?'disabled':''} onchange="uSet('${u.id}','ativo',this.checked)"> Ativo</label>
-   <button onclick="salvarUsuario('${u.id}',this)">Salvar</button></div></div>${corpo}</div>`}).join('')||'<div class="panel">Nenhum usuário encontrado.</div>';
+   ${eu?'':`<button class="light" onclick="redefinirSenha('${u.id}')">Redefinir senha</button>`}
+   <button onclick="salvarUsuario('${u.id}',this)">Salvar</button></div></div>${acessoHtml(u)}</div>`}).join('')||'<div class="panel">Nenhum membro encontrado.</div>';
+ icons();
+}
+function gerarSenha(){const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=new Uint32Array(8);crypto.getRandomValues(a);a.forEach(n=>r+=c[n%c.length]);return r}
+async function adicionarMembro(){
+ if(!CLOUD||!isSuper())return;
+ const out=$('mResultado');out.innerHTML='';
+ const nome=mNome.value.trim(),login=mEmail.value.trim().toLowerCase(),email=paraEmail(login),senha=mSenha.value;
+ if(!nome||!login)return alert('Informe o nome e o usuário (ou e-mail) do membro.');
+ if(!/^[a-z0-9._@+-]+$/.test(login))return alert('Usuário só pode ter letras sem acento, números, ponto, hífen ou _ (sem espaços).');
+ if(senha.length<6)return alert('A senha provisória precisa ter pelo menos 6 caracteres (use "Gerar").');
+ if(novoMembro.role==='aluno'&&!novoMembro.aluno_id&&!confirm('Este aluno ainda não está ligado a nenhuma ficha e não vai ver nada. Continuar?'))return;
+ const btn=$('btnAddMembro');btn.disabled=true;btn.textContent='Adicionando...';
+ try{
+  // cliente separado: cria a conta da pessoa SEM trocar o login do Sensei
+  const sb2=window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'kazoku-novo-membro'}});
+  const {data,error}=await sb2.auth.signUp({email,password:senha,options:{data:{nome}}});
+  if(error)return alert(/registered|exists/i.test(error.message)?'Este usuário já existe. Ajuste o acesso dele na lista abaixo.':'Não foi possível criar: '+traduzErro(error));
+  const uid=data?.user?.id;
+  if(!uid||(Array.isArray(data.user.identities)&&!data.user.identities.length))return alert('Este usuário já existe. Ajuste o acesso dele na lista abaixo.');
+  const upd={nome,role:novoMembro.role,ativo:true,perms:novoMembro.perms,unidades:novoMembro.role==='aluno'?[]:novoMembro.unidades,aluno_id:novoMembro.role==='aluno'?novoMembro.aluno_id:null};
+  let ok=false;for(let t=0;t<5&&!ok;t++){const r=await sb.from('profiles').update(upd).eq('id',uid).select('id');ok=!r.error&&(r.data||[]).length>0;if(!ok)await new Promise(x=>setTimeout(x,500))}
+  await sb.rpc('definir_senha',{p_usuario:uid,p_senha:senha});   // também confirma a conta
+  if(!ok)alert('A conta foi criada, mas não consegui gravar o acesso. Confira o membro na lista abaixo e toque em Salvar.');
+  out.innerHTML=`<div class="notice"><b>${esc(nome)}</b> foi adicionado(a). Envie para a pessoa:<br>Endereço: <b>${esc(location.origin+location.pathname)}</b><br>Usuário: <b>${esc(login)}</b><br>Senha provisória: <b>${esc(senha)}</b></div>`;
+  mNome.value=mEmail.value=mSenha.value='';novoMembro={id:'novo',role:mPerfil.value,perms:{...(PERFIL_PADRAO[mPerfil.value]||{})},unidades:[],aluno_id:null};renderNovoMembro();
+  await carregarUsuarios();
+ }finally{btn.disabled=false;btn.textContent='Adicionar membro'}
+}
+async function redefinirSenha(id){
+ const u=membro(id);if(!u)return;
+ const nova=prompt(`Nova senha provisória para ${u.nome} (mínimo 6 caracteres):`,gerarSenha());
+ if(nova==null)return;if(nova.length<6)return alert('A senha precisa ter pelo menos 6 caracteres.');
+ const {error}=await sb.rpc('definir_senha',{p_usuario:id,p_senha:nova});
+ if(error)return alert('Não foi possível redefinir: '+traduzErro(error));
+ alert(`Senha de ${u.nome} redefinida.\nUsuário: ${mostrarLogin(u.email)}\nSenha provisória: ${nova}`);
+}
+let cfgAtual='membros';
+function cfgTab(t){
+ cfgAtual=t;document.querySelectorAll('.cfg-tab').forEach(b=>b.classList.toggle('active',b.dataset.cfg===t));
+ document.querySelectorAll('.cfg-pane').forEach(p=>p.style.display=p.id==='cfg-'+t?'':'none');
+ if(t==='membros'&&CLOUD){renderNovoMembro();carregarUsuarios()}
+ if(t==='academias')renderUnidades();
+ icons();
 }
 async function salvarUsuario(id,btn){
  const u=usuarios.find(x=>x.id===id);if(!u)return;
@@ -1300,7 +1531,7 @@ async function salvarUsuario(id,btn){
 }
 
 function backup(){const blob=new Blob([JSON.stringify({versao:12,geradoEm:new Date().toISOString(),...db},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup_kazoku_'+hoje()+'.json';document.body.appendChild(a);a.click();a.remove()}
-function restoreBackup(event){if(bloq('backup')){if(typeof event!=='undefined'&&event?.target?.value!==undefined&&event.target.type==='file')event.target.value='';return}
+function restoreBackup(event){if(!isSuper()){event.target.value='';return alert('Somente o Sensei pode restaurar backup.')}
  const file=event.target.files?.[0];if(!file)return;const info=$('backupInfo');info.textContent='Lendo backup: '+file.name+'...';
  const reader=new FileReader();
  reader.onload=()=>{try{
@@ -1407,11 +1638,13 @@ cData.value=hoje();rMes.value=mesAtual();fGerarMes.value=mesAtual();fFiltroMes.v
 rAnivMes.innerHTML=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'].map((x,i)=>`<option value="${i+1}">${x}</option>`).join('');rAnivMes.value=new Date().getMonth()+1;
 clearTurma();
 
+atualizarWhats();
 if(CLOUD){
- $('modoInfo').textContent='Entre com seu e-mail e senha.';$('loginAlt').style.display='';
- pass.onkeydown=e=>{if(e.key==='Enter')(modoCadastro?criarConta():entrar())};
- sb.auth.getSession().then(({data})=>{if(data?.session?.user)iniciarSessao(data.session.user)});
- sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'&&perfil){perfil=null;location.reload()}});
+ $('modoInfo').textContent='Entre com seu usuário (ou e-mail) e senha.';$('loginAlt').style.display='';modoTela('entrar');
+
+ const RECUPERANDO=/type=recovery/.test(location.hash);
+ sb.auth.getSession().then(({data})=>{if(RECUPERANDO){modoTela('novaSenha');$('modoInfo').textContent='Crie sua nova senha.';return}if(data?.session?.user)iniciarSessao(data.session.user)});
+ sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){modoTela('novaSenha');$('modoInfo').textContent='Crie sua nova senha.';return}if(ev==='SIGNED_OUT'&&perfil){perfil=null;location.reload()}});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&perfil)pull()});
  window.addEventListener('online',()=>{if(perfil){sync().then(pull)}});
  setInterval(()=>{if(perfil&&document.visibilityState==='visible'&&!syncing)pull()},60000);
@@ -1419,7 +1652,8 @@ if(CLOUD){
 }else if(CLOUD_CONFIGURED){
  $('modoInfo').textContent='Sem conexão com a nuvem. Verifique a internet e recarregue a página.';
 }else{
- $('modoInfo').innerHTML='<b>Modo local:</b> os dados ficam só neste aparelho. Usuário <b>admin</b>.';
+ if(masterLocal())$('modoInfo').innerHTML='<b>Modo local:</b> os dados ficam só neste aparelho.';
+ else{$('modoInfo').innerHTML='<b>Primeiro uso neste aparelho:</b> crie o login master do Sensei (usuário e senha). Ele fica guardado só aqui.';pass2.style.display='';btnEntrar.textContent='Criar login master'}
  user.placeholder='Usuário';user.autocomplete='username';
 }
 </script>
