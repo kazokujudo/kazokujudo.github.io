@@ -326,6 +326,34 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 @media print{.wa-float{display:none!important}}
 .aviso-exemplo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:9px 12px}
 .aviso-exemplo button{min-height:32px;padding:5px 12px;font-size:13px}
+.rel-filtros{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.rel-filtros label{display:flex;flex-direction:column;gap:4px}.rel-filtros select{min-width:170px}
+.g-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:12px}
+.g-kpi{background:#fff;border:1px solid #eceef1;border-radius:14px;padding:12px 16px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.g-kpi span{display:block;font-size:12.5px;color:#6b7280;font-weight:500}
+.g-kpi b{display:block;font-size:clamp(20px,1.7vw,26px);font-weight:700;color:#1f2329;margin-top:4px}
+.g-kpi small{display:block;font-size:11.5px;color:#7a7f87;margin-top:2px}
+.graf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.graf-grid>.graf{margin:0;min-width:0;position:relative}
+.graf-wide{grid-column:1/-1}
+.graf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.graf-head h3{margin:0;font-size:clamp(14px,1.05vw,15.5px);font-weight:600;color:#2a2e35}
+.graf-head p{margin:2px 0 0;font-size:12.5px;color:#7a7f87}
+.graf-toggle{min-height:28px!important;padding:3px 10px!important;font-size:12px!important;background:#f2f3f5!important;color:#2a2e35!important;font-weight:600}
+.graf svg{display:block;width:100%;overflow:visible;font-family:inherit}
+.graf svg text{fill:#666;font-size:11px}
+.graf .tick{font-variant-numeric:tabular-nums}
+.graf .val{fill:#1f2329;font-size:11.5px;font-weight:600}
+.graf .hit{fill:transparent;cursor:pointer}
+.graf-tip{position:absolute;pointer-events:none;background:#1f2329;color:#fff;font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:8px;box-shadow:0 6px 18px #0003;opacity:0;transition:opacity .1s;z-index:5;white-space:nowrap}
+.graf-tip.on{opacity:1}
+.graf-tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.graf-legenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:#4b5563}
+.graf-legenda span{display:inline-flex;align-items:center;gap:6px}
+.graf-legenda i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.graf-vazio{display:grid;place-items:center;height:160px;color:#9aa0a8;font-size:13px}
+.graf table{min-width:0;font-size:13px}
+@media(max-width:900px){.graf-grid{grid-template-columns:1fr}}
 .membros-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .membros-bar input{flex:1;min-width:200px}
 .add-membro{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d80018,#a8000e);box-shadow:0 3px 10px rgba(201,0,18,.18)}
@@ -759,8 +787,21 @@ td{color:#2a2e35}
 </section>
 
 <section id="relatorios" class="section">
+<div class="rel-filtros no-print">
+<label>Período<select id="gPeriodo" onchange="renderGraficos()"><option value="1">Último mês</option><option value="3" selected>Últimos 3 meses</option><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option></select></label>
+<label>Turma<select id="gTurma" onchange="renderGraficos()"></select></label>
+<span class="muted" id="gFiltroInfo"></span>
+</div>
+<div class="g-kpis" id="gKpis"></div>
+<div class="graf-grid no-print">
+<div class="panel graf" id="gFreq"></div>
+<div class="panel graf" id="gTurmas"></div>
+<div class="panel graf" id="gFaixas"></div>
+<div class="panel graf fin-only" id="gMens"></div>
+<div class="panel graf graf-wide" id="gGrad"></div>
+</div>
 <div class="panel no-print">
-<h2>Relatórios</h2>
+<h2 class="panel-title"><i data-lucide="printer"></i>Relatórios para imprimir</h2>
 
 <div class="report-line">
   <div><h3>Frequência por turma e mês</h3><p>Consulte a frequência dos alunos de uma turma em um mês específico.</p></div>
@@ -1657,7 +1698,7 @@ function renderAll(){
  if(isAluno()){renderMeuPainel();updateSyncBadge();icons();return}
  populateUnidades();aplicarPerfil();
  const vis=alunosVisiveis();sAlunos.textContent=vis.length;sAtivos.textContent=vis.filter(a=>a.status==='ATIVO').length;sPend.textContent=finVisiveis().filter(x=>x.status!=='PAGO').length;
- populateTurmas();renderAlunos();renderTurmas();renderUnidades();renderChamada();if(finVisivel())renderFinanceiro();if(alunoEmEdicao())renderHistorico();renderGraduacaoEventos();renderGraduacaoTable();renderDashboard();updateSyncBadge();icons();requestAnimationFrame(encaixarDashboard);
+ populateTurmas();renderAlunos();renderTurmas();renderUnidades();renderChamada();if(finVisivel())renderFinanceiro();if(alunoEmEdicao())renderHistorico();renderGraduacaoEventos();renderGraduacaoTable();renderDashboard();renderGraficos();updateSyncBadge();icons();requestAnimationFrame(encaixarDashboard);
 }
 
 /* ---------- Dados de exemplo (para conhecer o sistema) ---------- */
@@ -1734,6 +1775,160 @@ function renderMeuPainel(){
  box.innerHTML='<div class="meu-grid">'+partes.join('')+'</div>';
 }
 
+/* =====================================================================
+   Relatórios: gráficos dinâmicos (SVG desenhado aqui, sem biblioteca)
+   Padrão: marcas finas, grade discreta, valores nos pontos-chave,
+   detalhes ao passar o mouse/tocar e botão "Tabela" com os números.
+   ===================================================================== */
+const COR={serie:'#c90012',grade:'#e7e7e7',base:'#c2c2c2',texto:'#666666',bom:'#0aac23',alerta:'#fbb315',critico:'#dc3c3d',azul:'#257de0',cinza:'#9aa0a8'};
+const NOME_CURTO_FAIXA={'Branca':'Branca','Cinza':'Cinza','Azul':'Azul','Azul Ponta Amarela':'Azul/Am.','Amarela':'Amarela','Laranja':'Laranja','Verde':'Verde','Roxa':'Roxa','Marrom':'Marrom','Preta':'Preta'};
+const SIGLA_FAIXA={'Branca':'Bra','Cinza':'Cin','Azul':'Azu','Azul Ponta Amarela':'A/A','Amarela':'Ama','Laranja':'Lar','Verde':'Ver','Roxa':'Rox','Marrom':'Mar','Preta':'Pre'};
+const graficosTabela={};
+function gPeriodoInicio(){const m=Number($('gPeriodo')?.value||3);const d=new Date(hoje()+'T12:00:00');d.setMonth(d.getMonth()-m);return ymd(d)}
+function gTurmaSel(){return $('gTurma')?.value||''}
+function gChamadas(){const ini=gPeriodoInicio(),t=gTurmaSel();const turmas=new Set(turmasVisiveis().map(x=>x.nome));return db.chamada.filter(c=>c.data>=ini&&c.data<=hoje()&&(t?c.turma===t:turmas.has(c.turma)))}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function svgEl(w,h,conteudo){return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">${conteudo}</svg>`}
+function barraPath(x,y,w,h,cima){ // 4px arredondado na ponta, reto na base
+ const r=Math.min(4,w/2,h);if(h<=0)return '';
+ if(cima)return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`;
+ return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`; // horizontal: ponta à direita
+}
+function cartaoGrafico(el,id,titulo,sub,corpo,tabelaHtml,legenda){
+ const mostrarTabela=graficosTabela[id];
+ el.innerHTML=`<div class="graf-head"><div><h3>${titulo}</h3>${sub?`<p>${sub}</p>`:''}</div><button class="graf-toggle" onclick="graficosTabela['${id}']=!graficosTabela['${id}'];renderGraficos()">${mostrarTabela?'Gráfico':'Tabela'}</button></div>`+
+  (mostrarTabela?`<div class="table-wrap">${tabelaHtml}</div>`:`<div class="graf-corpo">${corpo}</div>${legenda||''}`)+`<div class="graf-tip"></div>`;
+ ligarDicas(el);
+}
+function ligarDicas(el){
+ const tip=el.querySelector('.graf-tip');const cross=el.querySelector('.crosshair');
+ el.querySelectorAll('[data-tip]').forEach(h=>{
+  const mostrar=ev=>{tip.innerHTML=h.dataset.tip;tip.classList.add('on');const r=el.getBoundingClientRect();const p=ev.touches?ev.touches[0]:ev;let x=p.clientX-r.left+14,y=p.clientY-r.top-10;const tw=tip.offsetWidth;if(x+tw>r.width-6)x=p.clientX-r.left-tw-14;tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px';
+   if(cross&&h.dataset.cx){cross.setAttribute('x1',h.dataset.cx);cross.setAttribute('x2',h.dataset.cx);cross.style.opacity=1;const dot=el.querySelector('.cross-dot');if(dot){dot.setAttribute('cx',h.dataset.cx);dot.setAttribute('cy',h.dataset.cy);dot.style.opacity=h.dataset.cy?1:0}}
+   el.querySelectorAll('.realce').forEach(m=>m.style.opacity=.35);const alvo=el.querySelector(`[data-mark="${h.dataset.ref}"]`);if(alvo)alvo.style.opacity=1};
+  const esconder=()=>{tip.classList.remove('on');if(cross)cross.style.opacity=0;const dot=el.querySelector('.cross-dot');if(dot)dot.style.opacity=0;el.querySelectorAll('.realce').forEach(m=>m.style.opacity=1)};
+  h.addEventListener('mousemove',mostrar);h.addEventListener('mouseleave',esconder);h.addEventListener('touchstart',mostrar,{passive:true});
+ });
+}
+function largura(el){return Math.max(260,Math.floor(el.clientWidth-(innerWidth<=700?26:34)))}
+
+/* 1) Frequência por semana — linha + área, com referência de 75% */
+function grafFrequencia(){
+ const el=$('gFreq');if(!el)return;const W=largura(el),H=Math.round(Math.max(170,Math.min(230,innerHeight*.26)));
+ const cs=gChamadas();const semanas={};
+ cs.forEach(c=>{const d=new Date(c.data+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));const k=ymd(d);(semanas[k]=semanas[k]||{p:0,t:0});semanas[k].t++;if(c.status==='PRESENTE')semanas[k].p++});
+ const ks=Object.keys(semanas).sort();const pts=ks.map(k=>({k,v:pct(semanas[k].p,semanas[k].t),p:semanas[k].p,t:semanas[k].t}));
+ const tabela=`<table><tr><th>Semana de</th><th>Presenças</th><th>Registros</th><th>Frequência</th></tr>${pts.map(x=>`<tr><td>${fmtData(x.k)}</td><td>${x.p}</td><td>${x.t}</td><td>${x.v}%</td></tr>`).join('')}</table>`;
+ if(pts.length<1)return cartaoGrafico(el,'freq','Frequência por semana','% de presenças nas chamadas',`<div class="graf-vazio">Sem chamadas no período.</div>`,tabela);
+ const m={l:38,r:40,t:12,b:24},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const x=i=>m.l+(pts.length===1?iw/2:i*iw/(pts.length-1)),y=v=>m.t+ih-v/100*ih;
+ let g='';[0,25,50,75,100].forEach(v=>{g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?COR.base:COR.grade}" stroke-width="1"/><text class="tick" x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`});
+ g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(75)}" y2="${y(75)}" stroke="#9aa0a8" stroke-width="1"/><text x="${m.l+iw+4}" y="${y(75)+4}" font-size="10.5">mín. 75%</text>`;
+ const passo=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor(iw/58))));
+ const ultimoPasso=Math.floor((pts.length-1)/passo)*passo;pts.forEach((p,i)=>{const fim=i===pts.length-1;if((i%passo===0&&!(fim===false&&i===ultimoPasso&&pts.length-1-i<passo*.6))||fim)g+=`<text class="tick" x="${x(i)}" y="${H-6}" text-anchor="${fim?'end':i===0?'start':'middle'}">${fmtData(p.k).slice(0,5)}</text>`});
+ const linha=pts.map((p,i)=>`${i?'L':'M'}${x(i)},${y(p.v)}`).join('');
+ const area=linha+`L${x(pts.length-1)},${y(0)}L${x(0)},${y(0)}Z`;
+ g+=`<path d="${area}" fill="${COR.serie}" opacity=".1"/><path d="${linha}" fill="none" stroke="${COR.serie}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const u=pts[pts.length-1];g+=`<circle cx="${x(pts.length-1)}" cy="${y(u.v)}" r="4.5" fill="${COR.serie}" stroke="#fff" stroke-width="2"/><text class="val" x="${x(pts.length-1)+8}" y="${y(u.v)-8}">${u.v}%</text>`;
+ g+=`<line class="crosshair" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="#9aa0a8" stroke-width="1" style="opacity:0"/><circle class="cross-dot" r="4.5" fill="${COR.serie}" stroke="#fff" stroke-width="2" style="opacity:0"/>`;
+ const bw=pts.length===1?iw:iw/(pts.length-1);
+ pts.forEach((p,i)=>{g+=`<rect class="hit" x="${x(i)-bw/2}" y="${m.t}" width="${bw}" height="${ih}" data-cx="${x(i)}" data-cy="${y(p.v)}" data-tip="<b>Semana de ${fmtData(p.k)}</b><br>Frequência: <b>${p.v}%</b><br>${p.p} presença(s) em ${p.t} registro(s)"/>`});
+ const media=pct(pts.reduce((a,b)=>a+b.p,0),pts.reduce((a,b)=>a+b.t,0));
+ cartaoGrafico(el,'freq','Frequência por semana',`Média no período: <b>${media}%</b> · a linha cinza é o mínimo para graduar`,svgEl(W,H,g),tabela);
+}
+
+/* 2) Presença por turma — barras horizontais */
+function grafTurmas(){
+ const el=$('gTurmas');if(!el)return;const W=largura(el);
+ const ini=gPeriodoInicio();const dados=turmasVisiveis().map(t=>{const cs=db.chamada.filter(c=>c.turma===t.nome&&c.data>=ini&&c.data<=hoje());const p=cs.filter(c=>c.status==='PRESENTE').length;return {nome:t.nome,v:pct(p,cs.length),p,t:cs.length,alunos:db.alunos.filter(a=>a.turma===t.nome&&a.status==='ATIVO').length}}).filter(d=>d.t>0).sort((a,b)=>b.v-a.v);
+ const tabela=`<table><tr><th>Turma</th><th>Alunos ativos</th><th>Presenças</th><th>Registros</th><th>Frequência</th></tr>${dados.map(d=>`<tr><td>${esc(d.nome)}</td><td>${d.alunos}</td><td>${d.p}</td><td>${d.t}</td><td>${d.v}%</td></tr>`).join('')}</table>`;
+ if(!dados.length)return cartaoGrafico(el,'turmas','Presença por turma','% de presenças no período',`<div class="graf-vazio">Sem chamadas no período.</div>`,tabela);
+ const rotulo=Math.min(170,Math.max(90,W*.32)),m={l:rotulo,r:44,t:6,b:22},linhaH=30,bar=16,iw=W-m.l-m.r,H=m.t+dados.length*linhaH+m.b;
+ const x=v=>m.l+v/100*iw;let g='';
+ [0,25,50,75,100].forEach(v=>{g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${v===0?COR.base:COR.grade}"/><text class="tick" x="${x(v)}" y="${H-6}" text-anchor="middle">${v}%</text>`});
+ g+=`<line x1="${x(75)}" x2="${x(75)}" y1="${m.t}" y2="${H-m.b}" stroke="#9aa0a8"/>`;
+ dados.forEach((d,i)=>{const yy=m.t+i*linhaH+(linhaH-bar)/2;const nome=d.nome.length>24?d.nome.slice(0,23)+'…':d.nome;
+  g+=`<text x="${m.l-8}" y="${yy+bar/2+4}" text-anchor="end" fill="#2a2e35" font-size="12">${esc(nome)}</text>`;
+  g+=`<path class="realce" data-mark="t${i}" d="${barraPath(x(0),yy,Math.max(2,x(d.v)-x(0)),bar,false)}" fill="${COR.serie}"/><text class="val" x="${x(d.v)+6}" y="${yy+bar/2+4}">${d.v}%</text>`;
+  g+=`<rect class="hit" x="0" y="${m.t+i*linhaH}" width="${W}" height="${linhaH}" data-ref="t${i}" data-tip="<b>${esc(d.nome)}</b><br>Frequência: <b>${d.v}%</b><br>${d.p} presença(s) em ${d.t} registro(s)<br>${d.alunos} aluno(s) ativo(s)"/>`});
+ cartaoGrafico(el,'turmas','Presença por turma','% de presenças no período · linha cinza = 75%',svgEl(W,H,g),tabela);
+}
+
+/* 3) Alunos por faixa — colunas (cor da faixa só no indicador abaixo do nome) */
+function grafFaixas(){
+ const el=$('gFaixas');if(!el)return;const W=largura(el),H=Math.round(Math.max(180,Math.min(240,innerHeight*.28)));
+ const t=gTurmaSel();const al=alunosVisiveis().filter(a=>a.status==='ATIVO'&&(!t||a.turma===t));
+ const dados=FAIXAS.map(f=>({f,n:al.filter(a=>a.faixa===f).length}));const max=Math.max(1,...dados.map(d=>d.n));
+ const tabela=`<table><tr><th>Faixa</th><th>Alunos ativos</th></tr>${dados.map(d=>`<tr><td>${faixaHtml(d.f)}</td><td>${d.n}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>${al.length}</b></td></tr></table>`;
+ if(!al.length)return cartaoGrafico(el,'faixas','Alunos por faixa','Alunos ativos',`<div class="graf-vazio">Nenhum aluno ativo.</div>`,tabela);
+ const m={l:28,r:8,t:16,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b,banda=iw/dados.length,bw=Math.min(24,banda*.55);
+ const topo=Math.max(4,Math.ceil(max/4)*4),y=v=>m.t+ih-v/topo*ih;let g='';
+ for(let k=0;k<=4;k++){const v=topo/4*k;g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="${k===0?COR.base:COR.grade}"/><text class="tick" x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ dados.forEach((d,i)=>{const cx=m.l+banda*i+banda/2;
+  if(d.n)g+=`<path class="realce" data-mark="f${i}" d="${barraPath(cx-bw/2,y(d.n),bw,y(0)-y(d.n),true)}" fill="${COR.serie}"/><text class="val" x="${cx}" y="${y(d.n)-5}" text-anchor="middle">${d.n}</text>`;
+  g+=`<rect x="${cx-9}" y="${H-m.b+8}" width="18" height="6" rx="2" fill="${(COR_FAIXA[d.f]||'#ddd').startsWith('linear')?'#1d4ed8':COR_FAIXA[d.f]}" stroke="#00000026"/>`;
+  if(d.f==='Azul Ponta Amarela')g+=`<rect x="${cx+3}" y="${H-m.b+8}" width="6" height="6" rx="1" fill="#facc15"/>`;
+  g+=`<text x="${cx}" y="${H-m.b+28}" text-anchor="middle" font-size="11">${banda<66?SIGLA_FAIXA[d.f]:NOME_CURTO_FAIXA[d.f]}</text>`;
+  g+=`<rect class="hit" x="${m.l+banda*i}" y="${m.t}" width="${banda}" height="${ih+m.b}" data-ref="f${i}" data-tip="<b>Faixa ${esc(d.f)}</b><br>${d.n} aluno(s) ativo(s)"/>`});
+ cartaoGrafico(el,'faixas','Alunos por faixa',`${al.length} aluno(s) ativo(s)${t?' · '+esc(t):''}`,svgEl(W,H,g),tabela);
+}
+
+/* 4) Mensalidades por mês — colunas empilhadas: pago / pendente / atrasado */
+function grafMensalidades(){
+ const el=$('gMens');if(!el||!finVisivel())return;const W=largura(el),H=Math.round(Math.max(180,Math.min(240,innerHeight*.28)));
+ const n=Math.max(3,Number($('gPeriodo').value));const meses=[];const d0=new Date(hoje()+'T12:00:00');for(let i=n-1;i>=0;i--){const d=new Date(d0.getFullYear(),d0.getMonth()-i,1);meses.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+ const t=gTurmaSel();const fs=finVisiveis().filter(f=>{if(!t)return true;const a=db.alunos.find(x=>x.id===f.alunoId);return a&&a.turma===t});
+ const dados=meses.map(mm=>{const r={m:mm,PAGO:0,PENDENTE:0,ATRASADO:0};fs.filter(f=>String(f.venc).startsWith(mm)).forEach(f=>{r[situacaoFin(f)]+=Number(f.valor||0)});r.total=r.PAGO+r.PENDENTE+r.ATRASADO;return r});
+ const nomeMes=mm=>['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][Number(mm.slice(5))-1]+'/'+mm.slice(2,4);
+ const cores=[['PAGO','Pago',COR.bom],['PENDENTE','Pendente',COR.alerta],['ATRASADO','Atrasado',COR.critico]];
+ const tabela=`<table><tr><th>Mês</th><th>Pago</th><th>Pendente</th><th>Atrasado</th><th>Total</th></tr>${dados.map(r=>`<tr><td>${nomeMes(r.m)}</td><td>${money(r.PAGO)}</td><td>${money(r.PENDENTE)}</td><td>${money(r.ATRASADO)}</td><td><b>${money(r.total)}</b></td></tr>`).join('')}</table>`;
+ const legenda=`<div class="graf-legenda">${cores.map(c=>`<span><i style="background:${c[2]}"></i>${c[1]}</span>`).join('')}</div>`;
+ const max=Math.max(1,...dados.map(r=>r.total));
+ if(!dados.some(r=>r.total))return cartaoGrafico(el,'mens','Mensalidades por mês','Valores por vencimento',`<div class="graf-vazio">Nenhuma mensalidade no período.</div>`,tabela);
+ const passoTick=[50,100,200,250,500,1000,2000,2500,5000,10000].find(p=>max/p<=4)||Math.ceil(max/4),topo=Math.ceil(max/passoTick)*passoTick;
+ const m={l:54,r:8,t:18,b:24},iw=W-m.l-m.r,ih=H-m.t-m.b,banda=iw/dados.length,bw=Math.min(24,banda*.5),y=v=>m.t+ih-v/topo*ih;let g='';
+ for(let v=0;v<=topo;v+=passoTick)g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?COR.base:COR.grade}"/><text class="tick" x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v>=1000?(v/1000).toLocaleString('pt-BR')+' mil':v}</text>`;
+ dados.forEach((r,i)=>{const cx=m.l+banda*i+banda/2;let base=y(0);const partes=cores.filter(c=>r[c[0]]>0);
+  partes.forEach((c,k)=>{const h=y(0)-y(r[c[0]]);const topoSeg=base-h;const ultimo=k===partes.length-1;const hh=Math.max(1,h-(ultimo?0:2));
+   g+=ultimo?`<path class="realce" data-mark="m${i}" d="${barraPath(cx-bw/2,topoSeg,bw,hh,true)}" fill="${c[2]}"/>`:`<rect class="realce" data-mark="m${i}" x="${cx-bw/2}" y="${topoSeg+(ultimo?0:2)}" width="${bw}" height="${hh}" fill="${c[2]}"/>`;base=topoSeg});
+  if(r.total)g+=`<text class="val" x="${cx}" y="${y(r.total)-5}" text-anchor="middle">${r.total>=1000?(r.total/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':Math.round(r.total)}</text>`;
+  g+=`<text class="tick" x="${cx}" y="${H-6}" text-anchor="middle">${nomeMes(r.m)}</text>`;
+  g+=`<rect class="hit" x="${m.l+banda*i}" y="${m.t}" width="${banda}" height="${ih}" data-ref="m${i}" data-tip="<b>${nomeMes(r.m)}</b><br>${cores.map(c=>`<i style='background:${c[2]}'></i>${c[1]}: ${money(r[c[0]])}`).join('<br>')}<br>Total: <b>${money(r.total)}</b>"/>`});
+ const pago=dados.reduce((a,r)=>a+r.PAGO,0),tot=dados.reduce((a,r)=>a+r.total,0);
+ cartaoGrafico(el,'mens','Mensalidades por mês',`Recebido: <b>${money(pago)}</b> de ${money(tot)} (${pct(pago,tot)}%)`,svgEl(W,H,g),tabela,legenda);
+}
+
+/* 5) Situação da graduação — barra segmentada (um todo dividido em partes) */
+function grafGraduacao(){
+ const el=$('gGrad');if(!el)return;const W=largura(el),H=28;
+ const t=gTurmaSel();const ds=graduacaoDados().filter(d=>!t||d.a.turma===t);
+ const grupos=[['APTO','Aptos',COR.bom,'#fff',d=>d.apto],['TEMPO','Aguardando tempo',COR.azul,'#fff',d=>!d.apto&&d.c&&d.inicio&&!d.tempoOk],['FREQ','Frequência abaixo de 75%',COR.alerta,'#0b0b0b',d=>!d.apto&&d.c&&d.inicio&&d.tempoOk],['OUTROS','Exame da federação / sem data',COR.cinza,'#fff',d=>!d.c||!d.inicio]];
+ const cont=grupos.map(gr=>({k:gr[0],nome:gr[1],cor:gr[2],tinta:gr[3],lista:ds.filter(gr[4])}));const tot=ds.length;
+ const tabela=`<table><tr><th>Situação</th><th>Alunos</th><th>%</th><th>Quem</th></tr>${cont.map(c=>`<tr><td>${c.nome}</td><td>${c.lista.length}</td><td>${pct(c.lista.length,tot)}%</td><td>${c.lista.map(d=>esc(d.a.nome)).join(', ')||'—'}</td></tr>`).join('')}</table>`;
+ if(!tot)return cartaoGrafico(el,'grad','Situação da graduação','Alunos ativos',`<div class="graf-vazio">Nenhum aluno ativo.</div>`,tabela);
+ let x=0,g='';const partes=cont.filter(c=>c.lista.length);
+ partes.forEach((c,i)=>{const w=c.lista.length/tot*W-(i<partes.length-1?2:0);const txt=`${c.lista.length} · ${pct(c.lista.length,tot)}%`;
+  g+=`<rect class="realce" data-mark="g${i}" x="${x}" y="0" width="${Math.max(1,w)}" height="${H}" rx="4" fill="${c.cor}"/>`;
+  if(w>txt.length*7+14)g+=`<text x="${x+8}" y="${H/2+4}" fill="${c.tinta}" font-size="12" font-weight="600" style="fill:${c.tinta}">${txt}</text>`;
+  g+=`<rect class="hit" x="${x}" y="0" width="${Math.max(1,w)}" height="${H}" data-ref="g${i}" data-tip="<b>${c.nome}</b>: ${c.lista.length} (${pct(c.lista.length,tot)}%)<br>${c.lista.slice(0,6).map(d=>esc(d.a.nome)+' — '+esc(d.a.faixa)).join('<br>')}${c.lista.length>6?'<br>…':''}"/>`;x+=w+2});
+ const legenda=`<div class="graf-legenda">${cont.map(c=>`<span><i style="background:${c.cor}"></i>${c.nome}: <b>${c.lista.length}</b></span>`).join('')}</div>`;
+ cartaoGrafico(el,'grad','Situação da graduação',`${tot} aluno(s) ativo(s) · critério: tempo mínimo da faixa e 75% de presença`,svgEl(W,H,g),tabela,legenda);
+}
+
+/* Indicadores do topo */
+function renderKpis(){
+ const box=$('gKpis');if(!box)return;const cs=gChamadas();const p=cs.filter(c=>c.status==='PRESENTE').length;const aulas=new Set(cs.map(c=>c.data+'|'+c.turma)).size;
+ const t=gTurmaSel();const ativos=alunosVisiveis().filter(a=>a.status==='ATIVO'&&(!t||a.turma===t)).length;const aptos=graduacaoDados().filter(d=>d.apto&&(!t||d.a.turma===t)).length;
+ let fin='';if(finVisivel()){const ini=gPeriodoInicio().slice(0,7);const fs=finVisiveis().filter(f=>String(f.venc).slice(0,7)>=ini&&String(f.venc)<=hoje().slice(0,7)+'-31');const pago=fs.filter(f=>f.status==='PAGO').reduce((a,f)=>a+Number(f.valor||0),0);const aberto=fs.filter(f=>f.status!=='PAGO').reduce((a,f)=>a+Number(f.valor||0),0);fin=`<div class="g-kpi"><span>Recebido no período</span><b>${money(pago)}</b><small>${money(aberto)} em aberto</small></div>`}
+ box.innerHTML=`<div class="g-kpi"><span>Frequência média</span><b>${pct(p,cs.length)}%</b><small>${p} presenças em ${cs.length} registros</small></div><div class="g-kpi"><span>Aulas registradas</span><b>${aulas}</b><small>no período escolhido</small></div><div class="g-kpi"><span>Alunos ativos</span><b>${ativos}</b><small>${t?esc(t):'todas as turmas'}</small></div><div class="g-kpi"><span>Aptos à graduação</span><b>${aptos}</b><small>tempo e frequência ok</small></div>${fin}`;
+}
+function renderGraficos(){
+ if(!$('relatorios')?.classList.contains('active'))return;
+ const sel=$('gTurma'),old=sel.value;sel.innerHTML='<option value="">Todas as turmas</option>'+[...turmasVisiveis()].sort((a,b)=>a.nome.localeCompare(b.nome)).map(t=>`<option value="${esc(t.nome)}">${esc(t.nome)}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;
+ $('gFiltroInfo').textContent='desde '+fmtData(gPeriodoInicio())+(unidadeSel?' · '+nomeUnidade(unidadeSel):'');
+ renderKpis();grafFrequencia();grafTurmas();grafFaixas();grafMensalidades();grafGraduacao();icons();
+}
+
 /* ---------- Dashboard ---------- */
 const COR_FAIXA={'Branca':'#ffffff','Cinza':'#9ca3af','Azul':'#1d4ed8','Azul Ponta Amarela':'linear-gradient(90deg,#1d4ed8 70%,#facc15 70%)','Amarela':'#facc15','Laranja':'#f28a00','Verde':'#16a34a','Roxa':'#7e22ce','Marrom':'#7c3f12','Preta':'#111111'};
 function faixaHtml(f){return f&&f!=='—'?`<span class="belt"><i style="background:${COR_FAIXA[f]||'#ddd'}"></i>${esc(f)}</span>`:'—'}
@@ -1765,7 +1960,7 @@ function encaixarDashboard(){
 }
 // Reencaixa quando a janela muda de tamanho ou o tablet/celular gira
 let _tamanho='';
-function verificarTamanho(){const t=innerWidth+'x'+innerHeight;if(t===_tamanho)return;_tamanho=t;if(document.querySelector('#dashboard.active')&&app.style.display==='block'){renderDashboard();icons();encaixarDashboard()}}
+function verificarTamanho(){const t=innerWidth+'x'+innerHeight;if(t===_tamanho)return;_tamanho=t;if(app.style.display==='block'){if(document.querySelector('#dashboard.active')){renderDashboard();icons();encaixarDashboard()}if(document.querySelector('#relatorios.active'))renderGraficos()}}
 window.addEventListener('resize',()=>setTimeout(verificarTamanho,120));
 window.addEventListener('orientationchange',()=>setTimeout(verificarTamanho,300));
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(verificarTamanho,120));
