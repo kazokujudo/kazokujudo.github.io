@@ -256,7 +256,7 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .belt{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 .belt i{display:inline-block;width:38px;height:12px;border-radius:3px;background:#ddd;box-shadow:inset 0 0 0 1px #0000001a}
 
-.quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .quick-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:128px;border-radius:14px;padding:16px 10px;background:linear-gradient(160deg,#e3001a 0%,#a8000e 100%);color:#fff;font-size:21px;font-weight:700;line-height:1.2;text-align:center;box-shadow:0 8px 16px #c900122b;transition:transform .15s,box-shadow .15s}
 .quick-btn:hover{transform:translateY(-3px);box-shadow:0 12px 22px #c9001240}
 .quick-btn svg{width:44px;height:44px;stroke-width:2.2}
@@ -431,7 +431,7 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 @media(min-width:900px) and (max-width:1150px){
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .dash-panels{grid-template-columns:1fr 1.25fr}
-  .quick-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .quick-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .stats .stat b{margin-left:0}
   .status-content{flex-direction:column;align-items:flex-start;gap:12px}
   .legend{width:100%}
@@ -781,6 +781,31 @@ td{color:#2a2e35}
 }
 
 @media(max-width:700px){.side-user{display:none}}
+/* ===== Celular: menu sanduíche (gaveta lateral) ===== */
+.menu-btn,.menu-fechar,.menu-fundo{display:none}
+@media(max-width:700px){
+ .sidebar{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100dvh!important;width:min(80vw,290px)!important;min-height:0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;transform:translateX(-105%);transition:transform .25s ease;z-index:400!important;box-shadow:none!important;background:linear-gradient(180deg,#8e0911 0,#74070e 70px,#4a050a 130px,#2a0d10 190px,#171719 250px,#0b0b0c 75%,#000 100%)!important}
+ .sidebar.aberto{transform:none;box-shadow:8px 0 30px #0007!important}
+ .menu-fundo{display:block;position:fixed;inset:0;background:#0009;z-index:390;opacity:0;pointer-events:none;transition:opacity .25s}
+ .menu-fundo.aberto{opacity:1;pointer-events:auto}
+ body.menu-on{overflow:hidden}
+ .menu-fechar{display:grid;place-items:center;position:absolute;top:8px;right:8px;width:36px;height:36px;min-height:0!important;padding:0!important;border-radius:50%;background:#ffffff1a!important;color:#fff;z-index:2}
+ .menu-fechar svg{width:20px;height:20px}
+ .sidebar .brand{display:flex!important;padding:18px 12px 14px!important;margin:0 0 6px!important;background:none!important;box-shadow:none!important}
+ .sidebar .brand img[data-logo]{width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important;max-width:78px!important;max-height:78px!important;flex:0 0 78px!important}
+ .sidebar .brand-name{font-size:14px!important}
+ .nav{display:flex!important;flex-direction:column!important;gap:2px!important;overflow:visible!important;padding:0 0 8px!important}
+ .nav button,.nav button.active,.nav button:hover{display:flex;flex:none!important;align-items:center;justify-content:flex-start!important;gap:12px!important;width:calc(100% - 20px)!important;margin:0 10px!important;min-height:46px!important;padding:10px 14px!important;border-radius:10px!important;font-size:15px!important;font-weight:500!important;text-align:left!important;background:transparent!important;color:#d7d9dd!important;box-shadow:none!important;white-space:nowrap}
+ .nav button svg{width:19px!important;height:19px!important;color:#9a9ea6!important}
+ .nav button.active{background:rgba(224,0,26,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 #e0001a!important}
+ .nav button.active svg{color:#ff4d5e!important}
+ .sidebar-art{display:block!important;height:120px!important;margin-top:auto;flex:none}
+ .side-user{display:flex!important}
+ .topbar .menu-btn{display:grid!important;place-items:center;flex:none;width:42px!important;height:42px!important;min-width:42px;min-height:0!important;padding:0!important;border-radius:10px!important;background:#fff!important;color:#1f2329!important;border:1px solid #e3e5ea!important;box-shadow:none}
+ .topbar .menu-btn svg{width:22px!important;height:22px!important}
+ .topbar{position:sticky!important;top:0!important;z-index:200!important;background:#fff!important;box-shadow:0 2px 10px #0000000f}
+ .topbar .top-brand{flex:1;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -798,7 +823,9 @@ td{color:#2a2e35}
 
 <a id="whatsFlutuante" class="wa-float" target="_blank" rel="noopener" title="WhatsApp do Sensei" aria-label="Conversar pelo WhatsApp" onclick="this.href=linkWhats('Olá Sensei Marcos!'+(perfil?.nome?' Sou '+perfil.nome+'.':'')+' Preciso de ajuda com o app da Kazoku.')"><svg class="wa-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
 <div id="app" class="app">
-<aside class="sidebar">
+<div id="menuFundo" class="menu-fundo" onclick="fecharMenu()"></div>
+<aside class="sidebar" id="sidebar">
+<button class="menu-fechar" onclick="fecharMenu()" aria-label="Fechar menu"><i data-lucide="x"></i></button>
 <div class="brand"><img class="kazoku-logo" data-logo alt="Kazoku Judô"><div class="brand-name">Associação Kazoku de Judô</div></div>
 <div class="nav">
 <button data-tab="meu" onclick="showTab('meu',this)"><i data-lucide="user-round"></i><span>Meu painel</span></button>
@@ -818,6 +845,7 @@ td{color:#2a2e35}
 
 <main class="main">
 <header class="topbar">
+<button class="menu-btn" onclick="abrirMenu()" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
 <div class="top-brand"><img data-logo alt="Kazoku Judô"><div><strong>Associação Kazoku de Judô</strong><small>GESTÃO DE ALUNOS E TURMAS</small></div></div>
 <div class="topbar-right">
 <label class="select-wrap staff-only" title="Academia"><i data-lucide="building-2"></i><select id="unidadeSel" class="unidade-sel" onchange="trocarUnidade()"></select></label>
@@ -850,6 +878,7 @@ td{color:#2a2e35}
 <button class="quick-btn" data-need="chamada" onclick="showTab('chamada')"><i data-lucide="clipboard-check"></i><span>Fazer <br>chamada</span></button>
 <button class="quick-btn fin-only" data-need="financeiro" onclick="showTab('financeiro');finTab('lista')"><i data-lucide="credit-card"></i><span>Mensalidades</span></button>
 <button class="quick-btn" data-need="graduacao" onclick="showTab('graduacao');gradTab('acomp')"><i data-lucide="medal"></i><span>Graduação <br>de faixas</span></button>
+<button class="quick-btn" data-need="relatorios" onclick="showTab('relatorios');relTab('graficos')"><i data-lucide="chart-column"></i><span>Relatórios</span></button>
 </div></div>
 <div id="migracaoBox" class="panel" style="display:none"></div>
 </section>
@@ -1608,7 +1637,9 @@ function migrarDadosLocais(){if(!isSuper())return;
 /* =====================================================================
    Navegação
    ===================================================================== */
-function showTab(id,btn){
+function abrirMenu(){sidebar.classList.add('aberto');menuFundo.classList.add('aberto');document.body.classList.add('menu-on')}
+function fecharMenu(){sidebar.classList.remove('aberto');menuFundo.classList.remove('aberto');document.body.classList.remove('menu-on')}
+function showTab(id,btn){fecharMenu();
  if(!podeAba(id))id=primeiraAba();
  document.querySelectorAll('.section').forEach(x=>x.classList.remove('active','ro'));$(id).classList.add('active');
  if(nivel(id)===1)$(id).classList.add('ro');   // só leitura: esconde botões de alterar
