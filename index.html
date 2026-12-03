@@ -879,6 +879,37 @@ td{color:#2a2e35}
  .topbar{position:sticky!important;top:0!important;z-index:200!important;background:#fff!important;box-shadow:0 2px 10px #0000000f}
  .topbar .top-brand{flex:1;min-width:0}
 }
+/* ===== Celular/tablet: topo com logo central, engrenagem e sino; botão Menu no rodapé ===== */
+.top-linha,.top-icons{display:contents}
+.cfg-top{display:none!important}
+@media(max-width:1024px){
+ .topbar{display:grid!important;grid-template-columns:88px 1fr 88px;grid-template-areas:"esq marca dir" "linha linha linha";align-items:center;gap:8px 6px!important;padding:8px 10px!important}
+ .topbar-right{display:contents!important}
+ .topbar .top-brand{grid-area:marca;justify-self:center;border-left:0!important;padding-left:0!important;min-width:0;max-width:100%;flex:none!important;gap:8px!important}
+ .topbar .top-brand>div{text-align:left;min-width:0}
+ .topbar .top-brand strong{white-space:normal;line-height:1.15}
+ @media(max-width:700px){
+  .topbar{grid-template-columns:84px 1fr 84px}
+  .topbar .top-brand{flex-direction:column!important;gap:3px!important;text-align:center}
+  .topbar .top-brand>div{text-align:center}
+  .topbar .top-brand img[data-logo]{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;flex:0 0 40px!important}
+  .topbar .top-brand strong{font-size:14px!important}
+  .topbar .top-brand small{font-size:9px!important;letter-spacing:1.2px!important;margin-top:2px}
+ }
+ .top-icons{display:flex!important;grid-area:dir;justify-self:end;align-items:center;gap:6px}
+ .top-icons .cfg-top:not([style*="none"]){display:grid!important}
+ .top-icons .icon-btn{width:40px!important;height:40px!important;min-height:0!important;padding:0!important;display:grid;place-items:center}
+ .top-linha{display:flex!important;grid-area:linha;align-items:center;gap:8px;min-width:0}
+ .top-linha .select-wrap{flex:1;min-width:0}
+ .topbar .power-btn{grid-area:linha;justify-self:end;width:42px!important;height:42px!important}
+ .top-linha{padding-right:50px}
+ .notif-box{right:0!important;left:auto!important;width:min(300px,calc(100vw - 24px))!important}
+ .topbar .menu-btn{position:fixed!important;left:50%!important;bottom:max(14px,env(safe-area-inset-bottom))!important;transform:translateX(-50%);z-index:150;display:inline-flex!important;align-items:center;gap:8px;width:auto!important;height:46px!important;padding:0 22px!important;border-radius:30px!important;background:linear-gradient(135deg,#d80018,#8e0911)!important;color:#fff!important;border:0!important;box-shadow:0 8px 22px #8e091155,0 2px 6px #0003!important;font-size:15px!important;font-weight:700}
+ .topbar .menu-btn svg{width:20px!important;height:20px!important}
+ .topbar .menu-btn:active{transform:translateX(-50%) scale(.96)}
+ .main{padding-bottom:84px!important}
+}
+@media(min-width:1025px){.menu-btn span{display:none}}
 </style>
 </head>
 <body>
@@ -918,13 +949,18 @@ td{color:#2a2e35}
 
 <main class="main">
 <header class="topbar">
-<button class="menu-btn" onclick="abrirMenu()" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
+<button class="menu-btn" onclick="abrirMenu()" aria-label="Abrir menu"><i data-lucide="menu"></i><span>Menu</span></button>
 <div class="top-brand"><img data-logo alt="Kazoku Judô"><div><strong>Associação Kazoku de Judô</strong><small>GESTÃO DE ALUNOS E TURMAS</small></div></div>
 <div class="topbar-right">
+<div class="top-linha">
 <label class="select-wrap staff-only" title="Academia"><i data-lucide="building-2"></i><select id="unidadeSel" class="unidade-sel" onchange="trocarUnidade()"></select></label>
 <span id="syncBadge" class="sync" title="Toque para atualizar" onclick="atualizarAgora()"></span>
 <span id="who" class="who"></span>
+</div>
+<div class="top-icons">
+<button class="icon-btn cfg-top admin-only" title="Configuração" onclick="showTab('config')"><i data-lucide="settings"></i></button>
 <div class="notif-wrap staff-only"><button class="icon-btn" title="Avisos" onclick="toggleNotif(event)"><i data-lucide="bell"></i><span id="bellDot" class="bell-dot"></span></button><div id="notifBox" class="notif-box"></div></div>
+</div>
 <button class="power-btn" title="Sair" onclick="sair()"><i data-lucide="power"></i></button>
 </div>
 </header>
