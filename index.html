@@ -910,6 +910,12 @@ td{color:#2a2e35}
  .main{padding-bottom:84px!important}
 }
 @media(min-width:1025px){.menu-btn span{display:none}}
+/* celular/tablet: só o logo, no canto superior esquerdo */
+@media(max-width:1024px){
+ .topbar .top-brand{grid-area:esq!important;justify-self:start!important;flex-direction:row!important}
+ .topbar .top-brand>div{display:none!important}
+ .topbar .top-brand img[data-logo]{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important;flex:0 0 46px!important}
+}
 /* ===== Celular/tablet: barra fixa no rodapé ===== */
 .barra-inf{display:none}
 @media(max-width:1024px){
