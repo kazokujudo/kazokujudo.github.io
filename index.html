@@ -576,6 +576,70 @@ td{color:#2a2e35}
   .class-form{grid-template-columns:2fr 1.4fr 1.1fr 1fr!important;gap:12px 14px}
 }
 @media(min-width:1200px){#alunos .formgrid,#financeiro .formgrid,#graduacao .formgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* ===== Graduação: cards por aluno ===== */
+.grad-info{display:flex;gap:12px;align-items:flex-start;background:#fff7f7;border:1px solid #f6d9db;border-left:4px solid var(--red);border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.45;color:#4a4f57;margin-bottom:12px}
+.grad-info svg{flex:none;width:20px;height:20px;color:var(--red);margin-top:1px}
+.grad-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.gs{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid #e9ebef;border-left:4px solid #9aa0a8;border-radius:12px;padding:12px 14px;box-shadow:0 2px 10px #2026380a;cursor:pointer;color:var(--ink);font:inherit;min-height:0;transition:box-shadow .15s,transform .15s}
+.gs:hover{box-shadow:0 4px 16px #20263814;transform:translateY(-1px)}
+.gs svg{flex:none;width:34px;height:34px;padding:8px;border-radius:10px;background:#f2f3f5;color:#5f636b}
+.gs span{display:block;font-size:12px;color:#747985;margin-bottom:2px}.gs b{font-size:22px;line-height:1}
+.gs-total{border-left-color:#5f636b}
+.gs-apto{border-left-color:#16803c}.gs-apto svg{background:#e8f7ed;color:#16803c}.gs-apto b{color:#16803c}
+.gs-tempo{border-left-color:#d99a00}.gs-tempo svg{background:#fff5dc;color:#a36b00}.gs-tempo b{color:#a36b00}
+.gs-freq{border-left-color:#d14343}.gs-freq svg{background:#fdeceb;color:#c03a3a}.gs-freq b{color:#c03a3a}
+.gs.ativo{outline:2px solid #d6d9de;outline-offset:-2px}
+.grad-toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.grad-busca{flex:1;display:flex!important;align-items:center;gap:8px;background:#fff;border:1px solid #e3e5ea;border-radius:10px;padding:0 11px;margin:0!important}
+.grad-busca svg{width:16px;height:16px;color:#8a8f99;flex:none}
+.grad-busca input{border:0!important;box-shadow:none!important;padding:9px 0!important;background:transparent;width:100%;min-height:0}
+.grad-toolbar select{width:auto;min-width:190px}
+.grad-imprimir{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.grad-imprimir svg{width:16px;height:16px}
+.grad-lista{display:flex;flex-direction:column;gap:8px;container-type:inline-size;margin-bottom:14px}
+.grow{display:grid;grid-template-columns:minmax(165px,1.45fr) repeat(5,minmax(0,1fr)) minmax(128px,1fr) auto;grid-auto-flow:row dense;align-items:center;gap:10px 12px;padding:11px 14px;border:1px solid #f1dadd;border-left:4px solid #e89aa5;border-radius:12px;background:#fff8f9}
+.grow.s-apto{background:#f3fbf5;border-color:#d4eedb;border-left-color:#16803c}
+.grow.s-tempo{border-left-color:#d99a00}
+.grow.s-freq{border-left-color:#d14343}
+.gr-aluno{display:flex;align-items:center;gap:10px;min-width:0}
+.gr-aluno>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.gr-aluno b{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.gr-aluno small{font-size:11px;color:#747985}
+.gr-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #e6e8ec;color:#8a8f99}
+.gr-av svg{width:20px;height:20px}
+.gr-faixa{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.gr-m{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.gr-m>svg{flex:none;width:16px;height:16px;color:#9aa0a8;margin-top:2px}
+.gr-m>div{min-width:0;flex:1}
+.gr-m small{display:block;font-size:10.5px;color:#747985;margin-bottom:2px;white-space:nowrap}
+.gr-m b{font-size:12.5px;font-weight:700;display:block}
+.gr-m b span{font-weight:500;color:#747985;font-size:11px}
+.gr-bar{display:block;height:5px;border-radius:5px;background:#eceef1;overflow:hidden;margin-top:5px}
+.gr-bar i{display:block;height:100%;border-radius:5px}
+.gr-cor{flex:none;width:6px;align-self:stretch;min-height:30px;border-radius:4px;box-shadow:inset 0 0 0 1px #0000001a}
+.gr-status{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.gr-status small{font-size:10.5px;color:#8a6500}
+.gr-pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.2px;padding:5px 10px;border-radius:20px;line-height:1.2}
+.gr-pill svg{width:13px;height:13px;flex:none}
+.p-apto{background:#dff4e6;color:#11703a}.p-tempo{background:#fff1cc;color:#8a5a00}.p-freq{background:#fde3e1;color:#b3302f}.p-exame{background:#fde6ef;color:#a3285f}
+.gr-acoes{display:flex;flex-direction:column;gap:5px;justify-content:center}.gr-acoes button{justify-content:center}
+.gr-acoes button{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;min-height:0;white-space:nowrap}
+.gr-acoes svg{width:14px;height:14px}
+.gr-graduar{background:#16803c;color:#fff}.gr-graduar:hover{background:#11703a}
+.gr-ficha{background:#fff;color:#424650;border:1px solid #e3e5ea!important}.gr-ficha:hover{background:#f4f5f7}
+.grad-vazio{text-align:center;padding:26px;background:#fff;border:1px dashed #d9dce2;border-radius:12px;color:#747985}
+@container (max-width:960px){
+ .grow{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+ .gr-aluno{grid-column:1/3;grid-row:1}.gr-status{grid-column:3/5;grid-row:1;align-items:flex-end}
+ .gr-acoes{grid-column:4;grid-row:2/4;align-self:center}
+}
+@container (max-width:620px){
+ .grow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+ .gr-aluno{grid-column:1/-1}.gr-status{grid-column:1/-1;grid-row:auto;align-items:flex-start;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
+ .gr-acoes{grid-column:1/-1;grid-row:auto;flex-direction:row;justify-content:stretch}.gr-acoes button{flex:1;justify-content:center;padding:9px}
+}
+@media(max-width:900px){.grad-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grad-toolbar{flex-wrap:wrap}.grad-busca{flex:1 1 100%}.grad-toolbar select{flex:1;min-width:0}.gs{padding:10px}.gs svg{width:30px;height:30px;padding:7px}.gs b{font-size:19px}.grad-info{font-size:12px}}
+@media print{.grad-stats .gs{box-shadow:none}.grow{break-inside:avoid}}
 /* dias da semana e caixas de marcar: tamanho normal */
 .days label,.chk{display:inline-flex!important;align-items:center;gap:6px;width:auto!important}
 .days label input,.chk input,label input[type=checkbox]{display:inline-block!important;width:17px!important;height:17px!important;min-height:0!important;margin:0!important;padding:0!important;accent-color:#c90012;flex:none}
@@ -793,12 +857,19 @@ td{color:#2a2e35}
 </section>
 
 <section id="graduacao" class="section">
-<div class="panel">
-<h2>Graduação de faixas</h2>
-<p class="notice">O sistema verifica o tempo desde a última graduação (ou, se não houver, desde a matrícula) e a frequência registrada na chamada nesse período. Para estar apto, o aluno precisa cumprir o tempo mínimo da faixa e ter <b>75% ou mais de presença</b>. Use <b>Graduar</b> para passar o aluno para a próxima faixa com a data de hoje.</p>
-<div class="table-wrap"><table><thead><tr><th>Aluno</th><th>Faixa atual</th><th>Última graduação</th><th>Tempo exigido</th><th>Pode graduar a partir de</th><th>Frequência</th><th>Tempo na faixa</th><th>Próxima faixa</th><th>Situação</th><th class="no-print">Ação</th></tr></thead><tbody id="graduacaoBody"></tbody></table></div>
-<div class="actions no-print"><button onclick="renderGraduacaoTable()">Atualizar</button><button class="light" onclick="window.print()">Imprimir</button></div>
+<div class="grad-info"><i data-lucide="award"></i><div><b>Como funciona?</b> O sistema verifica o tempo desde a última graduação (ou, se não houver, desde a matrícula) e a frequência registrada na chamada nesse período. Para estar apto, o aluno precisa cumprir o tempo mínimo da faixa e ter <b>75% ou mais de presença</b>. Use <b>Graduar</b> para passar o aluno para a próxima faixa com a data de hoje.</div></div>
+<div class="grad-stats">
+<button class="gs gs-total" onclick="gradFiltro.value='';renderGraduacaoTable()"><i data-lucide="users-round"></i><div><span>Total de alunos</span><b id="gradTot">0</b></div></button>
+<button class="gs gs-apto" onclick="gradFiltro.value='apto';renderGraduacaoTable()"><i data-lucide="circle-check"></i><div><span>Aptos à graduação</span><b id="gradApt">0</b></div></button>
+<button class="gs gs-tempo" onclick="gradFiltro.value='tempo';renderGraduacaoTable()"><i data-lucide="clock"></i><div><span>Aguardando tempo</span><b id="gradTem">0</b></div></button>
+<button class="gs gs-freq" onclick="gradFiltro.value='freq';renderGraduacaoTable()"><i data-lucide="chart-no-axes-column-increasing"></i><div><span>Frequência abaixo</span><b id="gradFrq">0</b></div></button>
 </div>
+<div class="grad-toolbar no-print">
+<label class="grad-busca"><i data-lucide="search"></i><input id="gradBusca" placeholder="Buscar aluno..." oninput="renderGraduacaoTable()"></label>
+<select id="gradFiltro" onchange="renderGraduacaoTable()"><option value="">Todas as situações</option><option value="apto">Aptos</option><option value="tempo">Aguardando tempo</option><option value="freq">Frequência abaixo</option><option value="exame">Exame da federação / sem data</option></select>
+<button class="light grad-imprimir" onclick="window.print()"><i data-lucide="printer"></i> Imprimir</button>
+</div>
+<div id="gradLista" class="grad-lista"></div>
 
 <div class="panel no-print edit-ctl">
 <h2>Vincular torneios e atuações ao aluno</h2>
@@ -1592,7 +1663,36 @@ function gradInfo(a){
 }
 function graduacaoDados(){return alunosVisiveis().filter(a=>a.status==='ATIVO').sort((a,b)=>a.nome.localeCompare(b.nome)).map(gradInfo)}
 function linhaGrad(d,comAcao){const cls=d.apto?' style="background:#e6f6ea"':' style="background:#ffe3e3"';return `<tr${cls}><td>${esc(d.a.nome)}</td><td>${esc(d.a.faixa)}</td><td>${d.inicio?fmtData(d.inicio):'—'}${d.a.dataUltimaGraduacao?'':(d.inicio?'<br><small>(matrícula)</small>':'')}</td><td>${esc(d.exig)}</td><td><b>${d.dataApto?fmtData(d.dataApto):'—'}</b></td><td>${d.freq.freq}% (${d.freq.presentes}/${d.freq.total})</td><td>${esc(d.tempo||'—')}</td><td>${esc(d.proxima)}</td><td><b>${d.situ}</b></td>${comAcao?`<td class="no-print">${d.apto?`<button class="ok edit-ctl" onclick="graduar(${d.a.id})">Graduar</button> `:''}${pode('alunos','editar')?`<button class="light" onclick="editAluno(${d.a.id})">Ficha</button>`:''}</td>`:''}</tr>`}
-function renderGraduacaoTable(){const dados=graduacaoDados();graduacaoBody.innerHTML=dados.map(d=>linhaGrad(d,true)).join('')||'<tr><td colspan="10">Nenhum aluno ativo cadastrado.</td></tr>';$('sAptos').textContent=dados.filter(d=>d.apto).length}
+/* Situação de graduação: apto | tempo | freq | exame (sem critério ou sem data) */
+function sitGrad(d){return d.apto?'apto':(!d.c||!d.inicio)?'exame':!d.tempoOk?'tempo':'freq'}
+const SIT_GRAD={apto:['APTO','circle-check'],tempo:['AGUARDAR TEMPO','clock'],freq:['FREQUÊNCIA ABAIXO DE 75%','chart-no-axes-column-increasing'],exame:['EXAME DA FEDERAÇÃO','award']};
+function seloFaixa(f){const claro=['Branca','Amarela','Laranja'].includes(f);const bg=f==='Cinza'?'#5f636b':f==='Azul Ponta Amarela'?'linear-gradient(90deg,#1d4ed8 calc(100% - 9px),#facc15 0)':(COR_FAIXA[f]||'#9aa0a8');return `<span class="gr-faixa" style="background:${bg};color:${claro?'#1f2329':'#fff'}${f==='Branca'?';box-shadow:inset 0 0 0 1px #d6d9de':''}${f==='Azul Ponta Amarela'?';padding-right:15px':''}">Faixa: ${esc(f)}</span>`}
+function renderGraduacaoTable(){
+ const todos=graduacaoDados();
+ $('sAptos').textContent=todos.filter(d=>d.apto).length;
+ const cont=k=>todos.filter(d=>sitGrad(d)===k).length;
+ if($('gradTot')){gradTot.textContent=todos.length;gradApt.textContent=cont('apto');gradTem.textContent=cont('tempo');gradFrq.textContent=cont('freq')}
+ const box=$('gradLista');if(!box)return;
+ const q=($('gradBusca')?.value||'').toLowerCase(),f=$('gradFiltro')?.value||'';
+ document.querySelectorAll('.grad-stats .gs').forEach(b=>b.classList.toggle('ativo',(b.classList.contains('gs-total')&&!f)||b.classList.contains('gs-'+f)));
+ const ordem={apto:0,freq:1,tempo:2,exame:3};
+ const lista=todos.filter(d=>d.a.nome.toLowerCase().includes(q)&&(!f||sitGrad(d)===f)).sort((x,y)=>ordem[sitGrad(x)]-ordem[sitGrad(y)]||x.a.nome.localeCompare(y.a.nome));
+ const podeGraduar=pode('graduacao','editar'),podeFicha=pode('alunos','editar');
+ box.innerHTML=lista.map(d=>{
+  const s=sitGrad(d),[rot,ic]=SIT_GRAD[s],fr=d.freq.freq,corBar=fr>=75?'#16803c':fr>=60?'#e5a000':'#d14343';
+  const corProx=d.proxima&&d.proxima!=='—'?((COR_FAIXA[d.proxima]||'').startsWith('linear')?'#1d4ed8':COR_FAIXA[d.proxima]):'#d6d9de';
+  return `<article class="grow s-${s}">
+   <div class="gr-aluno"><span class="gr-av"><i data-lucide="user-round"></i></span><div><b>${esc(d.a.nome)}</b>${seloFaixa(d.a.faixa)}${d.a.turma?`<small>${esc(d.a.turma)}</small>`:''}</div></div>
+   <div class="gr-m"><i data-lucide="calendar"></i><div><small>Última graduação</small><b>${d.inicio?fmtData(d.inicio):'—'}</b></div></div>
+   <div class="gr-m"><i data-lucide="hourglass"></i><div><small>Tempo exigido</small><b>${esc(d.exig)}</b></div></div>
+   <div class="gr-m"><i data-lucide="target"></i><div><small>Frequência</small><b>${fr}% <span>(${d.freq.presentes}/${d.freq.total})</span></b><span class="gr-bar"><i style="width:${Math.min(100,fr)}%;background:${corBar}"></i></span></div></div>
+   <div class="gr-m"><i data-lucide="calendar-days"></i><div><small>Tempo na faixa</small><b>${esc(d.tempo||'—')}</b></div></div>
+   <div class="gr-m gr-prox"><span class="gr-cor" style="background:${corProx}"></span><div><small>Próxima faixa</small><b>${esc(d.proxima||'—')}</b></div></div>
+   <div class="gr-status"><span class="gr-pill p-${s}"><i data-lucide="${ic}"></i>${rot}</span>${s==='tempo'&&d.dataApto?`<small>a partir de ${fmtData(d.dataApto)}</small>`:''}</div>
+   <div class="gr-acoes no-print">${d.apto&&podeGraduar?`<button class="gr-graduar" onclick="graduar(${d.a.id})"><i data-lucide="graduation-cap"></i>Graduar</button>`:''}${podeFicha?`<button class="gr-ficha" onclick="editAluno(${d.a.id})"><i data-lucide="file-text"></i>Ficha</button>`:''}</div>
+  </article>`}).join('')||`<div class="grad-vazio">${todos.length?'Nenhum aluno nesse filtro.':'Nenhum aluno ativo cadastrado.'}</div>`;
+ icons();
+}
 function graduar(id){if(bloq('graduacao'))return;const a=db.alunos.find(x=>x.id===id);const c=a&&CRITERIOS_GRADUACAO[a.faixa];if(!c)return;if(!confirm(`Graduar ${a.nome} de ${a.faixa} para ${c.proxima} com data de hoje (${fmtData(hoje())})?`))return;a.faixa=c.proxima;a.dataUltimaGraduacao=hoje();a.historico=[...(a.historico||[]),{data:hoje(),faixa:c.proxima}];save()}
 function cabecalhoRel(t){return `<div class="rel-head"><img class="rel-logo" src="${LOGO}" alt=""><div><strong>Associação Kazoku de Judô</strong><small>GESTÃO DE ALUNOS E TURMAS</small></div></div><h3>${t}${unidadeSel?' — '+esc(nomeUnidade(unidadeSel)):''}</h3><p class="muted">Emitido em ${fmtData(hoje())}</p>`}
 function relGraduacao(){
