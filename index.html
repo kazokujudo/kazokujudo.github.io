@@ -631,7 +631,7 @@ td{color:#2a2e35}
 .gr-acoes svg{width:14px;height:14px}
 .gr-graduar{background:#16803c;color:#fff}.gr-graduar:hover{background:#11703a}
 .gr-ficha{background:#fff;color:#424650;border:1px solid #e3e5ea!important}.gr-ficha:hover{background:#f4f5f7}
-.paginacao{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-4px 0 14px;font-size:13px;color:#5f636b}.paginacao:empty{display:none}.pg-topo{margin:0 0 8px}
+.paginacao{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:-4px 0 14px;font-size:13px;color:#5f636b}.paginacao:empty{display:none}.pg-topo{margin:0 0 8px}.pg-baixo{margin:10px 0 0}
 .pg-por{display:inline-flex!important;align-items:center;gap:6px;margin:0!important;font-weight:500}.pg-por select{width:auto;min-height:0;padding:5px 8px;font-size:13px}
 .pg-info{color:#747985}.pg-nav{display:flex;gap:4px;margin-left:auto}
 .pg-bt{min-width:32px;min-height:32px!important;padding:4px 9px!important;border-radius:8px;background:#fff;color:#33363d;border:1px solid #e3e5ea!important;font-size:13px;font-weight:600;box-shadow:none}
@@ -828,7 +828,9 @@ td{color:#2a2e35}
 </div>
 <div class="panel">
 <div class="actions no-print"><button class="edit-ctl imp-btn" onclick="abrirImportacao()"><i data-lucide="file-spreadsheet"></i> Importar planilha (Excel)</button><input id="studentSearch" placeholder="Pesquisar aluno..." oninput="renderAlunos()" style="max-width:300px"><select id="studentStatus" onchange="renderAlunos()" style="max-width:190px"><option value="">Todos os alunos</option><option value="ATIVO">Somente ativos</option><option value="INATIVO">Somente inativos</option></select><button class="gray edit-ctl" onclick="deleteAllInactive()">Excluir todos os inativos</button></div>
+<div id="alPaginasTopo" class="paginacao pg-topo no-print"></div>
 <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Pai / telefone</th><th>Mãe / telefone</th><th>Turma</th><th>Faixa</th><th>Status</th><th>Ações</th></tr></thead><tbody id="alunosBody"></tbody></table></div>
+<div id="alPaginas" class="paginacao pg-baixo no-print"></div>
 </div>
 </div>
 </section>
@@ -1603,10 +1605,17 @@ function deleteAllInactive(){if(bloq('alunos'))return;
  const n=db.alunos.filter(x=>x.status==='INATIVO').length;if(!n)return alert('Não há alunos inativos.');
  if(confirm('Excluir definitivamente '+n+' aluno(s) inativo(s)? A chamada e os torneios deles também serão apagados.')){removerAlunos(new Set(db.alunos.filter(x=>x.status==='INATIVO').map(x=>x.id)));save()}
 }
+const alPag={pag:1,por:Number(store.get('kazoku_al_por')||10),chave:null};
+function alIrPag(p){alPag.pag=p;renderAlunos();$('alPaginasTopo').scrollIntoView({behavior:'smooth',block:'start'})}
+function alPorPag(v){alPag.por=Number(v);alPag.pag=1;store.set('kazoku_al_por',String(v));renderAlunos()}
 function renderAlunos(){
  const q=(studentSearch?.value||'').toLowerCase(),st=$('studentStatus')?.value||'';const arr=alunosVisiveis().filter(a=>(a.nome||'').toLowerCase().includes(q)&&(!st||(a.status||'ATIVO')===st)).sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
  const comUni=!unidadeSel&&db.unidades.length>1;
- alunosBody.innerHTML=arr.map(a=>`<tr><td><b>${esc(a.nome)}</b>${a.tel?'<br><small>'+esc(a.tel)+'</small>':''}</td><td>${esc(a.pai)}<br><small>${esc(a.telPai)}</small></td><td>${esc(a.mae)}<br><small>${esc(a.telMae)}</small></td><td>${esc(a.turma)||'<small>sem turma</small>'}${comUni&&a.turma?'<br><small>'+esc(nomeUnidade(unidadeDaTurma(a.turma)))+'</small>':''}</td><td>${esc(a.faixa)}</td><td><span class="badge ${a.status==='ATIVO'?'ok':'no'}">${a.status}</span></td><td><button class="edit-ctl" onclick="editAluno(${a.id})">Editar</button> ${a.status==='INATIVO'?`<button class="danger edit-ctl" onclick="deleteInactive(${a.id})">Excluir</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7">Nenhum aluno encontrado.</td></tr>';
+ if(alPag.chave!==q+'|'+st){alPag.chave=q+'|'+st;alPag.pag=1}
+ const pp=alPag.por||arr.length||1,nPag=Math.max(1,Math.ceil(arr.length/pp));if(alPag.pag>nPag)alPag.pag=nPag;
+ const ini=(alPag.pag-1)*pp,pagina=arr.slice(ini,ini+pp);
+ $('alPaginas').innerHTML=$('alPaginasTopo').innerHTML=paginacaoHtml(arr.length,ini,pagina.length,alPag.pag,nPag,alPag.por,'alIrPag','alPorPag');
+ alunosBody.innerHTML=pagina.map(a=>`<tr><td><b>${esc(a.nome)}</b>${a.tel?'<br><small>'+esc(a.tel)+'</small>':''}</td><td>${esc(a.pai)}<br><small>${esc(a.telPai)}</small></td><td>${esc(a.mae)}<br><small>${esc(a.telMae)}</small></td><td>${esc(a.turma)||'<small>sem turma</small>'}${comUni&&a.turma?'<br><small>'+esc(nomeUnidade(unidadeDaTurma(a.turma)))+'</small>':''}</td><td>${esc(a.faixa)}</td><td><span class="badge ${a.status==='ATIVO'?'ok':'no'}">${a.status}</span></td><td><button class="edit-ctl" onclick="editAluno(${a.id})">Editar</button> ${a.status==='INATIVO'?`<button class="danger edit-ctl" onclick="deleteInactive(${a.id})">Excluir</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7">Nenhum aluno encontrado.</td></tr>';
 }
 
 /* =====================================================================
