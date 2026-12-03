@@ -394,7 +394,27 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 @media(min-width:701px) and (max-height:700px){
   .page-art{opacity:.6}
   .sidebar-art{display:none}
+  .topbar{padding-top:6px;padding-bottom:6px}
+  .page-head{padding-top:4px;padding-bottom:2px}
+  .page-head h1{font-size:clamp(22px,2.2vw,32px)}
+  .page-head h1:after{margin-top:4px;height:3px;width:44px}
+  .page-head p{font-size:clamp(13px,1.1vw,16px);margin-top:3px}
+  .stats,.dash-panels{margin-bottom:10px}
+  .stats .stat{padding:10px 14px}
+  .stats .stat b{font-size:clamp(24px,2.2vw,32px);margin-top:0}
+  .stat-bg svg{width:40px;height:40px}
+  .panel{padding:12px 16px}
+  .panel-title{font-size:clamp(15px,1.3vw,18px);margin-bottom:8px}
+  .donut{width:clamp(84px,14vh,110px);height:clamp(84px,14vh,110px)}
+  table.dash-table th{padding:8px 12px}
+  table.dash-table td{padding:6px 12px}
+  .quick-btn{padding:10px 8px}
+  .brand{padding-top:8px;padding-bottom:8px}
+  .sidebar .brand img[data-logo]{width:clamp(56px,11vh,90px)!important;height:clamp(56px,11vh,90px)!important;max-width:clamp(56px,11vh,90px)!important;max-height:clamp(56px,11vh,90px)!important;min-width:clamp(56px,11vh,90px)!important;min-height:clamp(56px,11vh,90px)!important}
 }
+/* Encaixe automático: o app reduz só o Dashboard quando ainda não cabe na altura */
+#dashboard{transform-origin:top left}
+@media(min-width:701px){.main{padding-bottom:6px}#dashboard>.panel:last-of-type,#dashboard .panel:has(.quick-grid){margin-bottom:0}}
 /* Logos: mesmo arquivo e mesmo padrão em todas as telas */
 .login-card img[data-logo]{width:128px!important;height:128px!important;max-width:128px!important;max-height:128px!important;min-width:128px!important;min-height:128px!important;flex:0 0 128px!important;margin:0 auto 12px!important}
 .login-card .kazoku-name{font-family:inherit;font-size:24px;font-weight:800;letter-spacing:-.5px;margin:0}
@@ -1302,7 +1322,7 @@ function renderAll(){
  if(isAluno()){renderMeuPainel();updateSyncBadge();icons();return}
  populateUnidades();aplicarPerfil();
  const vis=alunosVisiveis();sAlunos.textContent=vis.length;sAtivos.textContent=vis.filter(a=>a.status==='ATIVO').length;sPend.textContent=finVisiveis().filter(x=>x.status!=='PAGO').length;
- populateTurmas();renderAlunos();renderTurmas();renderUnidades();renderChamada();if(finVisivel())renderFinanceiro();if(alunoEmEdicao())renderHistorico();renderGraduacaoEventos();renderGraduacaoTable();renderDashboard();updateSyncBadge();icons();
+ populateTurmas();renderAlunos();renderTurmas();renderUnidades();renderChamada();if(finVisivel())renderFinanceiro();if(alunoEmEdicao())renderHistorico();renderGraduacaoEventos();renderGraduacaoTable();renderDashboard();updateSyncBadge();icons();requestAnimationFrame(encaixarDashboard);
 }
 
 /* ---------- Meu painel (aluno: só os próprios dados liberados) ---------- */
@@ -1347,6 +1367,26 @@ function renderDashboard(){
  $('proxGradBody').innerHTML=dados.map(d=>`<tr><td><div class="dash-aluno"><i data-lucide="user-round"></i><div>${esc(d.a.nome)}<small>${d.apto?'<span class="badge ok">APTO</span>':(d.tempoOk?'frequência '+d.freq.freq+'% (mín. 75%)':'a partir de '+fmtData(d.dataApto))}</small></div></div></td><td>${esc(d.a.turma||'—')}</td><td>${faixaHtml(d.a.faixa)}</td><td>${faixaHtml(d.proxima)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Cadastre alunos com data de matrícula ou de graduação para ver as próximas graduações.</td></tr>';
  renderNotificacoes();
 }
+/* Encaixa o Dashboard na altura da janela (sem o usuário precisar tirar o zoom).
+   Mede quanto falta e reduz só a área do Dashboard, no máximo até 72%. */
+function encaixarDashboard(){
+ const d=$('dashboard');if(!d)return;
+ d.style.zoom='';
+ // só em telas deitadas (computador, notebook, tablet deitado); em pé a tela rola com letra normal
+ if(innerWidth<900||innerHeight>innerWidth||!d.classList.contains('active'))return;
+ const topo=d.getBoundingClientRect().top+window.scrollY;
+ const altura=d.scrollHeight;
+ const livre=innerHeight-topo-10;
+ if(altura>livre&&livre>200){const z=Math.max(.8,Math.floor(livre/altura*100)/100);d.style.zoom=String(z)}
+}
+// Reencaixa quando a janela muda de tamanho ou o tablet/celular gira
+let _tamanho='';
+function verificarTamanho(){const t=innerWidth+'x'+innerHeight;if(t===_tamanho)return;_tamanho=t;if(document.querySelector('#dashboard.active')&&app.style.display==='block'){renderDashboard();icons();encaixarDashboard()}}
+window.addEventListener('resize',()=>setTimeout(verificarTamanho,120));
+window.addEventListener('orientationchange',()=>setTimeout(verificarTamanho,300));
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(verificarTamanho,120));
+setInterval(verificarTamanho,700);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{_tamanho='';verificarTamanho()});
 function avisos(){
  const l=[];const aptos=graduacaoDados().filter(d=>d.apto).length;
  if(aptos)l.push({ic:'award',txt:`${aptos} aluno(s) apto(s) à graduação`,tab:'graduacao'});
