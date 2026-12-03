@@ -1,11 +1,8 @@
-// CONFIGURAÇÃO DO BANCO EM NUVEM
-// 1) Crie um projeto no Supabase.
-// 2) Copie Project URL e anon/public key.
-// 3) Cole abaixo e salve este arquivo como config.js (na mesma pasta do index.html).
-// Enquanto ficar com os valores de exemplo, o app funciona em "modo local".
-// NUNCA coloque a chave service_role neste arquivo.
+// CONFIGURAÇÃO DO BANCO EM NUVEM (Supabase) — projeto "kazoku", região São Paulo
+// A chave abaixo é a PÚBLICA (publishable): pode ficar no site, porque o banco
+// tem as regras de segurança (RLS) ligadas. NUNCA coloque aqui a chave secreta.
 
 window.KAZOKU_SUPABASE = {
-  url: "https://SEU-PROJETO.supabase.co",
-  anonKey: "SUA_CHAVE_ANON_PUBLIC"
+  url: "https://fgtzqtpkpctdimgkfqim.supabase.co",
+  anonKey: "sb_publishable_vA25i4w4RJy6fqLvPxq7tA_4Iqgy8qi"
 };

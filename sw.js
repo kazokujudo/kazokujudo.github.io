@@ -1,7 +1,7 @@
 // Kazoku Judô — service worker v12
 // Arquivos do app: busca na rede primeiro (atualizações aparecem logo) e usa o cache sem internet.
 // Biblioteca da nuvem (CDN): cache primeiro. Dados do Supabase: nunca passam pelo cache.
-const CACHE='kazoku-v24';
+const CACHE='kazoku-v25';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./config.js','./assets/icon-192.png','./assets/icon-512.png','./assets/arte-judo.webp','./assets/arte-torii.webp'];
 const CDN='https://cdn.jsdelivr.net/';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(a=>c.add(a).catch(()=>{})))).then(()=>self.skipWaiting())));
