@@ -337,6 +337,7 @@ table.dash-table td{padding:14px 16px;border-bottom:1px solid #f0f1f3}
 .graf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .graf-grid>.graf{margin:0;min-width:0;position:relative}
 .graf-wide{grid-column:1/-1}
+.grad-graf{margin:0 0 12px;position:relative}
 .graf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
 .graf-head h3{margin:0;font-size:clamp(14px,1.05vw,15.5px);font-weight:600;color:#2a2e35}
 .graf-head p{margin:2px 0 0;font-size:12.5px;color:#7a7f87}
@@ -901,6 +902,7 @@ td{color:#2a2e35}
 <button class="gs gs-tempo" onclick="gradFiltro.value='tempo';renderGraduacaoTable()"><i data-lucide="clock"></i><div><span>Aguardando tempo</span><b id="gradTem">0</b></div></button>
 <button class="gs gs-freq" onclick="gradFiltro.value='freq';renderGraduacaoTable()"><i data-lucide="chart-no-axes-column-increasing"></i><div><span>Frequência abaixo</span><b id="gradFrq">0</b></div></button>
 </div>
+<div class="panel graf grad-graf" id="gGrad"></div>
 <div class="grad-toolbar no-print">
 <label class="grad-busca"><i data-lucide="search"></i><input id="gradBusca" placeholder="Buscar aluno..." oninput="renderGraduacaoTable()"></label>
 <select id="gradFiltro" onchange="renderGraduacaoTable()"><option value="">Todas as situações</option><option value="apto">Aptos</option><option value="tempo">Aguardando tempo</option><option value="freq">Frequência abaixo</option><option value="exame">Exame da federação / sem data</option></select>
@@ -948,7 +950,6 @@ td{color:#2a2e35}
 <div class="panel graf" id="gTurmas"></div>
 <div class="panel graf" id="gFaixas"></div>
 <div class="panel graf fin-only" id="gMens"></div>
-<div class="panel graf graf-wide" id="gGrad"></div>
 </div>
 </div>
 <div id="rl-imprimir" class="rl-pane" style="display:none">
@@ -1626,9 +1627,11 @@ function relTab(t){
  document.querySelectorAll('.rl-pane').forEach(p=>p.style.display=p.id==='rl-'+t?'':'none');
  if(t==='graficos'&&typeof renderGraficos==='function')renderGraficos();
 }
+
 function gradTab(t){
  document.querySelectorAll('.gr-tab').forEach(b=>b.classList.toggle('active',b.dataset.gr===t));
  document.querySelectorAll('.gr-pane').forEach(p=>p.style.display=p.id==='gr-'+t?'':'none');
+ if(t==='acomp')renderGraduacaoTable();
 }
 function finTab(t){
  document.querySelectorAll('.fi-tab').forEach(b=>b.classList.toggle('active',b.dataset.fi===t));
@@ -1756,6 +1759,7 @@ function renderGraduacaoTable(){
  $('sAptos').textContent=todos.filter(d=>d.apto).length;
  const cont=k=>todos.filter(d=>sitGrad(d)===k).length;
  if($('gradTot')){gradTot.textContent=todos.length;gradApt.textContent=cont('apto');gradTem.textContent=cont('tempo');gradFrq.textContent=cont('freq')}
+ grafGraduacao();
  const box=$('gradLista');if(!box)return;
  const q=($('gradBusca')?.value||'').toLowerCase(),f=$('gradFiltro')?.value||'';
  document.querySelectorAll('.grad-stats .gs').forEach(b=>b.classList.toggle('ativo',(b.classList.contains('gs-total')&&!f)||b.classList.contains('gs-'+f)));
@@ -2196,7 +2200,7 @@ function barraPath(x,y,w,h,cima){ // 4px arredondado na ponta, reto na base
 }
 function cartaoGrafico(el,id,titulo,sub,corpo,tabelaHtml,legenda){
  const mostrarTabela=graficosTabela[id];
- el.innerHTML=`<div class="graf-head"><div><h3>${titulo}</h3>${sub?`<p>${sub}</p>`:''}</div><button class="graf-toggle" onclick="graficosTabela['${id}']=!graficosTabela['${id}'];renderGraficos()">${mostrarTabela?'Gráfico':'Tabela'}</button></div>`+
+ el.innerHTML=`<div class="graf-head"><div><h3>${titulo}</h3>${sub?`<p>${sub}</p>`:''}</div><button class="graf-toggle" onclick="graficosTabela['${id}']=!graficosTabela['${id}'];renderGraficos();grafGraduacao()">${mostrarTabela?'Gráfico':'Tabela'}</button></div>`+
   (mostrarTabela?`<div class="table-wrap">${tabelaHtml}</div>`:`<div class="graf-corpo">${corpo}</div>${legenda||''}`)+`<div class="graf-tip"></div>`;
  ligarDicas(el);
 }
@@ -2300,8 +2304,8 @@ function grafMensalidades(){
 
 /* 5) Situação da graduação — barra segmentada (um todo dividido em partes) */
 function grafGraduacao(){
- const el=$('gGrad');if(!el)return;const W=largura(el),H=28;
- const t=gTurmaSel();const ds=graduacaoDados().filter(d=>!t||d.a.turma===t);
+ const el=$('gGrad');if(!el||!$('graduacao')?.classList.contains('active'))return;const W=largura(el),H=28;
+ const t='';const ds=graduacaoDados().filter(d=>!t||d.a.turma===t);
  const grupos=[['APTO','Aptos',COR.bom,'#fff',d=>d.apto],['TEMPO','Aguardando tempo',COR.azul,'#fff',d=>!d.apto&&d.c&&d.inicio&&!d.tempoOk],['FREQ','Frequência abaixo de 75%',COR.alerta,'#0b0b0b',d=>!d.apto&&d.c&&d.inicio&&d.tempoOk],['OUTROS','Exame da federação / sem data',COR.cinza,'#fff',d=>!d.c||!d.inicio]];
  const cont=grupos.map(gr=>({k:gr[0],nome:gr[1],cor:gr[2],tinta:gr[3],lista:ds.filter(gr[4])}));const tot=ds.length;
  const tabela=`<table><tr><th>Situação</th><th>Alunos</th><th>%</th><th>Quem</th></tr>${cont.map(c=>`<tr><td>${c.nome}</td><td>${c.lista.length}</td><td>${pct(c.lista.length,tot)}%</td><td>${c.lista.map(d=>esc(d.a.nome)).join(', ')||'—'}</td></tr>`).join('')}</table>`;
@@ -2326,7 +2330,7 @@ function renderGraficos(){
  if(!$('relatorios')?.classList.contains('active'))return;
  const sel=$('gTurma'),old=sel.value;sel.innerHTML='<option value="">Todas as turmas</option>'+[...turmasVisiveis()].sort((a,b)=>a.nome.localeCompare(b.nome)).map(t=>`<option value="${esc(t.nome)}">${esc(t.nome)}</option>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;
  $('gFiltroInfo').textContent='desde '+fmtData(gPeriodoInicio())+(unidadeSel?' · '+nomeUnidade(unidadeSel):'');
- renderKpis();grafFrequencia();grafTurmas();grafFaixas();grafMensalidades();grafGraduacao();icons();
+ renderKpis();grafFrequencia();grafTurmas();grafFaixas();grafMensalidades();icons();
 }
 
 /* ---------- Dashboard ---------- */
@@ -2360,7 +2364,7 @@ function encaixarDashboard(){
 }
 // Reencaixa quando a janela muda de tamanho ou o tablet/celular gira
 let _tamanho='';
-function verificarTamanho(){const t=innerWidth+'x'+innerHeight;if(t===_tamanho)return;_tamanho=t;if(app.style.display==='block'){if(document.querySelector('#dashboard.active')){renderDashboard();icons();encaixarDashboard()}if(document.querySelector('#relatorios.active'))renderGraficos()}}
+function verificarTamanho(){const t=innerWidth+'x'+innerHeight;if(t===_tamanho)return;_tamanho=t;if(app.style.display==='block'){if(document.querySelector('#dashboard.active')){renderDashboard();icons();encaixarDashboard()}if(document.querySelector('#relatorios.active'))renderGraficos();if(document.querySelector('#graduacao.active'))grafGraduacao()}}
 window.addEventListener('resize',()=>setTimeout(verificarTamanho,120));
 window.addEventListener('orientationchange',()=>setTimeout(verificarTamanho,300));
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(verificarTamanho,120));
