@@ -1279,7 +1279,7 @@ async function entrar(){
  const btn=$('btnEntrar');btn.disabled=true;btn.textContent='Entrando...';
  try{
   const {data,error}=await sb.auth.signInWithPassword({email,password:senha});
-  if(error){msg.textContent=/Invalid login/i.test(error.message)?'Usuário ou senha inválidos. É a primeira vez? Toque em "Primeiro acesso? Criar conta" logo abaixo.':/not confirmed/i.test(error.message)?'Conta ainda não confirmada. Peça ao Sensei para redefinir sua senha (isso confirma a conta).':traduzErro(error);return}
+  if(error){msg.textContent=/Invalid login/i.test(error.message)?'Usuário ou senha inválidos. Ainda não tem acesso? Peça ao Sensei para criar o seu.':/not confirmed/i.test(error.message)?'Conta ainda não confirmada. Peça ao Sensei para redefinir sua senha (isso confirma a conta).':traduzErro(error);return}
   await iniciarSessao(data.user);
  }finally{btn.disabled=false;btn.textContent='Entrar'}
 }
@@ -1291,7 +1291,7 @@ function modoTela(m){
  pass.placeholder=m==='novaSenha'?'Nova senha':'Senha';
  pass.autocomplete=m==='entrar'?'current-password':'new-password';
  btnEntrar.textContent={entrar:'Entrar',cadastro:'Criar conta',novaSenha:'Salvar nova senha'}[m];
- loginAlt.innerHTML=m==='entrar'?'<a onclick="modoTela(\'cadastro\')">Primeiro acesso? Criar conta</a> · <a onclick="esqueciSenha()">Esqueci minha senha</a>':m==='cadastro'?'<a onclick="modoTela(\'entrar\')">Já tenho conta: entrar</a>':'';
+ loginAlt.innerHTML=m==='entrar'?'<a onclick="esqueciSenha()">Esqueci minha senha</a><br><span class="muted">Ainda não tem acesso? Peça ao Sensei.</span>':'';
 }
 function alternarCadastro(){modoTela(modoLogin==='cadastro'?'entrar':'cadastro')}
 async function criarConta(){
@@ -1676,9 +1676,14 @@ async function adicionarMembro(){
  const btn=$('btnAddMembro');btn.disabled=true;btn.textContent='Adicionando...';
  try{
   // cliente separado: cria a conta da pessoa SEM trocar o login do Sensei
+  // 1) autoriza o cadastro (o banco recusa qualquer conta que o Sensei não autorizou)
+  const conv={email,nome,role:novoMembro.role,unidades:novoMembro.role==='aluno'?[]:novoMembro.unidades,perms:novoMembro.perms,aluno_id:novoMembro.role==='aluno'?novoMembro.aluno_id:null};
+  const rc=await sb.from('convites').upsert(conv);
+  if(rc.error)return alert('Não foi possível autorizar o cadastro: '+traduzErro(rc.error));
+  // 2) cria a conta num cliente separado (o login do Sensei continua ativo)
   const sb2=window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'kazoku-novo-membro'}});
   const {data,error}=await sb2.auth.signUp({email,password:senha,options:{data:{nome}}});
-  if(error)return alert(/registered|exists/i.test(error.message)?'Este usuário já existe. Ajuste o acesso dele na lista abaixo.':'Não foi possível criar: '+traduzErro(error));
+  if(error){await sb.from('convites').delete().eq('email',email);return alert(/registered|exists/i.test(error.message)?'Este usuário já existe. Ajuste o acesso dele na lista abaixo.':'Não foi possível criar: '+traduzErro(error))}
   const uid=data?.user?.id;
   if(!uid||(Array.isArray(data.user.identities)&&!data.user.identities.length))return alert('Este usuário já existe. Ajuste o acesso dele na lista abaixo.');
   const upd={nome,role:novoMembro.role,ativo:true,perms:novoMembro.perms,unidades:novoMembro.role==='aluno'?[]:novoMembro.unidades,aluno_id:novoMembro.role==='aluno'?novoMembro.aluno_id:null};
@@ -1911,7 +1916,8 @@ function backupNoDrive(){backup();setTimeout(abrirDrive,600)}
 
 /* ---------- Dados de exemplo (para conhecer o sistema) ---------- */
 function ymdMenos(dias){const d=new Date(hoje()+'T12:00:00');d.setDate(d.getDate()-dias);return ymd(d)}
-function temExemplos(){return db.alunos.some(a=>a.exemplo)}
+function ehExemplo(a){return !!a&&(a.exemplo||a.obs==='Aluno de exemplo')}
+function temExemplos(){return db.alunos.some(ehExemplo)}
 function carregarExemplos(perguntar){
  if(!isSuper())return;
  if(temExemplos())return perguntar&&alert('Os alunos de exemplo já estão carregados.');
@@ -1947,11 +1953,13 @@ function carregarExemplos(perguntar){
 function apagarExemplos(){
  if(!isSuper()||!temExemplos())return;
  if(!confirm('Apagar os alunos, turmas, chamadas e mensalidades de exemplo? Os dados reais não são tocados.'))return;
- const ids=new Set(db.alunos.filter(a=>a.exemplo).map(a=>a.id));
+ const ids=new Set(db.alunos.filter(ehExemplo).map(a=>a.id));
  removerAlunos(ids);
  db.financeiro=db.financeiro.filter(f=>!f.exemplo&&!ids.has(f.alunoId));
- const tn=new Set(db.turmas.filter(t=>t.exemplo).map(t=>t.nome));
- db.turmas=db.turmas.filter(t=>!t.exemplo);db.chamada=db.chamada.filter(c=>!tn.has(c.turma));
+ const ehTurmaEx=t=>t.exemplo||/\(exemplo\)$/.test(t.nome);
+ const tn=new Set(db.turmas.filter(ehTurmaEx).map(t=>t.nome));
+ db.turmas=db.turmas.filter(t=>!ehTurmaEx(t));
+ db.graduacaoEventos=db.graduacaoEventos.filter(e=>!ids.has(e.alunoId));db.chamada=db.chamada.filter(c=>!tn.has(c.turma));
  save();
 }
 
