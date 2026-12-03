@@ -522,7 +522,10 @@ table.dash-table td{padding:8px 12px!important}
   .su-avatar{width:32px;height:32px;font-size:12.5px}
   .su-info b{font-size:12.5px}.su-info small{font-size:11px}
   .su-sair{width:30px;height:30px}.su-sair svg{width:16px;height:16px}
-  .sidebar-art{opacity:.55}
+  /* Arte do torii sempre no fundo do canto inferior; cartão do membro por cima */
+  .brand,.nav{position:relative;z-index:1}
+  .sidebar-art{display:block!important;position:absolute!important;left:0;right:0;bottom:0;height:clamp(170px,36vh,300px)!important;margin:0!important;opacity:.95!important;z-index:0;pointer-events:none;background-position:center bottom!important;background-size:cover!important}
+  .side-user{margin-top:auto!important;position:relative;z-index:2;background:rgba(12,12,14,.55)!important;border-color:#ffffff1f!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 }
 
 @media(max-width:700px){.side-user{display:none}}
