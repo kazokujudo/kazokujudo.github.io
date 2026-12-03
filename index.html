@@ -1279,7 +1279,7 @@ async function entrar(){
  const btn=$('btnEntrar');btn.disabled=true;btn.textContent='Entrando...';
  try{
   const {data,error}=await sb.auth.signInWithPassword({email,password:senha});
-  if(error){msg.textContent=/Invalid login/i.test(error.message)?'Usuário ou senha inválidos.':/not confirmed/i.test(error.message)?'Conta ainda não confirmada. Peça ao Sensei para redefinir sua senha (isso confirma a conta).':traduzErro(error);return}
+  if(error){msg.textContent=/Invalid login/i.test(error.message)?'Usuário ou senha inválidos. É a primeira vez? Toque em "Primeiro acesso? Criar conta" logo abaixo.':/not confirmed/i.test(error.message)?'Conta ainda não confirmada. Peça ao Sensei para redefinir sua senha (isso confirma a conta).':traduzErro(error);return}
   await iniciarSessao(data.user);
  }finally{btn.disabled=false;btn.textContent='Entrar'}
 }
