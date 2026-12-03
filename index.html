@@ -786,6 +786,15 @@ td{color:#2a2e35}
 @media(max-width:700px){
  .sidebar{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100dvh!important;width:min(80vw,290px)!important;min-height:0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;transform:translateX(-105%);transition:transform .25s ease;z-index:400!important;box-shadow:none!important;background:linear-gradient(180deg,#8e0911 0,#74070e 70px,#4a050a 130px,#2a0d10 190px,#171719 250px,#0b0b0c 75%,#000 100%)!important}
  .sidebar.aberto{transform:none;box-shadow:8px 0 30px #0007!important}
+ /* tela cheia e centralizado */
+ .sidebar{width:100vw!important;transform:scale(.98)!important;opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility 0s .2s!important;align-items:center}
+ .sidebar.aberto{transform:none!important;opacity:1;visibility:visible;transition:opacity .2s ease,transform .2s ease!important;box-shadow:none!important}
+ .sidebar .brand{width:100%;padding:26px 12px 12px!important}
+ .sidebar .nav{width:min(340px,calc(100% - 40px))!important;margin:auto 0!important;padding:4px 0 12px!important}
+ .sidebar .nav button,.sidebar .nav button.active,.sidebar .nav button:hover{width:100%!important;margin:0!important;justify-content:center!important;font-size:16px!important;min-height:48px!important}
+ .sidebar .sidebar-art{width:100%;height:100px!important;margin-top:0}
+ .sidebar .side-user{width:min(340px,calc(100% - 40px));margin:0 auto 14px!important}
+ .menu-fechar{top:12px;right:12px;width:40px;height:40px}
  .menu-fundo{display:block;position:fixed;inset:0;background:#0009;z-index:390;opacity:0;pointer-events:none;transition:opacity .25s}
  .menu-fundo.aberto{opacity:1;pointer-events:auto}
  body.menu-on{overflow:hidden}
