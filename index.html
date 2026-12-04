@@ -849,6 +849,27 @@ body.modal-on{overflow:hidden}
  .ev-box{width:100%;border-radius:18px 18px 0 0;max-height:92dvh;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 }
 @media print{.ev-modal{display:none!important}}
+/* Chamada: cabeçalho minimalista (2 linhas) */
+.ch-min{gap:8px!important;padding:10px 12px 0!important;overflow:hidden}
+.ch-l1,.ch-l2{display:flex;align-items:center;gap:8px;min-width:0}
+.ch-sel{flex:1;min-width:0;min-height:40px!important;font-size:14px;font-weight:600;text-overflow:ellipsis}
+.ch-dn{display:flex;align-items:center;gap:4px;flex:none}
+.ch-min .ch-seta{width:34px!important;min-height:36px!important;padding:0!important}
+.ch-min .ch-seta svg{width:18px;height:18px}
+.ch-pill{position:relative;display:inline-flex!important;align-items:center;gap:5px;margin:0!important;min-height:36px;padding:0 12px;border-radius:20px;background:#f2f3f5;font-size:13px;font-weight:700;color:#2a2d33;white-space:nowrap;cursor:pointer;text-transform:capitalize}
+.ch-pill.hoje{background:#fdeceb;color:var(--red)}
+.ch-pill.alerta{background:#fff1cc;color:#8a5a00}
+.ch-pill svg{width:14px;height:14px}
+.ch-pill input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;min-height:0;padding:0;border:0}
+.ch-l2 .ch-chips{flex:1;min-width:0}
+.ch-chip svg{width:14px;height:14px}
+.ch-chip.c-p svg{color:#16803c}.ch-chip.c-f svg{color:#d14343}.ch-chip.c-j svg{color:#b07a00}
+.ch-chip.ativo svg{color:#fff}
+.ch-ic{flex:none;width:34px!important;height:34px!important;min-height:0!important;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;background:#f2f3f5!important;color:#4a4f57!important;border:0!important;box-shadow:none}
+.ch-ic svg{width:17px!important;height:17px!important}
+.ch-ic.ch-ok{background:#16803c!important;color:#fff!important}
+.ch-buscabox{display:none}.ch-buscabox.aberta{display:block}
+.ch-min .ch-barra{margin:0 -12px;height:4px;border-radius:0;gap:0}
 .grad-vazio{text-align:center;padding:26px;background:#fff;border:1px dashed #d9dce2;border-radius:12px;color:#747985}
 @container (max-width:960px){
  .grow{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
@@ -1215,19 +1236,23 @@ body.modal-on{overflow:hidden}
 </section>
 
 <section id="chamada" class="section">
-<div class="ch-head">
- <div class="ch-ctrl">
-  <label class="ch-campo ch-turma"><span>Turma</span><select id="cTurma" onchange="renderChamada()"></select></label>
-  <div class="ch-campo ch-data"><span>Data da aula</span>
-   <div class="ch-datanav"><button class="ch-seta" onclick="chDia(-1)" aria-label="Dia anterior"><i data-lucide="chevron-left"></i></button><input id="cData" type="date" onchange="renderChamada()"><button class="ch-seta" onclick="chDia(1)" aria-label="Próximo dia"><i data-lucide="chevron-right"></i></button><button class="ch-hoje" onclick="cData.value=hoje();renderChamada()">Hoje</button></div>
+<div class="ch-head ch-min">
+ <div class="ch-l1">
+  <select id="cTurma" class="ch-sel" onchange="renderChamada()" aria-label="Turma"></select>
+  <div class="ch-dn">
+   <button class="ch-seta" onclick="chDia(-1)" aria-label="Dia anterior"><i data-lucide="chevron-left"></i></button>
+   <label class="ch-pill" id="chPill" onclick="try{cData.showPicker()}catch(e){}"><span id="chDataTxt">hoje</span><input id="cData" type="date" onchange="renderChamada()" aria-label="Data da aula"></label>
+   <button class="ch-seta" onclick="chDia(1)" aria-label="Próximo dia"><i data-lucide="chevron-right"></i></button>
   </div>
  </div>
- <div id="chamadaInfo" class="ch-info"></div>
- <div id="chamadaAviso"></div>
- <div class="ch-prog"><div class="ch-prog-top"><b id="chamadaResumo">0 de 0 registrados</b><span id="chamadaPct" class="muted"></span></div><div class="ch-barra"><i id="chBarP" class="bp"></i><i id="chBarF" class="bf"></i><i id="chBarJ" class="bj"></i></div>
-  <div class="ch-chips"><button class="ch-chip" data-f="" onclick="chFiltro('')">Todos <b id="chQTodos">0</b></button><button class="ch-chip c-pend" data-f="pend" onclick="chFiltro('pend')">Sem registro <b id="chQPend">0</b></button><button class="ch-chip c-p" data-f="PRESENTE" onclick="chFiltro('PRESENTE')">Presentes <b id="chQP">0</b></button><button class="ch-chip c-f" data-f="FALTA" onclick="chFiltro('FALTA')">Faltas <b id="chQF">0</b></button><button class="ch-chip c-j" data-f="JUSTIFICADA" onclick="chFiltro('JUSTIFICADA')">Justificativas <b id="chQJ">0</b></button></div>
+ <div class="ch-l2">
+  <div class="ch-chips"><button class="ch-chip" data-f="" onclick="chFiltro('')">Todos <b id="chQTodos">0</b></button><button class="ch-chip c-pend" data-f="pend" onclick="chFiltro('pend')">Pendentes <b id="chQPend">0</b></button><button class="ch-chip c-p" data-f="PRESENTE" onclick="chFiltro('PRESENTE')" title="Presentes"><i data-lucide="check"></i><b id="chQP">0</b></button><button class="ch-chip c-f" data-f="FALTA" onclick="chFiltro('FALTA')" title="Faltas"><i data-lucide="x"></i><b id="chQF">0</b></button><button class="ch-chip c-j" data-f="JUSTIFICADA" onclick="chFiltro('JUSTIFICADA')" title="Justificativas"><i data-lucide="file-text"></i><b id="chQJ">0</b></button></div>
+  <button class="ch-ic" onclick="chBuscaToggle()" aria-label="Buscar aluno" title="Buscar aluno"><i data-lucide="search"></i></button>
+  <button class="ch-ic ch-ok edit-ctl" onclick="marcarTodosPresentes()" aria-label="Marcar pendentes como presentes" title="Marcar pendentes como presentes"><i data-lucide="check-check"></i></button>
  </div>
- <div class="ch-acoes no-print"><label class="grad-busca ch-busca"><i data-lucide="search"></i><input id="chBusca" placeholder="Buscar aluno..." oninput="renderChamada()"></label><button class="ch-todos edit-ctl" onclick="marcarTodosPresentes()"><i data-lucide="check-check"></i><span>Todos sem registro presentes</span></button></div>
+ <div class="ch-buscabox" id="chBuscaBox"><label class="grad-busca ch-busca"><i data-lucide="search"></i><input id="chBusca" placeholder="Buscar aluno..." oninput="renderChamada()"></label></div>
+ <div class="ch-barra" title=""><i id="chBarP" class="bp"></i><i id="chBarF" class="bf"></i><i id="chBarJ" class="bj"></i></div>
+ <span id="chamadaResumo" hidden></span><span id="chamadaPct" hidden></span><div id="chamadaInfo" hidden></div><div id="chamadaAviso" hidden></div>
 </div>
 <div id="chamadaBody" class="ch-lista"></div>
 <p class="ch-dica muted">O registro é salvo na hora. Toque de novo no mesmo botão para desmarcar.</p>
@@ -2082,6 +2107,7 @@ function marcarTodosPresentes(){if(bloq('chamada'))return;
 }
 let chFiltroSel='';
 function chFiltro(f){chFiltroSel=f;renderChamada()}
+function chBuscaToggle(){const b=$('chBuscaBox');const ab=b.classList.toggle('aberta');if(ab)setTimeout(()=>chBusca.focus(),30);else{chBusca.value='';renderChamada()}}
 function chDia(n){const d=new Date((cData.value||hoje())+'T12:00:00');d.setDate(d.getDate()+n);cData.value=d.toISOString().slice(0,10);renderChamada()}
 function iniciaisNome(n){const p=String(n||'').trim().split(/\s+/);return ((p[0]||'')[0]||'').concat(p.length>1?p[p.length-1][0]:'').toUpperCase()}
 function renderChamada(){
@@ -2096,6 +2122,12 @@ function renderChamada(){
  const tot=arr.length,reg=tot-c.pend,w=k=>tot?(c[k]/tot*100)+'%':'0';
  $('chamadaResumo').textContent=tot?`${reg} de ${tot} registrados`:'Nenhum aluno ativo nesta turma';
  $('chamadaPct').textContent=tot&&reg?`${Math.round(c.PRESENTE/reg*100)}% de presença na aula`:'';
+ const naoTreina=!!(t&&t.dias&&!t.dias.split(', ').includes(dia));
+ const dd=new Date(data+'T12:00:00');
+ $('chDataTxt').innerHTML=(naoTreina?'<i data-lucide="triangle-alert"></i>':'')+(data===hoje()?'Hoje':dia.toLowerCase())+' · '+fmtData(data).slice(0,5);
+ $('chPill').classList.toggle('alerta',naoTreina);$('chPill').classList.toggle('hoje',data===hoje());
+ $('chPill').title=naoTreina?`A turma ${turma} não treina ${nomeDia} (treina ${t.dias})`:'';
+ document.querySelector('#chamada .ch-barra').title=tot?`${reg} de ${tot} registrados`:'';
  chBarP.style.width=w('PRESENTE');chBarF.style.width=w('FALTA');chBarJ.style.width=w('JUSTIFICADA');
  chQTodos.textContent=tot;chQPend.textContent=c.pend;chQP.textContent=c.PRESENTE;chQF.textContent=c.FALTA;chQJ.textContent=c.JUSTIFICADA;
  document.querySelectorAll('.ch-chip').forEach(b=>b.classList.toggle('ativo',b.dataset.f===chFiltroSel));
