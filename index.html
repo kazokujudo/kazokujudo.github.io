@@ -900,6 +900,12 @@ body.modal-on{overflow:hidden}
  #graduacao>.cfg-tabs>button{flex:1 1 auto!important;justify-content:center;padding:6px 8px!important;gap:5px!important;font-size:12.5px!important;min-width:0}
  #graduacao>.cfg-tabs>button svg{width:15px!important;height:15px!important}
 }
+.grad-info{position:relative;padding-right:44px!important}
+.grad-info-x{position:absolute;top:8px;right:8px;width:28px!important;min-height:28px!important;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;background:#fff!important;color:#8a5157!important;border:1px solid #f1d2d5!important;box-shadow:none}
+.grad-info-x svg{width:15px!important;height:15px!important;margin:0!important;color:inherit!important}
+.grad-ajuda{width:40px!important;padding:0!important;display:grid!important;place-items:center;flex:none}
+.grad-ajuda svg{width:18px;height:18px}
+.grad-ajuda.ativo{background:#fdeceb!important;color:var(--red)!important;border-color:#f3c3c8!important}
 .grad-vazio{text-align:center;padding:26px;background:#fff;border:1px dashed #d9dce2;border-radius:12px;color:#747985}
 @container (max-width:960px){
  .grow{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
@@ -1321,7 +1327,7 @@ body.modal-on{overflow:hidden}
 <button class="gr-tab edit-ctl" data-gr="vincular" onclick="gradTab('vincular')"><i data-lucide="circle-plus"></i><span class="t-longo">Vincular torneio</span><span class="t-curto">Vincular</span></button>
 </div>
 <div id="gr-acomp" class="gr-pane">
-<div class="grad-info"><i data-lucide="award"></i><div><b>Como funciona?</b> O sistema verifica o tempo desde a última graduação (ou, se não houver, desde a matrícula) e a frequência registrada na chamada nesse período. Para estar apto, o aluno precisa cumprir o tempo mínimo da faixa e ter <b>75% ou mais de presença</b>. Use <b>Graduar</b> para passar o aluno para a próxima faixa com a data de hoje.</div></div>
+<div class="grad-info" id="gradInfoBox"><i data-lucide="award"></i><div><b>Como funciona?</b> O sistema verifica o tempo desde a última graduação (ou, se não houver, desde a matrícula) e a frequência registrada na chamada nesse período. Para estar apto, o aluno precisa cumprir o tempo mínimo da faixa e ter <b>75% ou mais de presença</b>. Use <b>Graduar</b> para passar o aluno para a próxima faixa com a data de hoje.</div><button class="grad-info-x" onclick="gradInfoMostrar(false)" aria-label="Fechar explicação" title="Fechar"><i data-lucide="x"></i></button></div>
 <div class="grad-stats">
 <button class="gs gs-total" onclick="gradFiltro.value='';renderGraduacaoTable()"><i data-lucide="users-round"></i><div><span>Total de alunos</span><b id="gradTot">0</b></div></button>
 <button class="gs gs-apto" onclick="gradFiltro.value='apto';renderGraduacaoTable()"><i data-lucide="circle-check"></i><div><span>Aptos à graduação</span><b id="gradApt">0</b></div></button>
@@ -1332,7 +1338,7 @@ body.modal-on{overflow:hidden}
 <div class="grad-toolbar no-print">
 <label class="grad-busca"><i data-lucide="search"></i><input id="gradBusca" placeholder="Buscar aluno..." oninput="renderGraduacaoTable()"></label>
 <select id="gradFiltro" onchange="renderGraduacaoTable()"><option value="">Todas as situações</option><option value="apto">Aptos</option><option value="tempo">Aguardando tempo</option><option value="freq">Frequência abaixo</option><option value="exame">Exame da federação / sem data</option></select>
-<button class="light grad-imprimir" onclick="window.print()"><i data-lucide="printer"></i> Imprimir</button>
+<button class="light grad-ajuda" id="gradAjuda" onclick="gradInfoMostrar(store.get('kazoku_grad_info')!=='1')" title="Como funciona?" aria-label="Como funciona?"><i data-lucide="circle-help"></i></button><button class="light grad-imprimir" onclick="window.print()"><i data-lucide="printer"></i> Imprimir</button>
 </div>
 <div id="gradPaginasTopo" class="paginacao pg-topo no-print"></div>
 <div id="gradLista" class="grad-lista"></div>
@@ -2096,10 +2102,12 @@ function relTab(t){
  if(t==='graficos'&&typeof renderGraficos==='function')renderGraficos();
 }
 
+function gradInfoMostrar(m){store.set('kazoku_grad_info',m?'1':'0');aplicarGradInfo()}
+function aplicarGradInfo(){const ab=store.get('kazoku_grad_info')==='1';const i=$("gradInfoBox"),a=$('gradAjuda');if(i)i.style.display=ab?'':'none';if(a){a.classList.toggle('ativo',ab);a.title=ab?'Fechar explicação':'Como funciona?'}}
 function gradTab(t){
  document.querySelectorAll('.gr-tab').forEach(b=>b.classList.toggle('active',b.dataset.gr===t));
  document.querySelectorAll('.gr-pane').forEach(p=>p.style.display=p.id==='gr-'+t?'':'none');
- if(t==='acomp')renderGraduacaoTable();
+ if(t==='acomp'){aplicarGradInfo();renderGraduacaoTable()}
 }
 function finTab(t){
  document.querySelectorAll('.fi-tab').forEach(b=>b.classList.toggle('active',b.dataset.fi===t));
@@ -2267,6 +2275,7 @@ function paginacaoHtml(total,ini,qtd,pag,nPag,por,fnIr,fnPor){
  ${nPag>1?`<div class="pg-nav">${bt(pag-1,'‹',pag===1)}${nums.map(n=>n==='…'?'<span class="pg-gap">…</span>':bt(n,n,false,n===pag)).join('')}${bt(pag+1,'›',pag===nPag)}</div>`:''}`;
 }
 function renderGraduacaoTable(){
+ aplicarGradInfo();
  const todos=graduacaoDados();
  $('sAptos').textContent=todos.filter(d=>d.apto).length;
  const cont=k=>todos.filter(d=>sitGrad(d)===k).length;
