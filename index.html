@@ -893,6 +893,13 @@ body.modal-on{overflow:hidden}
  .al-barra .pg-inline{display:none}
  #al-lista>.panel{padding-top:10px}
 }
+.t-curto{display:none}
+@media(max-width:700px){
+ .t-longo{display:none}.t-curto{display:inline}
+ #graduacao>.cfg-tabs{display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+ #graduacao>.cfg-tabs>button{flex:1 1 auto!important;justify-content:center;padding:6px 8px!important;gap:5px!important;font-size:12.5px!important;min-width:0}
+ #graduacao>.cfg-tabs>button svg{width:15px!important;height:15px!important}
+}
 .grad-vazio{text-align:center;padding:26px;background:#fff;border:1px dashed #d9dce2;border-radius:12px;color:#747985}
 @container (max-width:960px){
  .grow{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
@@ -1310,8 +1317,8 @@ body.modal-on{overflow:hidden}
 <section id="graduacao" class="section">
 <div class="cfg-tabs no-print">
 <button class="gr-tab active" data-gr="acomp" onclick="gradTab('acomp')"><i data-lucide="award"></i><span>Acompanhamento</span></button>
-<button class="gr-tab" data-gr="torneios" onclick="gradTab('torneios')"><i data-lucide="trophy"></i><span>Torneios e atuações</span></button>
-<button class="gr-tab edit-ctl" data-gr="vincular" onclick="gradTab('vincular')"><i data-lucide="circle-plus"></i><span>Vincular torneio</span></button>
+<button class="gr-tab" data-gr="torneios" onclick="gradTab('torneios')"><i data-lucide="trophy"></i><span class="t-longo">Torneios e atuações</span><span class="t-curto">Torneios</span></button>
+<button class="gr-tab edit-ctl" data-gr="vincular" onclick="gradTab('vincular')"><i data-lucide="circle-plus"></i><span class="t-longo">Vincular torneio</span><span class="t-curto">Vincular</span></button>
 </div>
 <div id="gr-acomp" class="gr-pane">
 <div class="grad-info"><i data-lucide="award"></i><div><b>Como funciona?</b> O sistema verifica o tempo desde a última graduação (ou, se não houver, desde a matrícula) e a frequência registrada na chamada nesse período. Para estar apto, o aluno precisa cumprir o tempo mínimo da faixa e ter <b>75% ou mais de presença</b>. Use <b>Graduar</b> para passar o aluno para a próxima faixa com a data de hoje.</div></div>
