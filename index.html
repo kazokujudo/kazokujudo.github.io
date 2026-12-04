@@ -914,7 +914,32 @@ td{color:#2a2e35}
 @media(max-width:1024px){
  .topbar .top-brand{grid-area:esq!important;justify-self:start!important;flex-direction:row!important}
  .topbar .top-brand>div{display:none!important}
- .topbar .top-brand img[data-logo]{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important;flex:0 0 46px!important}
+ .topbar .top-brand img[data-logo]{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;flex:0 0 42px!important}
+}
+.bkp-top{display:none!important}
+/* celular/tablet: topo em uma linha — logo | academia + sincronizar | backup, configuração, avisos, sair */
+@media(max-width:1024px){
+ .topbar{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"esq linha dir"!important;gap:6px!important;padding:8px 10px!important}
+ .top-linha{grid-area:linha!important;padding-right:0!important;gap:6px!important}
+ .top-linha .select-wrap{min-width:0}
+ .top-linha .select-wrap select.unidade-sel{min-height:38px!important;font-size:13px!important;text-overflow:ellipsis}
+ .top-linha .sync{flex:none;min-height:38px;padding:0 10px!important;display:inline-flex;align-items:center}
+ .top-icons{gap:5px!important}
+ .top-icons .bkp-top:not([style*="none"]){display:grid!important}
+ .top-icons .icon-btn,.top-icons .power-btn{width:38px!important;height:38px!important;min-height:0!important;padding:0!important;display:grid!important;place-items:center;grid-area:auto!important;border-radius:10px}
+ .top-icons svg{width:18px!important;height:18px!important}
+ #pageHead{display:none!important}
+ .section{padding-top:10px}
+}
+@media(max-width:480px){
+ .topbar{gap:5px!important;padding:8px 8px!important}
+ .top-linha .select-wrap>svg{display:none}
+ .top-linha .select-wrap select.unidade-sel{padding-left:8px!important;padding-right:22px!important;font-size:12.5px!important}
+ .top-linha .sync{padding:0 8px!important}
+ .top-icons{gap:4px!important}
+ .top-icons .icon-btn,.top-icons .power-btn{width:34px!important;height:34px!important}
+ .top-icons svg{width:17px!important;height:17px!important}
+ .topbar .top-brand img[data-logo]{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex:0 0 38px!important}
 }
 /* ===== Celular/tablet: barra fixa no rodapé ===== */
 .barra-inf{display:none}
@@ -979,10 +1004,11 @@ td{color:#2a2e35}
 <span id="who" class="who"></span>
 </div>
 <div class="top-icons">
+<button class="icon-btn bkp-top" title="Backup" onclick="showTab('backup')"><i data-lucide="database"></i></button>
 <button class="icon-btn cfg-top admin-only" title="Configuração" onclick="showTab('config')"><i data-lucide="settings"></i></button>
 <div class="notif-wrap staff-only"><button class="icon-btn" title="Avisos" onclick="toggleNotif(event)"><i data-lucide="bell"></i><span id="bellDot" class="bell-dot"></span></button><div id="notifBox" class="notif-box"></div></div>
-</div>
 <button class="power-btn" title="Sair" onclick="sair()"><i data-lucide="power"></i></button>
+</div>
 </div>
 </header>
 <div id="pageHead" class="page-head com-arte"><div><h1 id="title">Dashboard</h1><p id="subtitle">Visão geral da academia</p></div><div class="page-art"></div></div>
@@ -1433,7 +1459,7 @@ function ensureUnidades(){if(db.unidades.length||!isAdmin())return false;db.unid
 function populateUnidades(){
  const sel=$('unidadeSel');
  if(unidadeSel&&!db.unidades.some(u=>u.id===unidadeSel))unidadeSel=0;
- sel.innerHTML=(db.unidades.length>1?'<option value="0">Todas as academias</option>':'')+db.unidades.map(u=>`<option value="${u.id}">${esc(u.nome)}</option>`).join('');
+ sel.innerHTML=(db.unidades.length>1?`<option value="0">${matchMedia('(max-width:480px)').matches?'Todas':'Todas as academias'}</option>`:'')+db.unidades.map(u=>`<option value="${u.id}">${esc(u.nome)}</option>`).join('');
  if(db.unidades.length===1)unidadeSel=db.unidades[0].id;
  sel.value=String(unidadeSel);sel.style.display=db.unidades.length?'':'none';
  const tu=$('tUnidade'),old=tu.value;tu.innerHTML=db.unidades.map(u=>`<option value="${u.id}">${esc(u.nome)}</option>`).join('');
@@ -1776,6 +1802,7 @@ function migrarDadosLocais(){if(!isSuper())return;
    Navegação
    ===================================================================== */
 function atualizarBarra(id){
+ const bk=document.querySelector('.bkp-top');if(bk)bk.style.display=podeAba('backup')?'':'none';
  document.querySelectorAll('.barra-inf [data-bt]').forEach(b=>{const t=b.dataset.bt;if(t!=='menu')b.style.display=podeAba(t)?'':'none';b.classList.toggle('ativo',t===id)});
 }
 function abrirMenu(){sidebar.classList.add('aberto');menuFundo.classList.add('aberto');document.body.classList.add('menu-on')}
