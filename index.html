@@ -2404,7 +2404,7 @@ function renderUsuarios(){
   if(!u.ativo)tags.push('<span class="mb-tag bloq">bloqueado</span>');
   const editor=ed?`<div class="mb-editor">
    <div class="mb-campos"><label>Nome<input value="${esc(u.nome)}" oninput="uSet('${u.id}','nome',this.value)"></label>
-    <label>Usuário (login)<input value="${esc(mostrarLogin(u.email))}" disabled title="O usuário de login não pode ser trocado"></label>
+    <label>Usuário (login)<input value="${esc(mostrarLogin(u.novoLogin??u.email))}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" oninput="uSet('${u.id}','novoLogin',this.value)"></label>
     <label>Perfil<select ${eu||sup?'disabled':''} onchange="uSet('${u.id}','role',this.value)">${['super','admin','professor','aluno'].filter(x=>x!=='super'||sup).map(x=>`<option value="${x}" ${u.role===x?'selected':''}>${NOME_PERFIL[x]}</option>`).join('')}</select></label>
     <label class="chk mb-ativo"><input type="checkbox" ${u.ativo?'checked':''} ${eu?'disabled':''} onchange="uSet('${u.id}','ativo',this.checked)"> Acesso ativo</label></div>
    ${acessoHtml(u)}
@@ -2468,6 +2468,18 @@ function cfgTab(t){
 async function salvarUsuario(id,btn){if(!CLOUD)return alert('No modo local o login do Sensei é o deste aparelho. Para trocar a senha, use Configuração > Sistema depois de ligar a nuvem.');
  const u=usuarios.find(x=>x.id===id);if(!u)return;
  if(u.role==='aluno'&&!u.aluno_id&&!confirm('Este aluno ainda não está ligado a nenhuma ficha e não vai ver nada. Salvar assim mesmo?'))return;
+ // troca de login (usuário), se mudou
+ if(u.novoLogin!=null){const login=String(u.novoLogin).trim().toLowerCase();const email=paraEmail(login);
+  if(!login)return alert('Informe o usuário (login).');
+  if(!/^[a-z0-9._@+-]+$/.test(login))return alert('Usuário só pode ter letras sem acento, números, ponto, hífen ou _ (sem espaços).');
+  if(email!==String(u.email||'').toLowerCase()){
+   if(id===perfil.id&&!confirm('Você está trocando o SEU login para "'+login+'". No próximo acesso use este novo usuário. Continuar?'))return;
+   const rl=await sb.rpc('alterar_login',{p_usuario:id,p_email:email});
+   if(rl.error)return alert('Não foi possível trocar o login: '+traduzErro(rl.error));
+   u.email=email;
+  }
+  delete u.novoLogin;
+ }
  const upd={nome:(u.nome||'').trim()||'Usuário',perms:u.perms,unidades:u.role==='aluno'?[]:u.unidades,aluno_id:u.role==='aluno'?u.aluno_id:null};
  if(id!==perfil.id&&u.role!=='super'){upd.role=u.role;upd.ativo=u.ativo}
  btn.disabled=true;btn.textContent='Salvando...';
