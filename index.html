@@ -906,6 +906,29 @@ body.modal-on{overflow:hidden}
 .grad-ajuda{width:40px!important;padding:0!important;display:grid!important;place-items:center;flex:none}
 .grad-ajuda svg{width:18px;height:18px}
 .grad-ajuda.ativo{background:#fdeceb!important;color:var(--red)!important;border-color:#f3c3c8!important}
+/* Membros: lista compacta + editar */
+.mb-card{background:#fff;border:1px solid #e9ebef;border-radius:14px;margin-bottom:8px;transition:box-shadow .2s,border-color .2s}
+.mb-card.sem-acesso{border-left:4px solid #f2c94c}
+.mb-card.editando{border-color:#f1c9ce;box-shadow:0 6px 20px #8e091114}
+.mb-card.salvo{border-color:#16803c;box-shadow:0 0 0 3px #16803c26}
+.mb-row{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.mb-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;background:#6b7280}
+.mb-av.r-super{background:linear-gradient(135deg,#d80018,#8e0911)}.mb-av.r-admin{background:#1d4ed8}.mb-av.r-professor{background:#16803c}.mb-av.r-aluno{background:#d99a00}
+.mb-info{flex:1;min-width:0}.mb-info b{display:block;font-size:15px}.mb-info b em{font-style:normal;font-weight:500;color:#8a8f99;font-size:12px}
+.mb-info small{display:block;font-size:12px;color:#747985;margin-top:1px}
+.mb-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.mb-tag{font-size:11px;font-weight:600;background:#f2f3f5;color:#4a4f57;border-radius:20px;padding:2px 8px}
+.mb-tag.aviso{background:#fff1cc;color:#8a5a00}.mb-tag.bloq{background:#fde3e1;color:#b3302f}
+.mb-edit{flex:none;display:inline-flex!important;align-items:center;gap:6px;min-height:36px!important;padding:6px 14px!important;border-radius:10px!important;background:#fff!important;color:var(--red)!important;border:1px solid #f1c9ce!important;box-shadow:none;font-size:13px!important}
+.mb-edit svg{width:15px;height:15px}
+.mb-editor{border-top:1px solid #f0f1f3;padding:14px;display:flex;flex-direction:column;gap:14px}
+.mb-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;align-items:end}
+.mb-campos label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:#4a4f57;margin:0}
+.mb-campos input:disabled{background:#f6f7f9;color:#6b7280}
+.mb-ativo{flex-direction:row!important;align-items:center;min-height:40px}
+.mb-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mb-acoes>span{flex:1}
+.mb-acoes button{display:inline-flex;align-items:center;gap:6px}.mb-acoes svg{width:16px;height:16px}
+@media(max-width:700px){.mb-row{padding:11px 12px;gap:10px}.mb-edit span{display:none}.mb-edit{padding:0!important;width:38px;justify-content:center}.mb-acoes>span{display:none}.mb-acoes button{flex:1;justify-content:center}}
 .grad-vazio{text-align:center;padding:26px;background:#fff;border:1px dashed #d9dce2;border-radius:12px;color:#747985}
 @container (max-width:960px){
  .grow{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
@@ -2363,17 +2386,35 @@ function acessoHtml(u){
 function abrirNovoMembro(){novoMembroPanel.style.display='';renderNovoMembro();mResultado.innerHTML='';mNome.focus();novoMembroPanel.scrollIntoView({behavior:'smooth',block:'start'})}
 function fecharNovoMembro(){novoMembroPanel.style.display='none'}
 function renderNovoMembro(){if($('mAcesso')){mPerfil.value=novoMembro.role;mAcesso.innerHTML=acessoHtml(novoMembro);icons()}}
+let membroEditando=null,membroBackup=null,membroSalvo=null;
+function editarMembro(id){if(membroEditando&&membroEditando!==id)cancelarMembro(true);const u=membro(id);if(!u)return;membroBackup=JSON.parse(JSON.stringify(u));membroEditando=id;renderUsuarios();setTimeout(()=>document.querySelector(`.mb-card[data-uid="${id}"]`)?.scrollIntoView({behavior:'smooth',block:'start'}),30)}
+function cancelarMembro(silencioso){if(membroEditando&&membroBackup){const i=usuarios.findIndex(x=>x.id===membroEditando);if(i>=0)usuarios[i]=membroBackup}membroEditando=null;membroBackup=null;if(!silencioso)renderUsuarios()}
 function renderUsuarios(){
  if(!CLOUD)usuarios=[{id:'local',nome:'Sensei',email:(masterLocal()?.u||'adminsenseimarcos'),role:'super',ativo:true,unidades:[],perms:{},aluno_id:null}];
  const q=($('uBusca')?.value||'').toLowerCase();
  const lista=usuarios.filter(u=>(u.nome+' '+(u.email||'')).toLowerCase().includes(q)).sort((a,b)=>(b.role==='super')-(a.role==='super')||(semAcesso(b)-semAcesso(a))||a.nome.localeCompare(b.nome));
  usuariosBody.innerHTML=lista.map(u=>{
-  const eu=u.id===perfil?.id||u.id==='local',sup=u.role==='super';
-  return `<div class="user-card ${semAcesso(u)?'sem-acesso':''}" data-uid="${u.id}"><div class="user-head"><div><input value="${esc(u.nome)}" onchange="uSet('${u.id}','nome',this.value)" style="font-weight:700"><br><small>Login: <b>${esc(mostrarLogin(u.email))}</b>${semAcesso(u)?' · <b>sem acesso ainda</b>':''}${!u.ativo?' · <b style="color:#9b0000">bloqueado</b>':''}</small></div>
-   <div class="filters"><select ${eu||sup?'disabled':''} onchange="uSet('${u.id}','role',this.value)">${['super','admin','professor','aluno'].filter(r=>r!=='super'||sup).map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${NOME_PERFIL[r]}</option>`).join('')}</select>
-   <label class="chk"><input type="checkbox" ${u.ativo?'checked':''} ${eu?'disabled':''} onchange="uSet('${u.id}','ativo',this.checked)"> Ativo</label>
-   ${eu?'':`<button class="light" onclick="redefinirSenha('${u.id}')">Redefinir senha</button>`}
-   <button onclick="salvarUsuario('${u.id}',this)">Salvar</button></div></div>${acessoHtml(u)}</div>`}).join('')||'<div class="panel">Nenhum membro encontrado.</div>';
+  const eu=u.id===perfil?.id||u.id==='local',sup=u.role==='super',ed=membroEditando===u.id;
+  const fich=u.role==='aluno'&&u.aluno_id?db.alunos.find(a=>a.id===Number(u.aluno_id)):null;
+  const tags=[];
+  if(sup)tags.push('<span class="mb-tag">Todas as academias</span>');
+  else if(u.role==='aluno')tags.push(`<span class="mb-tag">${fich?'Ficha: '+esc(fich.nome):'Sem ficha ligada'}</span>`);
+  else (u.unidades||[]).forEach(id=>{const un=db.unidades.find(x=>x.id===id);if(un)tags.push(`<span class="mb-tag">${esc(un.nome)}</span>`)});
+  if(semAcesso(u))tags.push('<span class="mb-tag aviso">sem acesso ainda</span>');
+  if(!u.ativo)tags.push('<span class="mb-tag bloq">bloqueado</span>');
+  const editor=ed?`<div class="mb-editor">
+   <div class="mb-campos"><label>Nome<input value="${esc(u.nome)}" oninput="uSet('${u.id}','nome',this.value)"></label>
+    <label>Usuário (login)<input value="${esc(mostrarLogin(u.email))}" disabled title="O usuário de login não pode ser trocado"></label>
+    <label>Perfil<select ${eu||sup?'disabled':''} onchange="uSet('${u.id}','role',this.value)">${['super','admin','professor','aluno'].filter(x=>x!=='super'||sup).map(x=>`<option value="${x}" ${u.role===x?'selected':''}>${NOME_PERFIL[x]}</option>`).join('')}</select></label>
+    <label class="chk mb-ativo"><input type="checkbox" ${u.ativo?'checked':''} ${eu?'disabled':''} onchange="uSet('${u.id}','ativo',this.checked)"> Acesso ativo</label></div>
+   ${acessoHtml(u)}
+   <div class="mb-acoes">${eu?'':`<button class="light" onclick="redefinirSenha('${u.id}')"><i data-lucide="key-round"></i>Redefinir senha</button>`}<span></span><button class="light" onclick="cancelarMembro()">Cancelar</button><button onclick="salvarUsuario('${u.id}',this)"><i data-lucide="check"></i>Salvar</button></div>
+  </div>`:'';
+  return `<div class="mb-card${ed?' editando':''}${membroSalvo===u.id?' salvo':''}${semAcesso(u)?' sem-acesso':''}" data-uid="${u.id}">
+   <div class="mb-row"><span class="mb-av r-${u.role}">${esc(iniciaisNome(u.nome))}</span>
+    <div class="mb-info"><b>${esc(u.nome)}${eu?' <em>(você)</em>':''}</b><small>${esc(mostrarLogin(u.email))} · ${NOME_PERFIL[u.role]||u.role}</small><div class="mb-tags">${tags.join('')}</div></div>
+    ${ed?'':`<button class="mb-edit" onclick="editarMembro('${u.id}')"><i data-lucide="pencil"></i><span>Editar</span></button>`}
+   </div>${editor}</div>`}).join('')||'<div class="panel">Nenhum membro encontrado.</div>';
  icons();
 }
 function gerarSenha(){const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=new Uint32Array(8);crypto.getRandomValues(a);a.forEach(n=>r+=c[n%c.length]);return r}
@@ -2431,9 +2472,9 @@ async function salvarUsuario(id,btn){if(!CLOUD)return alert('No modo local o log
  if(id!==perfil.id&&u.role!=='super'){upd.role=u.role;upd.ativo=u.ativo}
  btn.disabled=true;btn.textContent='Salvando...';
  const {error}=await sb.from('profiles').update(upd).eq('id',id);
- btn.disabled=false;btn.textContent='Salvar';
+ btn.disabled=false;btn.innerHTML='<i data-lucide="check"></i>Salvar';icons();
  if(error)return alert('Não foi possível salvar: '+traduzErro(error));
- btn.textContent='✓ Salvo';setTimeout(()=>{btn.textContent='Salvar';renderUsuarios()},1200);
+ membroEditando=null;membroBackup=null;membroSalvo=id;renderUsuarios();setTimeout(()=>{membroSalvo=null;document.querySelector(`.mb-card[data-uid="${id}"]`)?.classList.remove('salvo')},1800);
  if(id===perfil.id){perfil.nome=upd.nome;aplicarPerfil()}
 }
 
